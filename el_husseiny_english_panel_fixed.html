@@ -223,7 +223,7 @@
       <details class="bg-slate-900 border border-slate-700 rounded-2xl p-3 mt-3">
         <summary class="text-xs font-black text-amber-400 cursor-pointer">إضافة عدة طلاب دفعة واحدة (الأسماء فقط)</summary>
         <div class="space-y-2 mt-3">
-          <p class="text-[11px] text-slate-400">اختر <b class="text-amber-400">المجموعة</b> من النموذج أعلاه، ثم اكتب أسماء الطلاب (كل اسم في سطر). يتولد لكل طالب كود (ID) تلقائياً، ثم يكمل الطالب باقي بياناته بنفسه بعد دخوله بالكود.</p>
+          <p class="text-[11px] text-slate-400">المجموعة المختارة: <b id="bulkGroupName" class="text-amber-400">لم تُختر بعد</b> (اضغط على اسم أي مجموعة في قسم المجموعات أعلاه لاختيارها)، ثم اكتب أسماء الطلاب (كل اسم في سطر). يتولد لكل طالب كود (ID) تلقائياً، ثم يكمل الطالب باقي بياناته بنفسه بعد دخوله بالكود.</p>
           <textarea id="bulkNames" rows="6" placeholder="محمد أحمد إبراهيم&#10;أحمد علي حسن&#10;..." class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2 text-xs text-white focus:outline-none focus:border-amber-400"></textarea>
           <button type="button" onclick="bulkAddStudents()" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-4 py-2 rounded-xl font-black text-xs transition">تسجيل كل الأسماء وتوليد الأكواد</button>
           <div id="bulkResult" class="text-xs text-slate-300"></div>
@@ -693,6 +693,7 @@
         renderTopStudents();
         renderInlineStudents();
         updateRecoverBox();
+        renderGroupsBadges();
       }, onErr));
 
       unsubs.push(onSnapshot(collection(db, COL.lessons), (snap) => {
@@ -751,12 +752,35 @@
       const container = $('groupsBadgesContainer');
       if (!container) return;
       container.innerHTML = "";
+      if (customGroups.length) {
+        const hint = document.createElement('p');
+        hint.className = "w-full text-[11px] text-slate-400 font-bold";
+        hint.textContent = "اضغط على اسم المجموعة لاختيارها وإضافة طلاب لها (واحد أو دفعة واحدة).";
+        container.appendChild(hint);
+      }
+      const selected = $('inGroup') ? $('inGroup').value : '';
       customGroups.forEach(grp => {
-        let badge = document.createElement('div');
-        badge.className = "bg-slate-800 text-amber-400 border border-amber-400/30 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-sm";
-        badge.innerHTML = `<span>${esc(grp.name)}</span> <button onclick="window.deleteGroupCloud('${grp.id}')" class="text-rose-400"><i class="fa-solid fa-xmark"></i></button>`;
+        const count = studentsData.filter(st => st.group === grp.name).length;
+        const isSel = grp.name === selected;
+        const badge = document.createElement('div');
+        badge.className = (isSel ? "bg-amber-400 text-blue-950 border-amber-400" : "bg-slate-800 text-amber-400 border-amber-400/30 hover:border-amber-400") + " border text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-sm transition";
+        badge.innerHTML = `<button type="button" data-id="${esc(grp.id)}" onclick="selectGroupForRegistration(this.dataset.id)" class="flex items-center gap-2 text-right" title="اختيار المجموعة لإضافة طلاب"><span>${esc(grp.name)}</span><span class="${isSel ? 'bg-blue-950/20' : 'bg-amber-400/10'} px-2 py-0.5 rounded-lg text-[10px]">${count} طالب</span></button>
+          <button type="button" data-id="${esc(grp.id)}" onclick="window.deleteGroupCloud(this.dataset.id)" class="${isSel ? 'text-rose-700' : 'text-rose-400'}" title="حذف المجموعة"><i class="fa-solid fa-xmark"></i></button>`;
         container.appendChild(badge);
       });
+    };
+
+    // الضغط على اسم المجموعة: يختارها في نموذج التسجيل ويفتح إضافة الأسماء دفعة واحدة
+    window.selectGroupForRegistration = function(id) {
+      const g = customGroups.find(x => x.id === id);
+      if (!g) return;
+      $('inGrade').value = g.grade;
+      window.updateFormGroupsDropdown(g.name);
+      renderGroupsBadges();
+      const t = $('bulkNames');
+      const det = t && t.closest('details');
+      if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      setTimeout(() => { if (t) t.focus(); }, 500);
     };
 
     window.addNewGroupCloud = async function() {
@@ -1472,6 +1496,7 @@
     }
 
     function renderInlineStudents() {
+      const bg = $('bulkGroupName'); if (bg) bg.textContent = $('inGroup').value || 'لم تُختر بعد';
       const body = $('inlineStudentsBody');
       if (!body) return;
       if (body.contains(document.activeElement)) { inlineDirty = true; return; } // لا نقاطع الكتابة
@@ -1790,7 +1815,7 @@
       window.generateNewId();
       ['lesTitle', 'lesHomework', 'lesVideo', 'lesQuiz', 'lesPdf'].forEach(id => $(id).addEventListener('input', () => { lessonDirty = true; }));
       $('loginPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') window.teacherLogin(); });
-      $('inGroup').addEventListener('change', () => { syncGradeFromGroup(); renderInlineStudents(); });
+      $('inGroup').addEventListener('change', () => { syncGradeFromGroup(); renderInlineStudents(); renderGroupsBadges(); });
       Array.from($('inGrade').options).forEach(o => { const x = document.createElement('option'); x.value = o.value; x.textContent = o.value; $('dGrade').appendChild(x); });
       $('demoAdmin').addEventListener('input', () => { demoDirty = true; });
       const gradeVals = Array.from($('inGrade').options).map(o => o.value);
