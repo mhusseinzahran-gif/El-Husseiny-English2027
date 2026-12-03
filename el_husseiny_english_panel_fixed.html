@@ -333,8 +333,8 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
             <div class="space-y-2">
-              <label class="text-xs font-bold text-slate-300">رابط فيديو الشرح (يوتيوب):</label>
-              <input type="text" id="lesVideo" placeholder="https://youtube.com/..." class="w-full bg-white dark:bg-slate-800 border border-slate-700 px-3 py-2.5 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-amber-400" dir="ltr">
+              <label class="text-xs font-bold text-slate-300">روابط فيديو الشرح (يوتيوب) - رابط في كل سطر لإضافة أكثر من فيديو، ويمكن كتابة عنوان قبل الرابط هكذا: <span class="text-amber-400" dir="ltr">الجزء الثاني | https://...</span></label>
+              <textarea id="lesVideo" rows="3" placeholder="https://youtube.com/...&#10;الجزء الثاني | https://youtu.be/..." class="w-full bg-white dark:bg-slate-800 border border-slate-700 px-3 py-2.5 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-amber-400 resize-y" dir="ltr"></textarea>
             </div>
             <div class="space-y-2">
               <label class="text-xs font-bold text-slate-300">رابط الاختبار الإلكتروني:</label>
@@ -343,8 +343,8 @@
           </div>
 
           <div class="space-y-2 pt-2">
-            <label class="text-xs font-bold text-slate-300">رابط مذكرة الحصة PDF (Google Drive أو أي رابط تحميل):</label>
-            <input type="text" id="lesPdf" placeholder="https://drive.google.com/..." class="w-full bg-white dark:bg-slate-800 border border-slate-700 px-3 py-2.5 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-amber-400" dir="ltr">
+            <label class="text-xs font-bold text-slate-300">روابط مذكرات الحصة PDF (Google Drive أو أي رابط) - رابط في كل سطر لإضافة أكثر من مذكرة، ويمكن كتابة عنوان قبل الرابط: <span class="text-amber-400" dir="ltr">مذكرة القواعد | https://...</span></label>
+            <textarea id="lesPdf" rows="3" placeholder="https://drive.google.com/...&#10;مذكرة القواعد | https://drive.google.com/..." class="w-full bg-white dark:bg-slate-800 border border-slate-700 px-3 py-2.5 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-amber-400 resize-y" dir="ltr"></textarea>
           </div>
 
           <div class="flex justify-between items-center gap-3 pt-4 border-t border-slate-700">
@@ -420,6 +420,7 @@
             </optgroup>
           </select>
           <select id="filterGroup" onchange="loadTeacherProfiles()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-amber-400"></select>
+          <select id="filterStudent" onchange="loadTeacherProfiles()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-amber-400"></select>
           <div class="flex gap-2">
             <input type="text" id="searchKeyword" placeholder="ابحث بالاسم أو الـ ID..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
             <button type="button" onclick="loadTeacherProfiles()" class="bg-amber-400 text-blue-950 px-4 py-2 rounded-xl text-xs font-black">بحث</button>
@@ -497,17 +498,115 @@
     <!-- الاشتراك والدفع -->
     <div id="paymentsAdmin" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
       <h3 class="text-base font-black text-white flex items-center gap-2">
-        <i class="fa-solid fa-wallet text-amber-500"></i> 7. الاشتراك والدفع (محفظة كاش)
+        <i class="fa-solid fa-wallet text-amber-500"></i> 7. أسعار الحصص ورقم المحفظة
         <span id="paymentsBadge" class="hidden bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-lg"></span>
       </h3>
-      <p class="text-xs text-slate-400">الطالب يحوّل المبلغ لرقم محفظتك ثم يرسل طلب دفع من صفحة الأونلاين. المنصة لا تعرف التحويل تلقائياً: <b class="text-amber-400">تأكد من وصول المبلغ في تطبيق المحفظة قبل الضغط على "تأكيد"</b> (لا تعتمد على صورة إيصال وحدها).</p>
+      <p class="text-xs text-slate-400">الطالب يحوّل لمحفظتك ويراسلك على واتساب. <b class="text-amber-400">تأكد من وصول المبلغ في تطبيق المحفظة</b> ثم أصدر له كود الحصة من القسم 9.</p>
       <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-        <input id="setMonthly" type="number" min="0" placeholder="سعر الاشتراك الشهري (جنيه)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+        <input id="setMonthly" type="number" min="0" placeholder="سعر الاشتراك الشهري (جنيه)" class="hidden w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
         <input id="setLesson" type="number" min="0" placeholder="سعر الحصة الواحدة (جنيه)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
         <input id="setWallet" dir="ltr" placeholder="رقم المحفظة" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
         <button type="button" onclick="saveOnlineSettings()" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-4 py-2.5 rounded-xl font-black text-xs transition shadow-md">حفظ الأسعار والرقم</button>
       </div>
-      <div id="paymentsContainer" class="space-y-3"></div>
+      <div id="paymentsContainer" class="hidden space-y-3"></div>
+    </div>
+    <!-- الطالب النموذجي (صفحة الزوار) -->
+    <div id="demoAdmin" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
+      <h3 class="text-base font-black text-white flex items-center gap-2">
+        <i class="fa-solid fa-user-graduate text-amber-500"></i> 8. الطالب النموذجي (يظهر في صفحة الزوار كدعاية)
+      </h3>
+      <p class="text-xs text-slate-400">هذا الطالب يُعرض للزوار بكل أقسام صفحة الطالب (للعرض فقط). <b class="text-amber-400">البيانات هنا تظهر لكل الزوار، فلا تكتب أرقاماً أو بريداً حقيقياً.</b></p>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <div class="w-24 h-24 rounded-full bg-slate-800 border-4 border-amber-400 overflow-hidden flex items-center justify-center">
+          <img id="dPhotoPrev" alt="" class="w-full h-full object-cover hidden">
+          <i id="dPhotoIcon" class="fa-solid fa-user text-3xl text-slate-500"></i>
+        </div>
+        <div class="space-y-2">
+          <input type="file" id="dPhotoInput" accept="image/*" class="hidden">
+          <button type="button" onclick="document.getElementById('dPhotoInput').click()" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-4 py-2 rounded-xl font-black text-xs transition"><i class="fa-solid fa-camera"></i> اختيار / تغيير الصورة</button>
+          <button type="button" onclick="removeDemoPhoto()" class="bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white px-4 py-2 rounded-xl font-black text-xs transition">حذف الصورة</button>
+          <p class="text-[10px] text-slate-500">تُصغَّر الصورة تلقائياً. اضغط "حفظ" بعد الاختيار.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <input id="dName" maxlength="60" placeholder="اسم الطالب" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+        <select id="dGrade" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400"></select>
+        <input id="dGroup" maxlength="60" placeholder="الجروب (مثال: جروب الأحد - 6 مساءً)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+        <input id="dGov" maxlength="40" placeholder="المحافظة" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+        <input id="dPhone" dir="ltr" maxlength="20" placeholder="هاتف الطالب (مثال وهمي)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+        <input id="dParent" dir="ltr" maxlength="20" placeholder="هاتف ولي الأمر (مثال وهمي)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+        <input id="dEmail" dir="ltr" maxlength="100" placeholder="البريد الإلكتروني (مثال وهمي)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+        <input id="dReg" dir="ltr" maxlength="20" placeholder="تاريخ التسجيل 2026/09/01" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+      </div>
+
+      <details class="bg-slate-900 border border-slate-700 rounded-2xl p-3">
+        <summary class="text-xs font-black text-amber-400 cursor-pointer">أرقام العملات والتقدم في صفحة الطالب النموذجي</summary>
+        <div class="space-y-3 mt-3">
+          <p class="text-[11px] text-slate-400">عملات كل بند:</p>
+          <div class="grid grid-cols-2 md:grid-cols-6 gap-2">
+            <input id="dcHomework" type="number" min="0" placeholder="الواجب" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+            <input id="dcAttendance" type="number" min="0" placeholder="الحضور" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+            <input id="dcPaper" type="number" min="0" placeholder="الورقي" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+            <input id="dcElectronic" type="number" min="0" placeholder="الإلكتروني" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+            <input id="dcDictation" type="number" min="0" placeholder="الإملاء" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+            <input id="dcBonus" type="number" min="0" placeholder="مكافآت" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+          </div>
+          <p class="text-[11px] text-slate-400">التقدم (الحصص المكتملة / الإجمالي، ونسب الاختبارات والواجبات %):</p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <input id="dpDone" type="number" min="0" placeholder="حصص مكتملة" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+            <input id="dpTotal" type="number" min="1" placeholder="إجمالي الحصص" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+            <input id="dpTests" type="number" min="0" max="100" placeholder="الاختبارات %" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+            <input id="dpHw" type="number" min="0" max="100" placeholder="الواجبات %" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+          </div>
+          <p class="text-[11px] text-slate-400">أداء الأسابيع الأربعة (%):</p>
+          <div class="grid grid-cols-4 gap-2">
+            <input id="dw1" type="number" min="0" max="100" placeholder="أسبوع 1" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+            <input id="dw2" type="number" min="0" max="100" placeholder="أسبوع 2" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+            <input id="dw3" type="number" min="0" max="100" placeholder="أسبوع 3" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+            <input id="dw4" type="number" min="0" max="100" placeholder="أسبوع 4" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+          </div>
+        </div>
+      </details>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" onclick="saveDemoStudent()" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-6 py-2.5 rounded-xl font-black text-xs transition shadow-md"><i class="fa-solid fa-floppy-disk"></i> حفظ الطالب النموذجي</button>
+        <a href="student-demo.html" target="_blank" class="text-xs font-black text-amber-400 underline">معاينة الصفحة</a>
+        <span id="demoMsg" class="text-xs font-black"></span>
+      </div>
+    </div>
+    <!-- أكواد حصص الأونلاين -->
+    <div id="codesAdmin" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
+      <h3 class="text-base font-black text-white flex items-center gap-2">
+        <i class="fa-solid fa-key text-amber-500"></i> 9. أكواد حصص الأونلاين
+        <span id="codesBadge" class="text-[10px] font-black bg-amber-400/10 text-amber-400 border border-amber-400/20 px-2 py-0.5 rounded-lg"></span>
+      </h3>
+      <p class="text-xs text-slate-400">لكل حصة كود من 10 خانات (حروف وأرقام ورموز) يعمل من <b class="text-amber-400">جهاز واحد</b> لمدة <b class="text-amber-400">30 يوماً من أول استخدام</b>. أصدر الكود بعد التأكد من وصول المبلغ في المحفظة، وأرسله للطالب على واتساب.</p>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+        <select id="cGrade" onchange="fillCodeLessons()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400"></select>
+        <select id="cLesson" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400 md:col-span-2"></select>
+        <input id="cQty" type="number" min="1" max="50" value="1" title="عدد الأكواد" placeholder="العدد" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+        <input id="cDays" type="number" min="1" max="365" value="30" title="مدة الكود بالأيام" placeholder="الأيام" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+      </div>
+      <button type="button" onclick="generateCodes()" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-5 py-2.5 rounded-xl font-black text-xs transition shadow-md">+ إصدار أكواد</button>
+      <div id="cResult" class="text-xs text-slate-300"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-700">
+        <select id="cFilterGrade" onchange="renderCodes()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400"></select>
+        <select id="cFilterStatus" onchange="renderCodes()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+          <option value="">كل الحالات</option><option value="new">جديد (لم يُستخدم)</option><option value="active">مفعّل</option><option value="expired">منتهي</option><option value="revoked">موقوف</option>
+        </select>
+        <input id="cSearch" oninput="renderCodes()" placeholder="بحث باسم الطالب أو هاتف ولي الأمر أو الكود" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
+      </div>
+      <div class="overflow-x-auto w-full">
+        <table class="w-full text-right text-xs min-w-[950px]">
+          <thead><tr class="bg-slate-900 text-slate-400 border-b border-slate-800">
+            <th class="p-2">الكود</th><th class="p-2">الحصة</th><th class="p-2">الحالة</th><th class="p-2">الطالب</th><th class="p-2">ولي الأمر</th><th class="p-2">ينتهي</th><th class="p-2">إجراءات</th>
+          </tr></thead>
+          <tbody id="codesBody"></tbody>
+        </table>
+      </div>
     </div>
   </main>
 
@@ -522,7 +621,7 @@
     import { firebaseConfig } from "./firebase-config.js";
     import { auth, db, COL, STUDENT_DOMAIN, sKey, studentEmail, studentPass, lessonId, totalCoins, esc,
              signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged,
-             collection, doc, setDoc, getDocs, query, where, DEFAULT_WALLET, safeUrl } from "./platform.js";
+             collection, doc, setDoc, getDocs, query, where, DEFAULT_WALLET, safeUrl, codeIdOf } from "./platform.js";
 
     // تطبيق ثانوي لإنشاء حسابات دخول الطلاب بدون تسجيل خروج المعلم
     const secAuth = getAuth(initializeApp(firebaseConfig, "secondary"));
@@ -602,6 +701,7 @@
         if (!lessonDirty) fillLessonFields();
         loadAttendanceTable();
         renderOnlineManager();
+        fillCodeLessons();
       }, onErr));
 
       unsubs.push(onSnapshot(collection(db, COL.lessonsPrivate), (snap) => {
@@ -623,6 +723,15 @@
       unsubs.push(onSnapshot(doc(db, COL.settings, 'online'), (snap) => {
         onlineSettings = snap.exists() ? snap.data() : {};
         fillSettingsForm();
+      }, onErr));
+
+      unsubs.push(onSnapshot(doc(db, COL.settings, 'demoStudent'), (snap) => {
+        if (!demoDirty) fillDemoForm(snap.exists() ? snap.data() : null);
+      }, onErr));
+
+      unsubs.push(onSnapshot(collection(db, COL.codes), (snap) => {
+        codesList = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        renderCodes();
       }, onErr));
 
       unsubs.push(onSnapshot(collection(db, COL.records), (snap) => {
@@ -1048,18 +1157,41 @@
       alert("تم تسجيل الطالب بنجاح!");
     });
 
+    // قائمة أسماء الطلاب حسب الصف والمجموعة المختارة في بحث السجلات
+    function fillStudentFilter() {
+      const sel = $('filterStudent');
+      if (!sel) return;
+      const grade = $('filterGrade').value, group = $('filterGroup').value;
+      const prev = sel.value;
+      const list = studentsData.filter(st => (!grade || st.grade === grade) && (!group || st.group === group));
+      sel.innerHTML = '';
+      const first = document.createElement('option');
+      first.value = '';
+      first.textContent = group ? `كل طلاب المجموعة (${list.length})` : `كل الطلاب (${list.length})`;
+      sel.appendChild(first);
+      list.forEach(st => {
+        const o = document.createElement('option');
+        o.value = st.id; o.textContent = `${st.name} (${st.id})`;
+        sel.appendChild(o);
+      });
+      if (prev && list.some(st => st.id === prev)) sel.value = prev;
+    }
+
     window.loadTeacherProfiles = function() {
       const container = $('teacherProfilesContainer');
       if (!container) return;
       container.innerHTML = "";
 
+      fillStudentFilter();
       const filterGrade = $('filterGrade').value;
       const filterGroup = $('filterGroup').value;
+      const filterStudent = $('filterStudent') ? $('filterStudent').value : '';
       const search = $('searchKeyword').value.toLowerCase().trim();
 
       const filtered = studentsData.filter(st => {
         return (!filterGrade || st.grade === filterGrade) &&
                (!filterGroup || st.group === filterGroup) &&
+               (!filterStudent || st.id === filterStudent) &&
                (!search || String(st.name).toLowerCase().includes(search) || String(st.id).toLowerCase().includes(search));
       });
 
@@ -1454,6 +1586,157 @@
       out.textContent = `تم تسجيل ${matched.length} طالب (حصلوا على Coin). غير مطابق: ${unmatched.length}${unmatched.length ? ' (' + unmatched.join(' ، ') + ')' : ''}. طلاب بدون بريد مسجل: ${noEmail}.`;
     };
 
+    // ================= الطالب النموذجي (صفحة الزوار) =================
+    let demoPhoto = '', demoDirty = false;
+    const DEMO_DEFAULTS = {
+      name: 'محمد حسين', grade: 'الصف الأول الإعدادي', group: 'جروب الأحد - الساعة 6 مساءً', gov: 'الإسكندرية',
+      phone: '01000000000', parent: '01111111111', email: 'student@example.com', regDate: '2026/09/01',
+      coins: { homework: 7, attendance: 8, paper: 5, electronic: 6, dictation: 7, bonus: 10 },
+      progress: { done: 6, total: 10, tests: 85, homework: 90 }, weekly: [60, 75, 80, 95]
+    };
+    function showDemoPhoto() {
+      $('dPhotoPrev').src = demoPhoto || '';
+      $('dPhotoPrev').classList.toggle('hidden', !demoPhoto);
+      $('dPhotoIcon').classList.toggle('hidden', !!demoPhoto);
+    }
+    function fillDemoForm(raw) {
+      const d = { ...DEMO_DEFAULTS, ...(raw || {}) };
+      const c = { ...DEMO_DEFAULTS.coins, ...(raw?.coins || {}) }, p = { ...DEMO_DEFAULTS.progress, ...(raw?.progress || {}) };
+      const w = Array.isArray(raw?.weekly) ? raw.weekly : DEMO_DEFAULTS.weekly;
+      $('dName').value = d.name; $('dGrade').value = d.grade; $('dGroup').value = d.group; $('dGov').value = d.gov;
+      $('dPhone').value = d.phone; $('dParent').value = d.parent; $('dEmail').value = d.email; $('dReg').value = d.regDate;
+      $('dcHomework').value = c.homework; $('dcAttendance').value = c.attendance; $('dcPaper').value = c.paper;
+      $('dcElectronic').value = c.electronic; $('dcDictation').value = c.dictation; $('dcBonus').value = c.bonus;
+      $('dpDone').value = p.done; $('dpTotal').value = p.total; $('dpTests').value = p.tests; $('dpHw').value = p.homework;
+      [1, 2, 3, 4].forEach(i => { $('dw' + i).value = w[i - 1] ?? DEMO_DEFAULTS.weekly[i - 1]; });
+      demoPhoto = /^data:image\//.test(String(raw?.photo || '')) ? raw.photo : '';
+      showDemoPhoto();
+    }
+    window.removeDemoPhoto = function() { demoPhoto = ''; demoDirty = true; showDemoPhoto(); };
+    window.saveDemoStudent = async function() {
+      const msg = $('demoMsg');
+      const name = $('dName').value.trim();
+      if (!name) { msg.textContent = 'اكتب اسم الطالب.'; msg.className = 'text-xs font-black text-rose-400'; return; }
+      const n = (id, lo, hi) => Math.min(hi, Math.max(lo, parseFloat($(id).value) || 0));
+      const data = {
+        name, grade: $('dGrade').value, group: $('dGroup').value.trim(), gov: $('dGov').value.trim(),
+        phone: $('dPhone').value.trim(), parent: $('dParent').value.trim(), email: $('dEmail').value.trim(), regDate: $('dReg').value.trim(),
+        photo: demoPhoto,
+        coins: { homework: n('dcHomework', 0, 9999), attendance: n('dcAttendance', 0, 9999), paper: n('dcPaper', 0, 9999), electronic: n('dcElectronic', 0, 9999), dictation: n('dcDictation', 0, 9999), bonus: n('dcBonus', 0, 9999) },
+        progress: { done: n('dpDone', 0, 999), total: Math.max(1, n('dpTotal', 1, 999)), tests: n('dpTests', 0, 100), homework: n('dpHw', 0, 100) },
+        weekly: [1, 2, 3, 4].map(i => n('dw' + i, 0, 100)),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        await setDoc(doc(db, COL.settings, 'demoStudent'), data);
+        demoDirty = false;
+        msg.textContent = 'تم الحفظ وظهر في صفحة الزوار ✅'; msg.className = 'text-xs font-black text-emerald-400';
+      } catch (e) { msg.textContent = 'تعذر الحفظ. تأكد من صلاحيات Firestore وحجم الصورة.'; msg.className = 'text-xs font-black text-rose-400'; }
+    };
+
+    // ================= أكواد حصص الأونلاين =================
+    let codesList = [], lastGenerated = [];
+    const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789@#$%&*!?";
+    function makeCode() {
+      for (;;) {
+        const a = new Uint32Array(10); crypto.getRandomValues(a);
+        const c = Array.from(a, n => CODE_ALPHABET[n % CODE_ALPHABET.length]).join('');
+        if (/[A-Z]/.test(c) && /[2-9]/.test(c) && /[@#$%&*!?]/.test(c)) return c;
+      }
+    }
+    function fillCodeLessons() {
+      const sel = $('cLesson');
+      if (!sel) return;
+      const grade = $('cGrade').value, prev = sel.value;
+      const list = lessonsData.filter(l => l.category === 'online' && l.grade === grade).sort((a, b) => (onlineNum(a) || 999) - (onlineNum(b) || 999));
+      sel.innerHTML = '';
+      if (!list.length) { sel.innerHTML = '<option value="">لا توجد حصص أونلاين لهذا الصف (أضفها من قسم الحصص)</option>'; return; }
+      list.forEach(l => { const o = document.createElement('option'); o.value = l.id; o.textContent = (l.lessonName || '') + (l.title ? ' - ' + l.title : ''); sel.appendChild(o); });
+      if (list.some(l => l.id === prev)) sel.value = prev;
+    }
+    window.fillCodeLessons = fillCodeLessons;
+
+    window.generateCodes = async function() {
+      const lessonId = $('cLesson').value;
+      const l = lessonsData.find(x => x.id === lessonId);
+      if (!l) return alert("اختر الصف ثم الحصة أولاً (الحصة لازم تكون محفوظة في قسم الحصص).");
+      const qty = Math.min(50, Math.max(1, parseInt($('cQty').value) || 1));
+      const days = Math.min(365, Math.max(1, parseInt($('cDays').value) || 30));
+      const out = $('cResult');
+      lastGenerated = [];
+      try {
+        for (let i = 0; i < qty; i++) {
+          out.textContent = `جاري الإصدار... ${i + 1} / ${qty}`;
+          let code, cid;
+          do { code = makeCode(); cid = await codeIdOf(code); } while (codesList.some(c => c.id === cid) || lastGenerated.some(g => g.cid === cid));
+          await setDoc(doc(db, COL.codes, cid), {
+            code, grade: l.grade, lessonId, lessonName: l.lessonName || '', lessonTitle: l.title || l.lessonName || '',
+            days, status: 'new', usedBy: null, firstUseAt: null, studentName: '', parentPhone: '', createdAt: serverTimestamp()
+          });
+          lastGenerated.push({ code, cid });
+        }
+        const label = `${l.grade} - ${l.title || l.lessonName}`;
+        out.innerHTML = `<p class="font-black text-emerald-400 mb-2">تم إصدار ${lastGenerated.length} كود لـ ${esc(label)}:</p>
+          <textarea readonly rows="${Math.min(8, lastGenerated.length + 1)}" dir="ltr" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-2 text-xs text-amber-400 font-mono">${lastGenerated.map(g => esc(g.code)).join('\n')}</textarea>
+          <button type="button" onclick="copyGenerated()" class="mt-2 bg-slate-800 border border-slate-700 text-amber-400 px-3 py-1.5 rounded-lg text-[11px] font-black">نسخ الأكواد</button>`;
+      } catch (e) { out.textContent = "تعذر الإصدار. تأكد من الاتصال وقواعد Firestore."; }
+    };
+    window.copyGenerated = function() { navigator.clipboard.writeText(lastGenerated.map(g => g.code).join('\n')).then(() => alert("تم نسخ الأكواد.")); };
+
+    function codeState(c) {
+      if (c.status === 'revoked') return ['revoked', 'موقوف', 'text-rose-400'];
+      if (c.status === 'new') return ['new', c.firstUseAt ? 'جاهز لجهاز جديد' : 'جديد (لم يُستخدم)', 'text-slate-300'];
+      const end = (c.firstUseAt?.toMillis?.() || 0) + (c.days || 30) * 86400000;
+      return end < Date.now() ? ['expired', 'منتهي', 'text-amber-400'] : ['active', 'مفعّل', 'text-emerald-400'];
+    }
+    window.renderCodes = function() {
+      const body = $('codesBody');
+      if (!body) return;
+      const fg = $('cFilterGrade').value, fs = $('cFilterStatus').value, q = $('cSearch').value.trim().toLowerCase();
+      const list = codesList.filter(c => (!fg || c.grade === fg) && (!fs || codeState(c)[0] === fs)
+        && (!q || String(c.studentName || '').toLowerCase().includes(q) || String(c.parentPhone || '').includes(q) || String(c.code || '').toLowerCase().includes(q)));
+      $('codesBadge').textContent = `${codesList.length} كود`;
+      if (!list.length) { body.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-xs text-slate-400">لا توجد أكواد مطابقة.</td></tr>'; return; }
+      body.innerHTML = list.map(c => {
+        const [k, label, tone] = codeState(c);
+        const end = c.firstUseAt?.toMillis ? new Date(c.firstUseAt.toMillis() + (c.days || 30) * 86400000).toLocaleDateString('ar-EG') : '—';
+        const btn = (act, text, cls) => `<button type="button" data-id="${esc(c.id)}" onclick="codeAction('${act}', this.dataset.id)" class="${cls} px-2 py-1 rounded-lg text-[10px] font-black">${text}</button>`;
+        return `<tr class="border-b border-slate-800">
+          <td class="p-2 font-mono text-amber-400 text-[11px]" dir="ltr">${esc(c.code)}</td>
+          <td class="p-2 text-slate-300">${esc(c.grade)}<br><span class="text-slate-500">${esc(c.lessonTitle || c.lessonName)}</span></td>
+          <td class="p-2 font-black ${tone}">${label}</td>
+          <td class="p-2 text-white">${esc(c.studentName || '—')}</td>
+          <td class="p-2 text-slate-300" dir="ltr">${esc(c.parentPhone || '—')}</td>
+          <td class="p-2 text-slate-300">${end}</td>
+          <td class="p-2 whitespace-nowrap space-x-reverse space-x-1">
+            ${btn('copy', 'نسخ', 'bg-slate-800 text-amber-400')}
+            ${c.status === 'revoked' ? btn('unrevoke', 'إعادة تفعيل', 'bg-emerald-500/10 text-emerald-400') : btn('revoke', 'إيقاف', 'bg-rose-500/10 text-rose-400')}
+            ${c.usedBy ? btn('reset', 'إعادة تعيين الجهاز', 'bg-blue-500/10 text-blue-400') : ''}
+            ${c.usedBy ? btn('extend', '+30 يوم', 'bg-amber-400/10 text-amber-400') : ''}
+            ${btn('delete', 'حذف', 'bg-slate-800 text-rose-400')}
+          </td></tr>`;
+      }).join('');
+    };
+    window.codeAction = async function(act, id) {
+      const c = codesList.find(x => x.id === id);
+      if (!c) return;
+      try {
+        if (act === 'copy') { await navigator.clipboard.writeText(c.code); return; }
+        if (act === 'revoke') { if (!confirm("إيقاف هذا الكود فوراً؟")) return; await updateDoc(doc(db, COL.codes, id), { status: 'revoked' }); }
+        else if (act === 'unrevoke') { await updateDoc(doc(db, COL.codes, id), { status: c.usedBy ? 'active' : 'new' }); }
+        else if (act === 'reset') {
+          if (!confirm("إعادة تعيين الجهاز؟ سيفعّل الطالب الكود من جهاز جديد وتستمر المدة الحالية.")) return;
+          await updateDoc(doc(db, COL.codes, id), { status: 'new', usedBy: null });
+        }
+        else if (act === 'extend') { await updateDoc(doc(db, COL.codes, id), { days: (c.days || 30) + 30 }); }
+        else if (act === 'delete') {
+          if (!confirm("حذف الكود نهائياً؟")) return;
+          if (c.usedBy) { try { await deleteDoc(doc(db, COL.access, `${c.usedBy}__${c.lessonId}`)); } catch (e) {} }
+          await deleteDoc(doc(db, COL.codes, id));
+        }
+      } catch (e) { alert("تعذر تنفيذ العملية."); }
+    };
+
     const makeId = () => {
       const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
       let res = "";
@@ -1508,6 +1791,31 @@
       ['lesTitle', 'lesHomework', 'lesVideo', 'lesQuiz', 'lesPdf'].forEach(id => $(id).addEventListener('input', () => { lessonDirty = true; }));
       $('loginPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') window.teacherLogin(); });
       $('inGroup').addEventListener('change', () => { syncGradeFromGroup(); renderInlineStudents(); });
+      Array.from($('inGrade').options).forEach(o => { const x = document.createElement('option'); x.value = o.value; x.textContent = o.value; $('dGrade').appendChild(x); });
+      $('demoAdmin').addEventListener('input', () => { demoDirty = true; });
+      const gradeVals = Array.from($('inGrade').options).map(o => o.value);
+      gradeVals.forEach(g => { const a = document.createElement('option'); a.value = g; a.textContent = g; $('cGrade').appendChild(a); });
+      const allOpt = document.createElement('option'); allOpt.value = ''; allOpt.textContent = 'كل الصفوف'; $('cFilterGrade').appendChild(allOpt);
+      gradeVals.forEach(g => { const b = document.createElement('option'); b.value = g; b.textContent = g; $('cFilterGrade').appendChild(b); });
+      const oldAcc = $('onlineAccountsContainer');   // حسابات الأونلاين القديمة (بالإيميل): مخفية
+      if (oldAcc) { const card = oldAcc.closest('div.rounded-3xl'); if (card) card.classList.add('hidden'); }
+      $('dPhotoInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !/^image\//.test(file.type)) return;
+        const fr = new FileReader();
+        fr.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const r = Math.min(1, 256 / Math.max(img.width, img.height));
+            const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            demoPhoto = c.toDataURL('image/jpeg', 0.85); demoDirty = true; showDemoPhoto();
+          };
+          img.src = fr.result;
+        };
+        fr.readAsDataURL(file);
+        e.target.value = '';
+      });
       $('inlineStudentsBody').addEventListener('focusout', () => setTimeout(() => {
         if (inlineDirty && !$('inlineStudentsBody').contains(document.activeElement)) { inlineDirty = false; renderInlineStudents(); }
       }, 250));
