@@ -65,14 +65,14 @@
         </div>
         <div>
           <h3 class="text-xs font-bold text-amber-400">نظام الاشتراك الشهري للأونلاين</h3>
-          <h1 class="text-2xl md:text-3xl font-black mt-1">Monthly Online Subscription</h1>
+          <h1 class="text-2xl md:text-3xl font-black mt-1">Online Lessons by Code</h1>
           <p class="text-xs text-slate-300 mt-1">احضر جميع حصص البث المباشر وتمتع بكافة مميزات المنصة</p>
         </div>
       </div>
       
       <!-- حالة الاشتراك وقيمته -->
       <div class="bg-white/10 dark:bg-slate-900/60 px-6 py-4 rounded-2xl backdrop-blur-md border border-white/15 text-center flex flex-col items-center gap-1">
-        <span class="text-xs text-slate-300 font-bold">اشتراك الأونلاين الشهري</span>
+        <span class="text-xs text-slate-300 font-bold">حصص الأونلاين بالكود</span>
         <span id="olState" class="bg-slate-500/20 text-slate-300 border border-slate-500/30 text-[11px] font-black px-3 py-1 rounded-xl mt-1">
           جاري التحقق...
         </span>
@@ -97,53 +97,54 @@
       </div>
     </div>
 
-    <!-- الاشتراك والدفع -->
-    <div id="subCard" class="bg-white dark:bg-brand-card border-2 border-amber-400/40 rounded-3xl p-6 shadow-xl space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <h3 class="text-base font-black text-slate-900 dark:text-white"><i class="fa-solid fa-wallet text-amber-500"></i> الاشتراك والدفع / Subscription</h3>
-        <span id="subStatus" class="text-xs font-black">...</span>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-5 space-y-2">
-          <h4 class="text-sm font-black text-slate-900 dark:text-white">الاشتراك الشهري / Monthly</h4>
-          <p id="priceMonthly" class="text-2xl font-black text-amber-500">—</p>
-          <p class="text-[11px] text-slate-400">كل حصص الأونلاين لمدة 30 يوماً</p>
-          <button id="btnPayMonthly" type="button" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-4 py-2.5 rounded-xl text-xs font-black transition shadow-sm">اشترك شهرياً</button>
-        </div>
-        <div class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-5 space-y-2">
-          <h4 class="text-sm font-black text-slate-900 dark:text-white">الحصة الواحدة / Single Lesson</h4>
-          <p id="priceLesson" class="text-2xl font-black text-amber-500">—</p>
-          <p class="text-[11px] text-slate-400">افتح حصة واحدة فقط: اختر الحصة من الأقسام بالأسفل ثم اضغط "افتح هذه الحصة فقط".</p>
-        </div>
-      </div>
-      <div id="payBox" class="hidden rounded-2xl bg-amber-400/10 border border-amber-400/30 p-5 space-y-3">
-        <h4 id="payTitle" class="text-sm font-black text-slate-900 dark:text-white"></h4>
-        <div id="payForm" class="space-y-3">
-          <p class="text-xs font-bold text-slate-700 dark:text-slate-200">حوّل <b id="payAmount" class="text-amber-600"></b> جنيه إلى محفظة كاش رقم:
-            <b id="payWallet" dir="ltr" class="text-amber-600"></b>
-            <button id="btnCopyWallet" type="button" class="mr-2 bg-white dark:bg-slate-800 border border-amber-400 text-amber-600 dark:text-amber-400 px-2.5 py-1 rounded-lg text-[11px] font-black">نسخ الرقم</button></p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <input id="payFrom" dir="ltr" placeholder="رقم الهاتف الذي حوّلت منه (01xxxxxxxxx)" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
-            <input id="payRef" dir="ltr" placeholder="رقم العملية أو آخر 4 أرقام (اختياري)" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400">
-          </div>
-          <button id="btnSendPay" type="button" class="bg-blue-950 hover:bg-blue-900 text-amber-400 px-5 py-2.5 rounded-xl text-xs font-black transition">إرسال طلب التأكيد</button>
-          <p class="text-[11px] text-slate-500 font-bold">⚠️ لا تشارك الرقم السري (PIN) أو كود التحقق مع أي شخص، والتحويل يكون لرقم المحفظة المعروض فقط. يتم التفعيل بعد أن يتأكد المستر من وصول المبلغ.</p>
-        </div>
-        <p id="payMsg" class="text-xs font-bold"></p>
-      </div>
-      <div id="myPayments" class="space-y-2"></div>
+    <!-- دخول للبدء -->
+    <div id="startCard" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-400/10 text-amber-500 flex items-center justify-center text-3xl"><i class="fa-solid fa-key"></i></div>
+      <h3 class="text-lg font-black text-slate-900 dark:text-white">ادخل حصتك بالكود</h3>
+      <p class="text-xs text-slate-400 font-bold">اختر مرحلتك وصفك، واكتب كود الحصة (10 خانات) الذي حصلت عليه من المستر. الكود يعمل من جهاز واحد فقط.</p>
+      <button id="btnStart" type="button" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-8 py-3 rounded-2xl font-black text-sm shadow-lg transition">دخول للبدء / Start <i class="fa-solid fa-arrow-left mr-1"></i></button>
     </div>
 
-    <!-- قائمة الحصص والأرشيف الأونلاين -->
-    <div class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
-      <div class="flex justify-between items-center">
-        <h3 class="text-base font-black text-slate-900 dark:text-white">الأقسام الدراسية / Study Sections</h3>
-        <span id="olCount" class="text-xs font-bold text-slate-400">إجمالي الحصص: 0 حصة</span>
-      </div>
-
-      <div id="olList" class="space-y-4"></div>
+    <!-- حصصي -->
+    <div id="mineCard" class="hidden bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-3">
+      <h3 class="text-base font-black text-slate-900 dark:text-white"><i class="fa-solid fa-circle-play text-amber-500"></i> حصصي المفتوحة / My Lessons</h3>
+      <div id="mineList" class="space-y-3"></div>
     </div>
 
+    <!-- نموذج الكود -->
+    <div id="entryCard" class="hidden bg-white dark:bg-brand-card border-2 border-amber-400/40 rounded-3xl p-6 shadow-xl space-y-4">
+      <h3 class="text-base font-black text-slate-900 dark:text-white"><i class="fa-solid fa-key text-amber-500"></i> بيانات الدخول</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-bold">
+        <label class="space-y-1 block"><span class="text-slate-400">المرحلة الدراسية / Stage</span><select id="selStage" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400"></select></label>
+        <label class="space-y-1 block"><span class="text-slate-400">الصف الدراسي / Grade</span><select id="selGrade" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400"></select></label>
+        <label class="space-y-1 block"><span class="text-slate-400">اسم الطالب / Student Name</span><input id="inName" maxlength="60" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400"></label>
+        <label class="space-y-1 block"><span class="text-slate-400">هاتف ولي الأمر / Parent Phone</span><input id="inParent" dir="ltr" maxlength="15" placeholder="01xxxxxxxxx" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400"></label>
+        <label class="space-y-1 block md:col-span-2"><span class="text-slate-400">كود الحصة / Lesson Code (10 خانات)</span><input id="inCode" dir="ltr" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••••••••" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400 tracking-widest text-center text-sm"></label>
+      </div>
+      <div id="gradeLessons" class="hidden space-y-2"></div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="btnRedeem" type="button" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-6 py-2.5 rounded-xl font-black text-xs transition shadow-md">فتح الحصة</button>
+        <button id="btnCancelEntry" type="button" class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-4 py-2.5 rounded-xl font-black text-xs">إلغاء</button>
+        <span id="entryMsg" class="text-xs font-black"></span>
+      </div>
+      <p class="text-[11px] text-slate-500 font-bold">⚠️ اكتب الكود بلوحة مفاتيح <b>الإنجليزية</b>. لديك <b>5 محاولات</b> ثم تتوقف المحاولات 30 دقيقة. الكود يرتبط بهذا الجهاز عند أول استخدام ويعمل 30 يوماً.</p>
+    </div>
+
+    <!-- عارض الحصة -->
+    <div id="viewer" class="hidden bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4"></div>
+
+    <!-- كيف أحصل على كود؟ -->
+    <div id="payCard" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-3">
+      <h3 class="text-base font-black text-slate-900 dark:text-white"><i class="fa-solid fa-wallet text-amber-500"></i> كيف أحصل على كود الحصة؟</h3>
+      <ol class="text-xs font-bold text-slate-500 dark:text-slate-300 space-y-1 list-decimal pr-5">
+        <li>حوّل سعر الحصة (<b id="payPrice" class="text-amber-500">—</b>) على محفظة كاش رقم <b id="payWallet" dir="ltr" class="text-amber-500"></b>
+          <button id="btnCopyWallet" type="button" class="mr-2 bg-slate-100 dark:bg-slate-800 border border-amber-400 text-amber-600 dark:text-amber-400 px-2.5 py-0.5 rounded-lg text-[11px] font-black">نسخ الرقم</button></li>
+        <li>أرسل لنا على واتساب اسمك والصف وصورة التحويل.</li>
+        <li>بعد التأكد من وصول المبلغ نرسل لك كود الحصة (10 خانات).</li>
+      </ol>
+      <button id="btnWhats" type="button" class="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-xl text-xs font-black transition"><i class="fa-brands fa-whatsapp"></i> أرسل طلبك على واتساب</button>
+      <p class="text-[11px] text-slate-500 font-bold">🔒 لا تشارك الرقم السري (PIN) أو كود التحقق مع أي شخص. التحويل لرقم المحفظة المعروض فقط.</p>
+    </div>
   </main>
 
   <!-- تذييل الصفحة -->
@@ -175,205 +176,206 @@
     }
   </script>
   <script type="module">
-    import { requireOnline, onlineLessons, esc, ytEmbed, protectYouTube, safeUrl, getLessonPrivate, getOnlineSettings, submitPayment, myPayments, DEFAULT_WALLET } from "./platform.js";
+    import { onlineAuth, onlineDb, signInAnonymously, onAuthStateChanged, doc, getDoc, getDocs, setDoc, updateDoc, serverTimestamp, collection, query, where,
+             COL, esc, safeUrl, ytId, secureVideoHtml, initSecurePlayers, getOnlineSettings, DEFAULT_WALLET, codeIdOf, normalizeCode, onlineLessonPrivate } from "./platform.js";
     const $ = (id) => document.getElementById(id);
+    const MAXTRY = 5, WINDOW_MS = 30 * 60 * 1000;
 
     const STAGES = [
-      { id: "primary", ar: "المرحلة الابتدائية", en: "Primary Stage", icon: "fa-child", tint: "bg-blue-500/10 text-blue-500",
-        grades: [["الصف الأول الابتدائي", "Primary 1"], ["الصف الثاني الابتدائي", "Primary 2"], ["الصف الثالث الابتدائي", "Primary 3"],
-                 ["الصف الرابع الابتدائي", "Primary 4"], ["الصف الخامس الابتدائي", "Primary 5"], ["الصف السادس الابتدائي", "Primary 6"]] },
-      { id: "prep", ar: "المرحلة الإعدادية", en: "Preparatory Stage", icon: "fa-book-open-reader", tint: "bg-indigo-500/10 text-indigo-500",
-        grades: [["الصف الأول الإعدادي", "Preparatory 1"], ["الصف الثاني الإعدادي", "Preparatory 2"], ["الصف الثالث الإعدادي", "Preparatory 3"]] },
-      { id: "secondary", ar: "المرحلة الثانوية", en: "Secondary Stage", icon: "fa-user-graduate", tint: "bg-amber-400/10 text-amber-500",
-        grades: [["الصف الأول الثانوي", "Secondary 1"], ["الصف الثاني الثانوي", "Secondary 2"], ["الصف الثالث الثانوي", "Secondary 3"]] }
+      { id: "primary", ar: "المرحلة الابتدائية", grades: ["الصف الأول الابتدائي", "الصف الثاني الابتدائي", "الصف الثالث الابتدائي", "الصف الرابع الابتدائي", "الصف الخامس الابتدائي", "الصف السادس الابتدائي"] },
+      { id: "prep", ar: "المرحلة الإعدادية", grades: ["الصف الأول الإعدادي", "الصف الثاني الإعدادي", "الصف الثالث الإعدادي"] },
+      { id: "secondary", ar: "المرحلة الثانوية", grades: ["الصف الأول الثانوي", "الصف الثاني الثانوي", "الصف الثالث الثانوي"] }
     ];
     const lessonOrder = (l) => { const m = /^الحصة\s*(\d+)$/.exec(String(l.lessonName || "").trim()); return m ? +m[1] : 1000 + (l.createdAt?.seconds || 0) / 1e10; };
+
     const parseVideos = (str) => String(str || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
       const i = l.indexOf("|"); const t = i > -1 ? l.slice(0, i).trim() : ""; const u = (i > -1 ? l.slice(i + 1) : l).trim();
       return /^https?:\/\//i.test(u) ? { title: t, url: u } : null;
     }).filter(Boolean);
     const videoBlocks = (vids) => !vids.length
       ? `<div class="relative w-full aspect-video rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center"><span class="text-slate-300 text-sm font-bold">لم يتم رفع فيديو لهذه الحصة بعد</span></div>`
-      : vids.map((v, i) => {
-          const e = ytEmbed(v.url);
-          return `<div class="space-y-2">${vids.length > 1 || v.title ? `<p class="text-xs font-black text-slate-700 dark:text-slate-200">🎬 ${esc(v.title || "الفيديو " + (i + 1))}</p>` : ""}
-            <div class="relative w-full aspect-video rounded-2xl bg-slate-900 border border-slate-700 overflow-hidden flex items-center justify-center">
-            ${e ? `<iframe class="absolute inset-0 w-full h-full" src="${esc(e)}" title="Lesson video ${i + 1}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="absolute top-0 inset-x-0 h-14 z-10"></div>`
-                : `<a href="${esc(v.url)}" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-6 py-3 rounded-2xl font-black text-sm shadow-xl">فتح الفيديو <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i></a>`}
-            </div></div>`;
-        }).join("");
-    const money = (n) => (n ? `${n} جنيه` : "—");
+      : vids.map((v, i) => `<div class="space-y-2">${vids.length > 1 || v.title ? `<p class="text-xs font-black text-slate-700 dark:text-slate-200">🎬 ${esc(v.title || "الفيديو " + (i + 1))}</p>` : ""}
+          ${ytId(v.url) ? secureVideoHtml(v.url) : `<a href="${esc(v.url)}" target="_blank" rel="noopener" class="inline-block bg-amber-400 hover:bg-amber-500 text-blue-950 px-6 py-3 rounded-2xl font-black text-sm shadow-xl">فتح الفيديو <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i></a>`}</div>`).join("");
+    const notesCard = (links) => `<div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 flex flex-col gap-3">
+        <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-xl"><i class="fa-solid fa-file-pdf"></i></div>
+        <div><h4 class="text-sm font-black text-slate-900 dark:text-white">مذكرات الحصة PDF</h4><p class="text-[11px] text-slate-400">Lesson Notes (PDF)</p></div></div>
+        ${links.length ? links.map((l, i) => `<a href="${esc(l.url)}" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-4 py-2.5 rounded-xl text-xs font-black text-center transition shadow-sm">📄 ${esc(l.title || "المذكرة " + (i + 1))}</a>`).join("")
+          : `<span class="bg-slate-200 dark:bg-slate-800 text-slate-400 px-4 py-2.5 rounded-xl text-xs font-black text-center">لم تُرفع بعد</span>`}</div>`;
+    const examCard = (url) => `<div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 flex flex-col justify-between gap-3">
+        <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl"><i class="fa-solid fa-laptop-code"></i></div>
+        <div><h4 class="text-sm font-black text-slate-900 dark:text-white">الاختبار الإلكتروني</h4><p class="text-[11px] text-slate-400">Electronic Test</p></div></div>
+        ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-4 py-2.5 rounded-xl text-xs font-black text-center transition shadow-sm">ابدأ الاختبار</a>`
+              : `<span class="bg-slate-200 dark:bg-slate-800 text-slate-400 px-4 py-2.5 rounded-xl text-xs font-black text-center">لم يُرفع بعد</span>`}</div>`;
+    const say = (el, text, tone) => { el.textContent = text; el.className = "text-xs font-black " + (tone === "ok" ? "text-emerald-500" : tone === "warn" ? "text-amber-500" : "text-rose-500"); };
 
-    (async () => {
-      const o = await requireOnline();
-      const view = $("olList");
-      if (!/^[a-z0-9]+@students\.elhusseiny\.app$/i.test(o.user.email || "")) {
-        const b = $("backLink"); b.href = "gateway.html"; b.querySelector("span").textContent = "العودة للبوابة / Back";
+    let user = null, settings = {}, mine = [];
+
+    async function ensureAuth() {
+      if (!onlineAuth.currentUser) {
+        await new Promise((res) => { const un = onAuthStateChanged(onlineAuth, () => { un(); res(); }); });
       }
-      const [settings, lessonsRaw] = await Promise.all([getOnlineSettings(), onlineLessons().catch(() => [])]);
-      const lessons = lessonsRaw.sort((a, b) => lessonOrder(a) - lessonOrder(b));
-      const wallet = settings.wallet || DEFAULT_WALLET, monthlyPrice = settings.monthlyPrice || 0, lessonPrice = settings.lessonPrice || 0;
-      const unlocked = new Set(o.unlocked || []);
-      const canOpen = (l) => o.active || unlocked.has(l.id);
+      if (!onlineAuth.currentUser) await signInAnonymously(onlineAuth);
+      return onlineAuth.currentUser;
+    }
 
-      // ---- حالة الاشتراك ----
-      const state = $("olState"), subStatus = $("subStatus");
-      const untilTxt = o.until ? ` حتى ${new Date(o.until).toLocaleDateString("ar-EG")}` : "";
-      if (o.active) {
-        state.className = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-black px-3 py-1 rounded-xl mt-1";
-        state.textContent = "الحالة: مشترك ومفعل ✅" + untilTxt;
-        subStatus.className = "text-xs font-black bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 px-3 py-1 rounded-xl";
-        subStatus.textContent = "مشترك ✅" + untilTxt;
+    // ---- القوائم المنسدلة ----
+    STAGES.forEach((s) => { const o = document.createElement("option"); o.value = s.id; o.textContent = s.ar; $("selStage").appendChild(o); });
+    function fillGrades() {
+      const st = STAGES.find((s) => s.id === $("selStage").value);
+      const sel = $("selGrade"); sel.innerHTML = "";
+      const ph = document.createElement("option"); ph.value = ""; ph.textContent = "اختر الصف"; sel.appendChild(ph);
+      (st ? st.grades : []).forEach((g) => { const o = document.createElement("option"); o.value = g; o.textContent = g; sel.appendChild(o); });
+      loadGradeLessons("");
+    }
+    async function loadGradeLessons(grade) {
+      const box = $("gradeLessons");
+      if (!grade) { box.classList.add("hidden"); return; }
+      try {
+        const snap = await getDocs(query(collection(onlineDb, COL.lessons), where("category", "==", "online"), where("grade", "==", grade)));
+        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => lessonOrder(a) - lessonOrder(b));
+        box.classList.remove("hidden");
+        box.innerHTML = list.length
+          ? `<p class="text-xs font-black text-slate-500">حصص هذا الصف (${list.length}) — لكل حصة كود مستقل:</p>` + list.map((l, i) => `<div class="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2"><span class="text-xs font-black text-slate-900 dark:text-white">${i + 1}. ${esc(l.title || l.lessonName)}</span><span class="text-[11px] text-slate-400"><i class="fa-solid fa-lock"></i> تحتاج كوداً</span></div>`).join("")
+          : `<p class="text-xs text-slate-400">لا توجد حصص منشورة لهذا الصف حتى الآن.</p>`;
+      } catch (e) { box.classList.add("hidden"); }
+    }
+    $("selStage").addEventListener("change", fillGrades);
+    $("selGrade").addEventListener("change", () => { loadGradeLessons($("selGrade").value); });
+    fillGrades();
+
+    // ---- تفعيل الكود: محاولة محسوبة (5 كل 30 دقيقة) ثم ربط الجهاز ----
+    async function redeem(grade, rawCode, name, parentPhone) {
+      const cid = await codeIdOf(rawCode);
+      const aRef = doc(onlineDb, COL.attempts, user.uid);
+      let prev = null; try { const s = await getDoc(aRef); prev = s.exists() ? s.data() : null; } catch (e) {}
+      const count = prev ? (prev.count || 0) : 0;
+      const last = prev?.lastAt?.toMillis ? prev.lastAt.toMillis() : 0;
+      const expired = !prev || (Date.now() - last > WINDOW_MS + 5000);
+      const order = expired ? [1].concat(count < MAXTRY ? [count + 1] : []) : (count < MAXTRY ? [count + 1] : []);
+      let counted = false;
+      for (const n of order) { try { await setDoc(aRef, { count: n, pending: cid, lastAt: serverTimestamp() }); counted = true; break; } catch (e) {} }
+      if (!counted) return { status: "locked", until: last + WINDOW_MS };
+
+      const cRef = doc(onlineDb, COL.codes, cid);
+      const base = { status: "active", usedBy: user.uid, studentName: name, parentPhone, claimGrade: grade };
+      let bound = false;
+      try { await updateDoc(cRef, { ...base, firstUseAt: serverTimestamp() }); bound = true; } catch (e) {}
+      if (!bound) { try { await updateDoc(cRef, base); bound = true; } catch (e) {} }
+      if (!bound) {
+        let used = count + 1; try { const s = await getDoc(aRef); if (s.exists()) used = s.data().count || used; } catch (e) {}
+        return { status: "invalid", remaining: Math.max(0, MAXTRY - used) };
+      }
+      const c = (await getDoc(cRef)).data();
+      try { await setDoc(doc(onlineDb, COL.access, user.uid + "__" + c.lessonId), { uid: user.uid, codeId: cid, lessonId: c.lessonId }); } catch (e) {}
+      return { status: "ok", lessonId: c.lessonId };
+    }
+
+    $("btnStart").addEventListener("click", () => { $("startCard").classList.add("hidden"); $("entryCard").classList.remove("hidden"); $("entryCard").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    $("btnCancelEntry").addEventListener("click", () => { $("entryCard").classList.add("hidden"); $("startCard").classList.remove("hidden"); });
+
+    $("btnRedeem").addEventListener("click", async () => {
+      const msg = $("entryMsg"), btn = $("btnRedeem");
+      const grade = $("selGrade").value, name = $("inName").value.trim();
+      const digits = (v) => String(v || "").replace(/[\s\-]/g, "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+      const phone = digits($("inParent").value), code = normalizeCode($("inCode").value);
+      if (!user) return say(msg, "الخدمة غير جاهزة حالياً. حدّث الصفحة أو تواصل مع المستر.", "err");
+      if (!grade) return say(msg, "اختر المرحلة ثم الصف.", "err");
+      if (name.length < 2) return say(msg, "اكتب اسمك.", "err");
+      if (!/^01\d{9}$/.test(phone)) return say(msg, "اكتب رقم ولي الأمر صحيحاً (11 رقماً يبدأ بـ 01).", "err");
+      if (code.length < 8) return say(msg, "اكتب كود الحصة كاملاً (10 خانات).", "err");
+      btn.disabled = true; btn.classList.add("opacity-60");
+      say(msg, "جاري التحقق من الكود...", "warn");
+      try {
+        const r = await redeem(grade, code, name, phone);
+        if (r.status === "ok") {
+          say(msg, "تم تفعيل الكود ✅", "ok"); $("inCode").value = "";
+          await loadMine(); await openLesson(r.lessonId);
+        } else if (r.status === "locked") {
+          const mins = Math.max(1, Math.ceil((r.until - Date.now()) / 60000));
+          say(msg, `تم إيقاف المحاولات مؤقتاً (استهلكت ${MAXTRY} محاولات). حاول بعد ${mins} دقيقة تقريباً.`, "err");
+        } else {
+          say(msg, `الكود غير صحيح، أو لا يتبع هذا الصف، أو مستخدم على جهاز آخر. المحاولات المتبقية: ${r.remaining}`, "err");
+        }
+      } catch (e) { say(msg, "حدث خطأ غير متوقع، حاول مرة أخرى.", "err"); }
+      btn.disabled = false; btn.classList.remove("opacity-60");
+    });
+
+    // ---- حصصي ----
+    async function loadMine() {
+      let accessDocs = [], codes = [];
+      try { accessDocs = (await getDocs(query(collection(onlineDb, COL.access), where("uid", "==", user.uid)))).docs.map((d) => d.data()); } catch (e) {}
+      try { codes = (await getDocs(query(collection(onlineDb, COL.codes), where("usedBy", "==", user.uid)))).docs.map((d) => ({ id: d.id, ...d.data() })); } catch (e) {}
+      const have = new Set(accessDocs.map((a) => a.lessonId));
+      for (const c of codes) {
+        if (c.status === "active" && !have.has(c.lessonId)) {
+          try { await setDoc(doc(onlineDb, COL.access, user.uid + "__" + c.lessonId), { uid: user.uid, codeId: c.id, lessonId: c.lessonId }); have.add(c.lessonId); } catch (e) {}
+        }
+      }
+      mine = codes.sort((a, b) => (b.firstUseAt?.seconds || 0) - (a.firstUseAt?.seconds || 0));
+      const box = $("mineList");
+      $("mineCard").classList.toggle("hidden", !mine.length);
+      const open = mine.filter((c) => daysLeft(c) > 0 && c.status === "active").length;
+      const st = $("olState");
+      st.textContent = mine.length ? `حصصي المفتوحة: ${open}` : "ادخل بكود الحصة";
+      box.innerHTML = mine.map((c) => {
+        const d = daysLeft(c), ok = c.status === "active" && d > 0;
+        return `<button data-lid="${esc(c.lessonId)}" ${ok ? "" : "disabled"} class="mine-item w-full flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 ${ok ? "hover:border-amber-400" : "opacity-60"} transition text-right">
+          <div><h4 class="text-sm font-black text-slate-900 dark:text-white">${esc(c.lessonTitle || c.lessonName)}</h4><p class="text-[11px] text-slate-400">${esc(c.grade)}</p></div>
+          <span class="${ok ? "bg-amber-400 text-blue-950" : "bg-slate-200 dark:bg-slate-800 text-slate-500"} px-4 py-2 rounded-xl text-xs font-black">${ok ? `دخول الحصة (متبقي ${d} يوم)` : (c.status === "revoked" ? "موقوف" : "انتهت المدة")}</span></button>`;
+      }).join("");
+    }
+    function daysLeft(c) {
+      if (!c.firstUseAt?.toMillis) return 0;
+      return Math.ceil((c.firstUseAt.toMillis() + (c.days || 30) * 86400000 - Date.now()) / 86400000);
+    }
+    $("mineList").addEventListener("click", (e) => { const b = e.target.closest(".mine-item"); if (b && !b.disabled) openLesson(b.dataset.lid); });
+
+    // ---- عارض الحصة ----
+    async function openLesson(lid) {
+      const v = $("viewer");
+      v.classList.remove("hidden"); v.innerHTML = `<p class="text-xs text-slate-400 font-bold text-center py-6">جاري تحميل الحصة...</p>`;
+      v.scrollIntoView({ behavior: "smooth", block: "start" });
+      let meta = null, c = null, denied = false;
+      try { const m = await getDoc(doc(onlineDb, COL.lessons, lid)); meta = m.exists() ? m.data() : null; } catch (e) {}
+      try { c = await onlineLessonPrivate(lid); } catch (e) { denied = true; }
+      const back = `<button id="viewerBack" type="button" class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-xl text-xs font-black transition"><i class="fa-solid fa-arrow-right"></i> إغلاق الحصة</button>`;
+      const title = esc(meta?.title || meta?.lessonName || "الحصة");
+      if (denied) {
+        v.innerHTML = `<div class="flex justify-between items-center gap-3"><h3 class="text-base font-black text-slate-900 dark:text-white">${title}</h3>${back}</div>
+          <div class="rounded-2xl bg-rose-500/10 border border-rose-500/30 p-5 text-center space-y-2"><i class="fa-solid fa-lock text-2xl text-rose-500"></i>
+          <p class="text-sm font-black text-slate-900 dark:text-white">لا يمكن فتح هذه الحصة</p>
+          <p class="text-xs text-slate-500">انتهت مدة الكود أو تم إيقافه أو أنه مفعّل على جهاز آخر. اطلب كوداً جديداً من المستر.</p></div>`;
       } else {
-        state.className = "bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] font-black px-3 py-1 rounded-xl mt-1";
-        state.textContent = unlocked.size ? `الحالة: غير مشترك | حصص مفتوحة: ${unlocked.size}` : "الحالة: غير مشترك";
-        subStatus.className = "text-xs font-black bg-slate-500/10 text-slate-500 border border-slate-500/20 px-3 py-1 rounded-xl";
-        subStatus.textContent = "غير مشترك";
+        v.innerHTML = `<div class="flex justify-between items-center gap-3"><h3 class="text-base font-black text-slate-900 dark:text-white">${title}</h3>${back}</div>
+          ${c.homework ? `<p class="text-xs font-bold text-slate-500 dark:text-slate-300 bg-amber-400/10 border border-amber-400/20 rounded-xl px-3 py-2">📚 الواجب المطلوب: ${esc(c.homework)}</p>` : ""}
+          ${videoBlocks(parseVideos(c.video))}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${examCard(safeUrl(c.quiz))}${notesCard(parseVideos(c.pdf))}</div>`;
+        initSecurePlayers(v);
       }
-      $("olCount").textContent = `إجمالي الحصص: ${lessons.length} حصة`;
-      if (o.isStudent) $("subCard").classList.add("hidden");
-      $("priceMonthly").textContent = money(monthlyPrice);
-      $("priceLesson").textContent = money(lessonPrice);
+      $("viewerBack").addEventListener("click", () => { v.classList.add("hidden"); v.innerHTML = ""; window.scrollTo({ top: 0, behavior: "smooth" }); });
+    }
 
-      // ---- الدفع ----
-      let payCtx = null, payments = [];
-      const planTxt = (p) => (p.plan === "monthly" ? "اشتراك شهري" : `حصة: ${esc(p.lessonTitle || "")}`);
-      async function loadPayments() {
-        try { payments = await myPayments(o.user); } catch (e) { payments = []; }
-        const label = { pending: ["قيد المراجعة ⏳", "text-amber-500"], approved: ["تم التأكيد ✅", "text-emerald-500"], rejected: ["مرفوض ❌", "text-rose-500"] };
-        $("myPayments").innerHTML = payments.length ? `<h4 class="text-xs font-black text-slate-500 pt-2">طلباتي السابقة</h4>` + payments.slice(0, 6).map((p) =>
-          `<div class="flex flex-wrap justify-between gap-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-[11px] font-bold"><span>${planTxt(p)} | ${esc(p.amount)} جنيه</span><span class="${(label[p.status] || label.pending)[1]}">${(label[p.status] || label.pending)[0]}</span></div>`).join("") : "";
-      }
-      function openPay(plan, lesson) {
-        const amount = plan === "monthly" ? monthlyPrice : lessonPrice;
-        const msg = $("payMsg");
-        $("payBox").classList.remove("hidden");
-        if (!amount) { $("payTitle").textContent = "الدفع"; msg.className = "text-xs font-bold text-rose-500"; msg.textContent = "لم يحدد المستر السعر بعد. تواصل معه عبر الواتساب."; $("payForm").classList.add("hidden"); $("subCard").scrollIntoView({ behavior: "smooth" }); return; }
-        if (payments.some((p) => p.status === "pending" && p.plan === plan && (plan === "monthly" || p.lessonId === lesson.id))) {
-          $("payTitle").textContent = "طلبك قيد المراجعة"; msg.className = "text-xs font-bold text-amber-600"; msg.textContent = "لديك طلب مماثل قيد المراجعة بالفعل. سيتم التفعيل بعد تأكيد المستر استلام المبلغ.";
-          $("payForm").classList.add("hidden"); $("subCard").scrollIntoView({ behavior: "smooth" }); return;
-        }
-        payCtx = { plan, lessonId: lesson ? lesson.id : "", lessonTitle: lesson ? (lesson.title || lesson.lessonName) : "", amount };
-        $("payForm").classList.remove("hidden");
-        $("payTitle").textContent = plan === "monthly" ? "اشتراك شهري (30 يوماً)" : `فتح الحصة: ${payCtx.lessonTitle}`;
-        $("payAmount").textContent = amount; $("payWallet").textContent = wallet;
-        msg.className = "text-xs font-bold"; msg.textContent = "";
-        $("subCard").scrollIntoView({ behavior: "smooth" });
-      }
-      $("btnPayMonthly").addEventListener("click", () => openPay("monthly"));
+    // ---- الدفع ----
+    async function initPay() {
+      settings = await getOnlineSettings();
+      const wallet = settings.wallet || DEFAULT_WALLET, price = settings.lessonPrice || 0;
+      $("payPrice").textContent = price ? price + " جنيه" : "اسأل المستر";
+      $("payWallet").textContent = wallet;
       $("btnCopyWallet").addEventListener("click", () => { navigator.clipboard.writeText(wallet).then(() => { $("btnCopyWallet").textContent = "تم النسخ ✓"; setTimeout(() => { $("btnCopyWallet").textContent = "نسخ الرقم"; }, 1500); }); });
-      $("btnSendPay").addEventListener("click", async () => {
-        const from = $("payFrom").value.trim(), ref = $("payRef").value.trim(), msg = $("payMsg");
-        if (!payCtx) return;
-        if (!/^01\d{9}$/.test(from)) { msg.className = "text-xs font-bold text-rose-500"; msg.textContent = "اكتب رقم الهاتف الذي حوّلت منه (11 رقماً يبدأ بـ 01)."; return; }
-        try {
-          await submitPayment(o.user, { name: o.name, ...payCtx, fromPhone: from, ref });
-          msg.className = "text-xs font-bold text-emerald-500"; msg.textContent = "تم إرسال طلبك ✅ سيتم التفعيل بعد أن يتأكد المستر من وصول المبلغ، ثم حدّث الصفحة.";
-          $("payFrom").value = ""; $("payRef").value = ""; payCtx = null; $("payForm").classList.add("hidden");
-          await loadPayments();
-        } catch (e) { msg.className = "text-xs font-bold text-rose-500"; msg.textContent = "تعذر إرسال الطلب، حاول مرة أخرى."; }
+      $("btnWhats").addEventListener("click", () => {
+        const g = $("selGrade").value;
+        const text = `مرحباً مستر محمد، أريد كود حصة أونلاين.${g ? " الصف: " + g + "." : ""} حوّلت المبلغ على محفظة ${wallet}.`;
+        window.open("https://wa.me/201225909390?text=" + encodeURIComponent(text), "_blank", "noopener");
       });
-      loadPayments();
+    }
+    initPay();
 
-      // ---- التنقل: مرحلة ← صف ← حصص ← تفاصيل الحصة ----
-      const path = { stage: null, grade: null, lesson: null };
-      const lessonsOf = (grade) => lessons.filter((l) => l.grade === grade);
-      const stageCount = (st) => st.grades.reduce((n, g) => n + lessonsOf(g[0]).length, 0);
-      const back = (label) => `<button data-go="back" class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-xl text-xs font-black transition"><i class="fa-solid fa-arrow-right"></i> ${label}</button>`;
-      const crumb = (parts) => `<div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-slate-400">${parts.join('<i class="fa-solid fa-angle-left text-[9px]"></i>')}</div>`;
-
-      function linkCard(icon, tint, title, en, url, btnText) {
-        return `<div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 flex flex-col justify-between gap-3">
-          <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl ${tint} flex items-center justify-center text-xl"><i class="fa-solid ${icon}"></i></div>
-          <div><h4 class="text-sm font-black text-slate-900 dark:text-white">${title}</h4><p class="text-[11px] text-slate-400">${en}</p></div></div>
-          ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-4 py-2.5 rounded-xl text-xs font-black text-center transition shadow-sm">${btnText}</a>`
-                : `<span class="bg-slate-200 dark:bg-slate-800 text-slate-400 px-4 py-2.5 rounded-xl text-xs font-black text-center">لم يُرفع بعد</span>`}</div>`;
-      }
-
-      async function renderLesson(l, st) {
-        const head = `<div class="flex flex-wrap items-center justify-between gap-3">${crumb([`<span>${st.ar}</span>`, `<span>${esc(path.grade)}</span>`, `<span class="text-amber-500">${esc(l.lessonName)}</span>`])}${back("رجوع للحصص / Back")}</div>
-          <h3 class="text-lg font-black text-slate-900 dark:text-white">${esc(l.title || l.lessonName)}</h3>`;
-        view.innerHTML = head + `<p class="text-xs text-slate-400 font-bold py-6 text-center">جاري تحميل الحصة...</p>`;
-        let c = null, denied = !canOpen(l);
-        if (!denied) { try { c = await getLessonPrivate(l.id); } catch (e) { denied = true; } }
-        if (path.lesson !== l.id) return;
-        if (denied) {
-          view.innerHTML = head + `<div class="rounded-2xl bg-amber-400/10 border border-amber-400/30 p-6 space-y-4 text-center">
-            <i class="fa-solid fa-lock text-3xl text-amber-500"></i>
-            <p class="text-sm font-black text-slate-900 dark:text-white">هذه الحصة للمشتركين</p>
-            <p class="text-xs text-slate-500">اشترك شهرياً لفتح كل الحصص، أو افتح هذه الحصة فقط.</p>
-            <div class="flex flex-wrap justify-center gap-3">
-              <button data-pay="monthly" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-5 py-2.5 rounded-xl text-xs font-black transition">اشترك شهرياً (${money(monthlyPrice)})</button>
-              <button data-pay="lesson" class="bg-white dark:bg-slate-800 border border-amber-400 text-amber-600 dark:text-amber-400 px-5 py-2.5 rounded-xl text-xs font-black transition">افتح هذه الحصة فقط (${money(lessonPrice)})</button>
-            </div></div>`;
-          return;
-        }
-        c = c || {};
-        const vids = parseVideos(c.video);
-        view.innerHTML = head + `${c.homework ? `<p class="text-xs font-bold text-slate-500 dark:text-slate-300 bg-amber-400/10 border border-amber-400/20 rounded-xl px-3 py-2">📚 الواجب المطلوب: ${esc(c.homework)}</p>` : ""}
-          ${videoBlocks(vids)}
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${linkCard("fa-laptop-code", "bg-amber-500/10 text-amber-500", "الاختبار الإلكتروني", "Electronic Test", safeUrl(c.quiz), "ابدأ الاختبار")}
-            ${linkCard("fa-file-pdf", "bg-rose-500/10 text-rose-500", "مذكرة الحصة PDF", "Lesson Notes (PDF)", safeUrl(c.pdf), "فتح / تحميل المذكرة")}
-          </div>`;
-        protectYouTube(view);
-      }
-
-      function render() {
-        if (!path.stage) {
-          view.innerHTML = `<p class="text-xs text-slate-400 font-bold">اختر المرحلة الدراسية للبدء / Choose your stage</p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">${STAGES.map((st) => `
-              <button data-go="stage:${st.id}" class="group bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-amber-400 rounded-3xl p-6 text-center space-y-3 transition hover:-translate-y-1 shadow">
-                <div class="w-16 h-16 mx-auto rounded-2xl ${st.tint} flex items-center justify-center text-3xl group-hover:scale-110 transition"><i class="fa-solid ${st.icon}"></i></div>
-                <h4 class="text-base font-black text-slate-900 dark:text-white">${st.ar}</h4>
-                <p class="text-xs font-bold text-slate-400">${st.en}</p>
-                <span class="inline-block text-[11px] font-black bg-amber-400/10 text-amber-500 border border-amber-400/20 px-3 py-1 rounded-xl">${stageCount(st)} حصة</span>
-              </button>`).join("")}</div>`;
-          return;
-        }
-        const st = STAGES.find((s) => s.id === path.stage);
-        if (!path.grade) {
-          view.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3">${crumb([`<span>الأقسام</span>`, `<span class="text-amber-500">${st.ar} / ${st.en}</span>`])}${back("رجوع / Back")}</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">${st.grades.map(([ar, en], i) => `
-              <button data-go="grade:${esc(ar)}" class="group bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-amber-400 rounded-2xl p-5 flex items-center gap-4 text-right transition hover:-translate-y-1">
-                <div class="w-14 h-14 rounded-2xl ${st.tint} flex items-center justify-center font-black text-lg flex-shrink-0">${i + 1}</div>
-                <div class="min-w-0"><h4 class="text-sm font-black text-slate-900 dark:text-white">${ar}</h4><p class="text-[11px] text-slate-400">${en}</p>
-                <span class="text-[11px] font-black text-amber-500">${lessonsOf(ar).length} حصة</span></div></button>`).join("")}</div>`;
-          return;
-        }
-        const gradeEn = (st.grades.find((g) => g[0] === path.grade) || ["", ""])[1];
-        const gl = lessonsOf(path.grade);
-        if (!path.lesson) {
-          view.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-3">${crumb([`<span>الأقسام</span>`, `<span>${st.ar}</span>`, `<span class="text-amber-500">${esc(path.grade)} / ${gradeEn}</span>`])}${back("رجوع / Back")}</div>
-            ${gl.length ? `<div class="space-y-3">${gl.map((l, i) => `
-              <button data-go="lesson:${esc(l.id)}" class="w-full flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400 transition gap-4 text-right">
-                <div class="flex items-center gap-3.5"><div class="w-12 h-12 rounded-2xl ${st.tint} flex items-center justify-center font-black text-base">${String(i + 1).padStart(2, "0")}</div>
-                <div><h4 class="text-sm font-black text-slate-900 dark:text-white">${esc(l.title || l.lessonName)}</h4><p class="text-[11px] text-slate-400">${esc(l.lessonName)}</p></div></div>
-                ${canOpen(l) ? `<span class="bg-amber-400 text-blue-950 px-4 py-2 rounded-xl text-xs font-black">دخول الحصة <i class="fa-solid fa-arrow-left mr-1"></i></span>`
-                             : `<span class="bg-slate-200 dark:bg-slate-800 text-slate-500 px-4 py-2 rounded-xl text-xs font-black"><i class="fa-solid fa-lock mr-1"></i> مقفلة</span>`}
-              </button>`).join("")}</div>` : `<p class="text-xs text-slate-400 text-center py-6">لا توجد حصص منشورة لهذا الصف حتى الآن.</p>`}`;
-          return;
-        }
-        const l = gl.find((x) => x.id === path.lesson);
-        if (!l) { path.lesson = null; return render(); }
-        renderLesson(l, st);
-      }
-
-      view.addEventListener("click", (e) => {
-        const pay = e.target.closest("[data-pay]");
-        if (pay) { const l = lessons.find((x) => x.id === path.lesson); openPay(pay.dataset.pay, l); return; }
-        const b = e.target.closest("[data-go]");
-        if (!b) return;
-        const [kind, ...rest] = b.dataset.go.split(":");
-        const val = rest.join(":");
-        if (kind === "stage") { path.stage = val; path.grade = null; path.lesson = null; }
-        else if (kind === "grade") { path.grade = val; path.lesson = null; }
-        else if (kind === "lesson") { path.lesson = val; }
-        else if (kind === "back") { if (path.lesson) path.lesson = null; else if (path.grade) path.grade = null; else path.stage = null; }
-        render();
-        view.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      render();
+    // ---- البدء ----
+    (async () => {
+      const back = $("backLink"); if (back) { back.href = "gateway.html"; const sp = back.querySelector("span"); if (sp) sp.textContent = "العودة للبوابة / Back"; }
+      try { user = await ensureAuth(); }
+      catch (e) { console.error(e); say($("entryMsg"), "الخدمة غير مفعّلة بعد (تسجيل الدخول المجهول). تواصل مع المستر.", "err"); $("olState").textContent = "الخدمة غير جاهزة"; return; }
+      await loadMine();
     })();
   </script>
 </body>
