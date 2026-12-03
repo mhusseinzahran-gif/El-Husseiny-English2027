@@ -1,13 +1,17 @@
 // منصة El Husseiny English - الملف المشترك لكل الصفحات (Firebase)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAuth, signInAnonymously, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
-export { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, collection, doc, getDoc, getDocs, setDoc, addDoc, serverTimestamp, query, where };
+// تطبيق منفصل لدخول الطلاب بالكود (هوية مجهولة لكل جهاز) حتى لا يتعارض مع دخول المعلم أو طلاب السنتر
+export const onlineApp = initializeApp(firebaseConfig, "online");
+export const onlineAuth = getAuth(onlineApp);
+export const onlineDb = getFirestore(onlineApp);
+export { signInAnonymously, updateDoc, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, collection, doc, getDoc, getDocs, setDoc, addDoc, serverTimestamp, query, where };
 
 // ===== أسماء المجموعات في قاعدة البيانات =====
 export const COL = {
@@ -19,7 +23,10 @@ export const COL = {
   lessonsPrivate: "platform_lessons_private",
   payments: "platform_payments",
   settings: "platform_settings",
-  visitor: "platform_visitor"
+  visitor: "platform_visitor",
+  codes: "platform_codes",
+  access: "platform_access",
+  attempts: "platform_attempts"
 };
 export const DEFAULT_WALLET = "01011987141";
 
@@ -54,6 +61,10 @@ export function lessonId(category, grade, group, name) {
   return `${category}_${h1.toString(36)}${h2.toString(36)}`;
 }
 
+export function ytId(url) {
+  const m = String(url || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : "";
+}
 export function ytEmbed(url) {
   if (!url) return "";
   const m = String(url).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
@@ -202,3 +213,122 @@ export const driveImage = (u) => {
   const m = String(u || "").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
   return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200` : u;
 };
+
+
+// ===== مشغّل فيديو آمن: يخفي أزرار يوتيوب (مشاركة، مقترحات، شعار، عنوان) ويستبدلها بأزرار تحكم خاصة بالمنصة =====
+const SP_CSS = `
+.sp{border-radius:16px;overflow:hidden;background:#000;border:1px solid #334155;user-select:none;-webkit-user-select:none}
+.sp-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000}
+.sp-frame{position:absolute;left:0;width:100%;top:calc(-1 * max(16%, 64px));height:calc(100% + 2 * max(16%, 64px));border:0;pointer-events:none}
+.sp-shield{position:absolute;inset:0;z-index:10;cursor:pointer}
+.sp-big{position:absolute;inset:0;z-index:11;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .2s}
+.sp-big span{width:72px;height:72px;border-radius:50%;background:rgba(251,191,36,.95);color:#0b132b;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.sp.playing .sp-big{opacity:0}
+.sp-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0f172a;color:#fff;direction:ltr}
+.sp-bar button{background:none;border:0;color:#fbbf24;font-size:16px;cursor:pointer;padding:4px 6px;line-height:1}
+.sp-seek{flex:1;min-width:60px;accent-color:#fbbf24;height:4px;cursor:pointer}
+.sp-time{font-size:11px;font-weight:700;white-space:nowrap;color:#cbd5e1}
+.sp-speed{background:#1e293b;color:#fbbf24;border:1px solid #334155;border-radius:6px;font-size:11px;padding:2px 4px}
+.sp:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0;border:0}
+.sp:fullscreen .sp-stage{width:min(100vw, calc((100vh - 56px) * 16 / 9));margin:0 auto}
+`;
+function injectSpCss() {
+  if (document.getElementById("sp-css")) return;
+  const st = document.createElement("style");
+  st.id = "sp-css"; st.textContent = SP_CSS;
+  document.head.appendChild(st);
+}
+
+export function secureVideoHtml(url) {
+  const id = ytId(url);
+  if (!id) return "";
+  const src = `https://www.youtube.com/embed/${id}?controls=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&fs=0&disablekb=1&origin=${encodeURIComponent(location.origin)}`;
+  return `<div class="sp">
+    <div class="sp-stage">
+      <iframe class="sp-frame" src="${src}" title="Lesson video" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe>
+      <div class="sp-shield"></div>
+      <div class="sp-big"><span><i class="fa-solid fa-play" style="margin-left:4px"></i></span></div>
+    </div>
+    <div class="sp-bar">
+      <button type="button" class="sp-play" aria-label="Play"><i class="fa-solid fa-play"></i></button>
+      <input type="range" class="sp-seek" min="0" max="1000" value="0" aria-label="Seek">
+      <span class="sp-time">0:00 / 0:00</span>
+      <button type="button" class="sp-mute" aria-label="Mute"><i class="fa-solid fa-volume-high"></i></button>
+      <select class="sp-speed" aria-label="Speed"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+      <button type="button" class="sp-full" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+    </div>
+  </div>`;
+}
+
+function spFallback(box) {
+  // لو تعذر تحميل واجهة يوتيوب: مشغّل عادي مع غطاء على الشريط العلوي فقط
+  const f = box.querySelector(".sp-frame");
+  f.style.cssText = "pointer-events:auto;top:0;height:100%";
+  f.src = f.src.replace("controls=0", "controls=1").replace("fs=0", "fs=1");
+  box.querySelector(".sp-bar").style.display = "none";
+  box.querySelector(".sp-big").remove();
+  box.querySelector(".sp-shield").style.cssText = "position:absolute;top:0;left:0;right:0;height:56px;cursor:default";
+}
+
+function spSetup(box) {
+  const q = (s) => box.querySelector(s);
+  const frame = q(".sp-frame"), playBtn = q(".sp-play"), seek = q(".sp-seek"), timeEl = q(".sp-time");
+  const muteBtn = q(".sp-mute"), speed = q(".sp-speed"), fullBtn = q(".sp-full"), shield = q(".sp-shield");
+  const canFull = !!(box.requestFullscreen || box.webkitRequestFullscreen);
+  if (!canFull) fullBtn.style.display = "none";
+  let player, timer = null, dragging = false;
+  const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  const icon = (btn, cls) => { btn.innerHTML = `<i class="fa-solid ${cls}"></i>`; };
+  const tick = () => {
+    if (!box.isConnected) { clearInterval(timer); timer = null; return; }
+    if (!player || !player.getCurrentTime) return;
+    const d = player.getDuration() || 0, c = player.getCurrentTime() || 0;
+    if (!dragging) seek.value = d ? Math.round((c / d) * 1000) : 0;
+    timeEl.textContent = fmt(c) + " / " + fmt(d);
+  };
+  const onState = (e) => {
+    const playing = e.data === 1;
+    box.classList.toggle("playing", playing);
+    icon(playBtn, playing ? "fa-pause" : "fa-play");
+    if (playing) { if (!timer) timer = setInterval(tick, 400); } else { clearInterval(timer); timer = null; tick(); }
+    if (e.data === 0) { try { player.stopVideo(); } catch (_) {} }   // نهاية الفيديو: نعيده للبداية بلا شاشة مقترحات
+  };
+  player = new window.YT.Player(frame, { events: { onReady: tick, onStateChange: onState } });
+  const toggle = () => { try { player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); } catch (_) {} };
+  shield.addEventListener("click", toggle);
+  playBtn.addEventListener("click", toggle);
+  shield.addEventListener("contextmenu", (e) => e.preventDefault());
+  shield.addEventListener("dblclick", () => fullBtn.click());
+  seek.addEventListener("input", () => { dragging = true; const d = player.getDuration() || 0; timeEl.textContent = fmt((seek.value / 1000) * d) + " / " + fmt(d); });
+  seek.addEventListener("change", () => { const d = player.getDuration() || 0; player.seekTo((seek.value / 1000) * d, true); dragging = false; });
+  muteBtn.addEventListener("click", () => { if (player.isMuted()) { player.unMute(); icon(muteBtn, "fa-volume-high"); } else { player.mute(); icon(muteBtn, "fa-volume-xmark"); } });
+  speed.addEventListener("change", () => player.setPlaybackRate(parseFloat(speed.value)));
+  fullBtn.addEventListener("click", () => {
+    if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+    else { (box.requestFullscreen || box.webkitRequestFullscreen).call(box); }
+  });
+  document.addEventListener("fullscreenchange", () => icon(fullBtn, document.fullscreenElement === box ? "fa-compress" : "fa-expand"));
+}
+
+export async function initSecurePlayers(root = document) {
+  injectSpCss();
+  const boxes = Array.from(root.querySelectorAll(".sp:not([data-ready])"));
+  if (!boxes.length) return;
+  boxes.forEach((b) => { b.dataset.ready = "1"; });
+  await Promise.race([loadYtApi(), new Promise((r) => setTimeout(r, 8000))]);
+  boxes.forEach((b) => { if (window.YT && window.YT.Player) spSetup(b); else spFallback(b); });
+}
+
+
+// ===== أكواد حصص الأونلاين =====
+export const normalizeCode = (c) => String(c || "").replace(/\s+/g, "").toUpperCase().replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+export async function sha256Hex(s) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+// معرّف مستند الكود = بصمة الكود (لا يمكن استنتاج الكود منها)
+export async function codeIdOf(code) { return (await sha256Hex("EH-CODE|" + normalizeCode(code))).slice(0, 40); }
+export async function onlineLessonPrivate(lid) {        // يرمي permission-denied لو الكود منتهي/موقوف/على جهاز آخر
+  const s = await getDoc(doc(onlineDb, COL.lessonsPrivate, lid));
+  return s.exists() ? s.data() : {};
+}
