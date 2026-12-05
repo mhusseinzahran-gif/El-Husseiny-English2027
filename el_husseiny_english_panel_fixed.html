@@ -210,6 +210,11 @@
           <input type="email" id="inEmail" dir="ltr" placeholder="student@gmail.com" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none">
         </div>
 
+        <div class="space-y-1 md:col-span-3">
+          <label class="text-xs font-bold text-slate-700 dark:text-slate-300">اسم العرض في لوحة الشرف (اختياري - للأسماء المركبة مثل: عبد الرحمن أحمد، وإلا يُعرض أول اسمين)</label>
+          <input type="text" id="inDisplayName" maxlength="40" placeholder="مثال: عبد الرحمن أحمد" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none">
+        </div>
+
         <div class="md:col-span-3 flex justify-end gap-3 pt-2">
           <button type="button" id="btnCancelEdit" onclick="cancelEditStudent()" class="hidden bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 px-6 py-3 rounded-xl font-black text-xs transition flex items-center gap-2">
             <i class="fa-solid fa-xmark"></i> إلغاء التعديل
@@ -608,6 +613,19 @@
         </table>
       </div>
     </div>
+    <!-- لوحة الشرف -->
+    <div id="honorAdmin" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
+      <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-trophy text-amber-500"></i> 10. لوحة الشرف (دورة كل 4 أسابيع)</h3>
+      <p class="text-xs text-slate-400">تتجدد كل <b class="text-amber-400">28 يوماً</b> من تاريخ البداية، وتحسب عملات حصص السنتر التي <b class="text-amber-400">حُفظت</b> داخل الدورة. المتعادلون يتشاركون المركز. تظهر لكل مجموعة في قسم العملات عند الطلاب بالاسم الأول واسم الأب، وتتحدث تلقائياً بعد حفظ الحضور أو الدرجات (خلال ثوانٍ، والمعلم لازم يكون فاتح اللوحة).</p>
+      <div class="flex flex-wrap items-end gap-3">
+        <label class="space-y-1 block text-xs font-bold text-slate-400">تاريخ بداية الدورة الأولى<input type="date" id="hStart" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400 block"></label>
+        <button type="button" onclick="saveHonorSettings()" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-5 py-2.5 rounded-xl font-black text-xs transition shadow-md">حفظ التاريخ</button>
+        <button type="button" onclick="publishHonorNow()" class="bg-slate-800 border border-slate-700 text-amber-400 px-5 py-2.5 rounded-xl font-black text-xs transition">نشر لوحة الشرف الآن</button>
+        <span id="hMsg" class="text-xs font-black"></span>
+      </div>
+      <p id="hCycle" class="text-xs font-black text-amber-400"></p>
+      <div id="hPreview" class="space-y-2"></div>
+    </div>
   </main>
 
   <footer class="w-full text-center py-6 text-[11px] text-slate-400 font-bold">
@@ -622,6 +640,7 @@
     import { auth, db, COL, STUDENT_DOMAIN, sKey, studentEmail, studentPass, lessonId, totalCoins, esc,
              signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged,
              collection, doc, setDoc, getDocs, query, where, DEFAULT_WALLET, safeUrl, codeIdOf } from "./platform.js";
+    import { honorGroupId } from "./honor.js";
 
     // تطبيق ثانوي لإنشاء حسابات دخول الطلاب بدون تسجيل خروج المعلم
     const secAuth = getAuth(initializeApp(firebaseConfig, "secondary"));
@@ -639,6 +658,8 @@
     let fetchTimer = null;
     let groupsLoaded = false, studentsLoaded = false, inlineDirty = false;
     let privateData = {}, visitorList = [], paymentsList = [], onlineSettings = {};
+    let recordsLoaded = false, lessonsLoaded = false, honorDocsLoaded = 0, honorSettings = {}, honorTimer = null, honorPreview = [];
+    const honorLast = new Map();
 
     const $ = (id) => document.getElementById(id);
     const byName = (a, b) => String(a.name).localeCompare(String(b.name), 'ar');
@@ -678,7 +699,7 @@
 
       unsubs.push(onSnapshot(collection(db, COL.groups), (snap) => {
         customGroups = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byName);
-        groupsLoaded = true;
+        groupsLoaded = true; scheduleHonor();
         renderGroupsBadges();
         populateAllGroupDropdowns();
         loadAttendanceTable();
@@ -687,7 +708,7 @@
 
       unsubs.push(onSnapshot(collection(db, COL.students), (snap) => {
         studentsData = snap.docs.map(d => d.data()).sort(byName);
-        studentsLoaded = true;
+        studentsLoaded = true; scheduleHonor();
         loadTeacherProfiles();
         loadAttendanceTable();
         renderTopStudents();
@@ -698,6 +719,7 @@
 
       unsubs.push(onSnapshot(collection(db, COL.lessons), (snap) => {
         lessonsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        lessonsLoaded = true; scheduleHonor();
         refreshLessonSuggestions();
         if (!lessonDirty) fillLessonFields();
         loadAttendanceTable();
@@ -730,6 +752,20 @@
         if (!demoDirty) fillDemoForm(snap.exists() ? snap.data() : null);
       }, onErr));
 
+      unsubs.push(onSnapshot(doc(db, COL.settings, 'honor'), (snap) => {
+        honorSettings = snap.exists() ? snap.data() : {};
+        if (document.activeElement !== $('hStart')) $('hStart').value = honorSettings.start || '';
+        renderHonorAdmin(); scheduleHonor();
+      }, onErr));
+      unsubs.push(onSnapshot(collection(db, COL.honor), (snap) => {
+        snap.docs.forEach(d => { const { updatedAt, ...rest } = d.data(); honorLast.set(COL.honor + '/' + d.id, stable(rest)); });
+        honorDocsLoaded |= 1;
+      }, onErr));
+      unsubs.push(onSnapshot(collection(db, COL.honorMe), (snap) => {
+        snap.docs.forEach(d => { const { updatedAt, ...rest } = d.data(); honorLast.set(COL.honorMe + '/' + d.id, stable(rest)); });
+        honorDocsLoaded |= 2;
+      }, onErr));
+
       unsubs.push(onSnapshot(collection(db, COL.codes), (snap) => {
         codesList = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
         renderCodes();
@@ -737,6 +773,7 @@
 
       unsubs.push(onSnapshot(collection(db, COL.records), (snap) => {
         allRecords = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        recordsLoaded = true; scheduleHonor();
         loadAttendanceTable();
         renderTopStudents();
       }, onErr));
@@ -1118,6 +1155,7 @@
       $('inStudentPhone').value = st.phone || '';
       $('inParentPhone').value = st.parentPhone || '';
       $('inEmail').value = st.email || '';
+      $('inDisplayName').value = st.displayName || '';
       $('inGrade').value = st.grade;
       window.updateFormGroupsDropdown(st.group);
       $('btnSaveStudent').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> تحديث بيانات الطالب';
@@ -1139,7 +1177,8 @@
         group: groupVal,
         phone: $('inStudentPhone').value.trim(),
         parentPhone: $('inParentPhone').value.trim(),
-        email: $('inEmail').value.trim().toLowerCase()
+        email: $('inEmail').value.trim().toLowerCase(),
+        displayName: $('inDisplayName').value.trim()
       };
       if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) return alert("البريد الإلكتروني غير صحيح.");
 
@@ -1658,6 +1697,78 @@
         msg.textContent = 'تم الحفظ وظهر في صفحة الزوار ✅'; msg.className = 'text-xs font-black text-emerald-400';
       } catch (e) { msg.textContent = 'تعذر الحفظ. تأكد من صلاحيات Firestore وحجم الصورة.'; msg.className = 'text-xs font-black text-rose-400'; }
     };
+
+    // ================= لوحة الشرف (دورة 28 يوماً) =================
+    const CYCLE_MS = 28 * 86400000;
+    const stable = (o) => JSON.stringify(o, (k, v) => (v && typeof v === 'object' && !Array.isArray(v)) ? Object.keys(v).sort().reduce((a, key) => { a[key] = v[key]; return a; }, {}) : v);
+    const firstTwo = (n) => String(n || '').trim().split(/\s+/).slice(0, 2).join(' ');
+    const honorName = (st) => st.hideName ? 'طالب مميز 🌟' : ((st.displayName && st.displayName.trim()) || firstTwo(st.name));
+    const honorStart = () => /^\d{4}-\d{2}-\d{2}$/.test(honorSettings.start || '') ? new Date(honorSettings.start + 'T00:00:00').getTime() : null;
+    const cycleAt = (i) => {
+      const s0 = honorStart() + i * CYCLE_MS, e0 = s0 + CYCLE_MS;
+      const f = (t) => new Date(t).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+      return { s: s0, e: e0, label: `${f(s0)} - ${f(e0 - 86400000)}` };
+    };
+    const cycleIdxNow = () => Math.max(0, Math.floor((Date.now() - honorStart()) / CYCLE_MS));
+    function rankList(arr) {
+      arr.sort((a, b) => b.coins - a.coins);
+      let rank = 0, prev = null;
+      arr.forEach((x, i) => { if (x.coins !== prev) { rank = i + 1; prev = x.coins; } x.rank = rank; });
+      arr.forEach((x, i) => { const hi = arr.slice(0, i).reverse().find(y => y.coins > x.coins); x.toNext = hi ? hi.coins - x.coins + 1 : 0; });
+      return arr;
+    }
+    function scheduleHonor() { clearTimeout(honorTimer); honorTimer = setTimeout(() => publishHonor(false), 6000); }
+
+    async function publishHonor(force) {
+      if (!honorStart()) return;
+      if (!(groupsLoaded && studentsLoaded && lessonsLoaded && recordsLoaded)) { scheduleHonor(); return; }
+      if (honorDocsLoaded !== 3) { scheduleHonor(); return; }
+      const idx = cycleIdxNow(), cur = cycleAt(idx);
+      const recsByStudent = new Map();
+      allRecords.forEach(r => { if (!recsByStudent.has(r.studentKey)) recsByStudent.set(r.studentKey, []); recsByStudent.get(r.studentKey).push(r); });
+      const coinsIn = (key, ids) => { let t = 0; for (const r of (recsByStudent.get(key) || [])) if (ids.has(r.lessonId)) t += (typeof r.coins === 'number' ? r.coins : totalCoins(r)); return t; };
+      const lessonIds = (c) => new Set(lessonsData.filter(l => l.category === 'center' && l.createdAt && l.createdAt.seconds * 1000 >= c.s && l.createdAt.seconds * 1000 < c.e).map(l => l.id));
+      const topOf = (arr) => arr.filter(x => x.rank <= 3 && x.coins > 0).slice(0, 12).map(x => ({ rank: x.rank, name: honorName(x.st), coins: x.coins }));
+      const writes = [];
+      honorPreview = [];
+      for (const g of customGroups) {
+        const students = studentsData.filter(st => st.group === g.name && !st.isBanned);
+        const make = (i) => { const ids = lessonIds(cycleAt(i)); return rankList(students.map(st => ({ st, key: sKey(st.id), coins: coinsIn(sKey(st.id), ids) }))); };
+        const list = make(idx), top = topOf(list);
+        const history = [];
+        for (let k = idx - 1; k >= Math.max(0, idx - 2); k--) { const t = topOf(make(k)); if (t.length) history.push({ label: cycleAt(k).label, top: t }); }
+        const gid = await honorGroupId(g.name);
+        writes.push([COL.honor, gid, { groupName: g.name, grade: g.grade, cycleIndex: idx, cycleStart: cur.s, cycleEnd: cur.e, cycleLabel: cur.label, total: students.length, top, history }]);
+        list.forEach(x => writes.push([COL.honorMe, x.key, { groupName: g.name, cycleIndex: idx, rank: x.rank, total: students.length, coins: x.coins, toNext: x.toNext }]));
+        honorPreview.push({ group: g.name, total: students.length, top });
+      }
+      let n = 0;
+      try {
+        for (const [col, id, data] of writes) {
+          const k = col + '/' + id, js = stable(data);
+          if (!force && honorLast.get(k) === js) continue;
+          await setDoc(doc(db, col, id), { ...data, updatedAt: serverTimestamp() });
+          honorLast.set(k, js); n++;
+        }
+        const m = $('hMsg'); if (m && force) { m.textContent = `تم النشر (${n} تحديث) ✅`; m.className = 'text-xs font-black text-emerald-400'; }
+      } catch (e) { const m = $('hMsg'); if (m) { m.textContent = 'تعذر النشر. تحقق من صلاحيات Firestore.'; m.className = 'text-xs font-black text-rose-400'; } }
+      renderHonorAdmin();
+    }
+    window.publishHonorNow = function() { honorLast.clear(); publishHonor(true); };
+    window.saveHonorSettings = async function() {
+      const v = $('hStart').value, m = $('hMsg');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { m.textContent = 'اختر تاريخ بداية الدورة.'; m.className = 'text-xs font-black text-rose-400'; return; }
+      try { await setDoc(doc(db, COL.settings, 'honor'), { start: v }, { merge: true }); m.textContent = 'تم حفظ التاريخ ✅ (سيتم النشر خلال ثوانٍ)'; m.className = 'text-xs font-black text-emerald-400'; }
+      catch (e) { m.textContent = 'تعذر الحفظ.'; m.className = 'text-xs font-black text-rose-400'; }
+    };
+    function renderHonorAdmin() {
+      const c = $('hCycle'), pv = $('hPreview');
+      if (!c) return;
+      if (!honorStart()) { c.textContent = 'حدد تاريخ بداية الدورة الأولى لتفعيل لوحة الشرف.'; pv.innerHTML = ''; return; }
+      const idx = cycleIdxNow(), cur = cycleAt(idx), left = Math.max(0, Math.ceil((cur.e - Date.now()) / 86400000));
+      c.textContent = `الدورة الحالية رقم ${idx + 1}: ${cur.label} (متبقي ${left} يوم)`;
+      pv.innerHTML = honorPreview.map(g => `<div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs"><b class="text-white">${esc(g.group)}</b> <span class="text-slate-500">(${g.total} طالب)</span><br>${g.top.length ? g.top.map(x => `<span class="text-amber-400">${['🥇', '🥈', '🥉'][x.rank - 1] || '🏅'} ${esc(x.name)} (${x.coins})</span>`).join(' &nbsp;|&nbsp; ') : '<span class="text-slate-500">لا توجد عملات في الدورة بعد</span>'}</div>`).join('');
+    }
 
     // ================= أكواد حصص الأونلاين =================
     let codesList = [], lastGenerated = [];
