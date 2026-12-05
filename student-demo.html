@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Husseiny English | Student Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { brand: { dark: '#0f172a', card: '#1e293b', accent: '#fbbf24' } } } }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-brand-dark text-slate-800 dark:text-slate-200 min-h-screen p-6 transition-colors duration-300">
+
+<div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- شريط التنبيه -->
+    <div class="bg-amber-400 text-slate-900 rounded-2xl px-5 py-3 text-xs font-black flex flex-wrap items-center justify-between gap-3 shadow-lg">
+        <span><i class="fa-solid fa-graduation-cap"></i> هذا نموذج لطالب موجود داخل المنصة (للعرض فقط): هكذا تظهر صفحة الطالب بكل أقسامها.</span>
+        <a href="visitor.html" class="bg-slate-900 text-amber-400 px-3 py-1.5 rounded-xl">العودة لصفحة الزوار</a>
+    </div>
+
+    <!-- ترويسة الطالب -->
+    <header class="flex flex-col md:flex-row justify-between items-center bg-white dark:bg-brand-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl gap-4">
+        <div class="flex items-center gap-4">
+            <div id="hdrAvatar" class="w-16 h-16 bg-amber-400 text-slate-900 rounded-2xl flex items-center justify-center font-black text-2xl shadow-lg overflow-hidden flex-shrink-0">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <div>
+                <h1 id="hdrName" class="text-xl font-black text-slate-900 dark:text-white">...</h1>
+                <p id="hdrGrade" class="text-xs text-slate-400"></p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <button id="themeBtn" type="button" class="w-10 h-10 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl flex items-center justify-center text-amber-500 transition shadow-sm border border-slate-200 dark:border-slate-700" title="تبديل الوضع">
+                <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+            </button>
+            <button type="button" data-tab="coins" class="flex items-center gap-2 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 px-5 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-amber-500 font-black text-sm transition shadow-sm">
+                <i class="fa-solid fa-coins"></i><span id="hdrCoins">Coin 0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- الأقسام السريعة -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <button type="button" data-tab="lessons" class="tabbtn bg-white dark:bg-brand-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl flex items-center gap-3 text-right transition hover:border-amber-400">
+            <div class="w-11 h-11 bg-amber-500/10 text-amber-500 rounded-2xl flex items-center justify-center text-lg border border-amber-500/20"><i class="fa-solid fa-book-open-reader"></i></div>
+            <div><h4 class="text-[11px] text-slate-400 font-bold">الحصص</h4><p class="text-sm font-black text-slate-900 dark:text-white">دروسي</p></div>
+        </button>
+        <button type="button" data-tab="profile" class="tabbtn bg-white dark:bg-brand-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl flex items-center gap-3 text-right transition hover:border-amber-400">
+            <div class="w-11 h-11 bg-blue-500/10 text-blue-500 rounded-2xl flex items-center justify-center text-lg border border-blue-500/20"><i class="fa-solid fa-user-gear"></i></div>
+            <div><h4 class="text-[11px] text-slate-400 font-bold">الملف الشخصي</h4><p class="text-sm font-black text-slate-900 dark:text-white">بيانات الطالب</p></div>
+        </button>
+        <button type="button" data-tab="progress" class="tabbtn bg-white dark:bg-brand-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl flex items-center gap-3 text-right transition hover:border-amber-400">
+            <div class="w-11 h-11 bg-emerald-500/10 text-emerald-500 rounded-2xl flex items-center justify-center text-lg border border-emerald-500/20"><i class="fa-solid fa-chart-line"></i></div>
+            <div><h4 class="text-[11px] text-slate-400 font-bold">مستوى التقدم</h4><p class="text-sm font-black text-slate-900 dark:text-white">متابعة الدرجات</p></div>
+        </button>
+        <button type="button" data-tab="coins" class="tabbtn bg-white dark:bg-brand-card p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl flex items-center gap-3 text-right transition hover:border-amber-400">
+            <div class="w-11 h-11 bg-yellow-500/10 text-yellow-500 rounded-2xl flex items-center justify-center text-lg border border-yellow-500/20"><i class="fa-solid fa-coins"></i></div>
+            <div><h4 class="text-[11px] text-slate-400 font-bold">العملات والنجوم</h4><p class="text-sm font-black text-slate-900 dark:text-white">رصيد المكافآت</p></div>
+        </button>
+    </div>
+
+    <!-- ===== الحصص ===== -->
+    <section id="tab-lessons" class="tabpane bg-white dark:bg-brand-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl space-y-4">
+        <div class="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-700">
+            <h3 class="text-sm font-black text-slate-900 dark:text-white">الفصل الدراسي الأول</h3>
+            <span class="text-xs text-slate-400 font-bold">Available Lessons / الحصص الدراسية المتاحة</span>
+        </div>
+        <div id="lessonsList" class="space-y-3"></div>
+        <div id="lessonDemo" class="hidden space-y-4 pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h4 id="lessonDemoTitle" class="text-base font-black text-slate-900 dark:text-white"></h4>
+                <button type="button" id="lessonBack" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-xl text-xs font-black transition"><i class="fa-solid fa-arrow-right"></i> رجوع للحصص</button>
+            </div>
+            <div class="relative w-full aspect-video rounded-2xl bg-slate-900 border border-slate-700 overflow-hidden flex items-center justify-center">
+                <div class="text-center space-y-3">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-amber-400 text-slate-900 flex items-center justify-center text-3xl shadow-xl"><i class="fa-solid fa-play" style="margin-left:4px"></i></div>
+                    <p class="text-slate-300 text-sm font-bold">فيديو الشرح (نموذج توضيحي)</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center"><i class="fa-solid fa-user-check"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الحضور</p><p class="text-sm font-black">حاضر ✅</p></div></div>
+                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center"><i class="fa-solid fa-book-open-reader"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الواجب</p><p class="text-sm font-black">ممتاز 📚</p></div></div>
+                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center"><i class="fa-solid fa-microphone-lines"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الإملاء</p><p class="text-sm font-black">18 / 20 🎙️</p></div></div>
+                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center"><i class="fa-solid fa-file-pen"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الاختبار الورقي</p><p class="text-sm font-black">9 / 10 📝</p></div></div>
+                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center"><i class="fa-solid fa-laptop-code"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الاختبار الإلكتروني</p><p class="text-sm font-black">تم الاختبار 💻</p></div></div>
+                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-teal-500/10 text-teal-500 flex items-center justify-center"><i class="fa-solid fa-star"></i></div><div><p class="text-[11px] text-slate-400 font-bold">ملاحظة المستر</p><p class="text-sm font-black">مجتهد ومنضبط 🟢</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== الملف الشخصي (للعرض فقط) ===== -->
+    <section id="tab-profile" class="tabpane hidden space-y-6">
+        <div class="bg-white dark:bg-brand-card p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl flex flex-col md:flex-row items-center gap-6">
+            <div class="w-32 h-32 rounded-full bg-slate-200 dark:bg-slate-800 border-4 border-amber-400 shadow-lg overflow-hidden flex items-center justify-center flex-shrink-0">
+                <img id="pfPhoto" alt="" class="w-full h-full object-cover hidden">
+                <i id="pfPhotoIcon" class="fa-solid fa-user text-5xl text-slate-400"></i>
+            </div>
+            <div class="space-y-3 text-center md:text-right flex-1">
+                <div>
+                    <h2 id="pfTitle" class="text-xl font-black text-slate-900 dark:text-white"></h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">طالب متميز بالمنصة - Student ID: #DEMO-2027</p>
+                </div>
+                <div class="bg-amber-400/10 border border-amber-400/20 rounded-2xl p-3.5 text-amber-800 dark:text-amber-300 text-xs font-bold flex items-center gap-3">
+                    <i class="fa-solid fa-shield-halved text-lg text-amber-500 flex-shrink-0"></i>
+                    <span>هذا الملف والبيانات المرفقة خاصة بالطالب وولي أمره ولا يمكن لأي طالب آخر الاطلاع عليها.</span>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
+                <div class="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-xl"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div><h3 class="text-base font-black text-slate-900 dark:text-white">البيانات الدراسية</h3><p class="text-xs text-slate-400">Academic Data</p></div>
+                </div>
+                <div class="space-y-3 text-xs font-bold">
+                    <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800/50"><span class="text-slate-400">اسم الطالب / Student Name:</span><span id="vName" class="text-slate-900 dark:text-white"></span></div>
+                    <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800/50"><span class="text-slate-400">المرحلة الدراسية / Stage:</span><span id="vStage" class="text-slate-900 dark:text-white"></span></div>
+                    <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800/50"><span class="text-slate-400">الصف الدراسي / Grade:</span><span id="vGrade" class="text-slate-900 dark:text-white"></span></div>
+                    <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800/50"><span class="text-slate-400">الجروب / Group:</span><span id="vGroup" class="text-amber-500"></span></div>
+                    <div class="flex justify-between py-2"><span class="text-slate-400">تاريخ التسجيل / Registration:</span><span id="vReg" class="text-slate-900 dark:text-white" dir="ltr"></span></div>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
+                <div class="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl"><i class="fa-solid fa-address-book"></i></div>
+                    <div><h3 class="text-base font-black text-slate-900 dark:text-white">بيانات التواصل</h3><p class="text-xs text-slate-400">Contact Information</p></div>
+                </div>
+                <div class="space-y-3 text-xs font-bold">
+                    <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800/50"><span class="text-slate-400">هاتف الطالب / Student Phone:</span><span id="vPhone" class="text-slate-900 dark:text-white" dir="ltr"></span></div>
+                    <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800/50"><span class="text-slate-400">هاتف ولي الأمر / Parent Phone:</span><span id="vParent" class="text-slate-900 dark:text-white" dir="ltr"></span></div>
+                    <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800/50"><span class="text-slate-400">البريد الإلكتروني / Email:</span><span id="vEmail" class="text-slate-900 dark:text-white" dir="ltr"></span></div>
+                    <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800/50"><span class="text-slate-400">المحافظة / Governorate:</span><span id="vGov" class="text-slate-900 dark:text-white"></span></div>
+                    <div class="flex justify-between py-2"><span class="text-slate-400">حالة الحساب / Account Status:</span><span class="bg-emerald-500/10 text-emerald-500 px-3 py-1 rounded-lg border border-emerald-500/20 font-black">مفعل / Active</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== مستوى التقدم ===== -->
+    <section id="tab-progress" class="tabpane hidden space-y-6">
+        <div class="bg-gradient-to-r from-amber-500 to-amber-400 text-blue-950 rounded-3xl p-6 shadow-xl flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-2xl flex-shrink-0"><i class="fa-solid fa-award"></i></div>
+            <div><h3 class="text-xs font-bold text-blue-900/80">رسالة تحفيزية لك اليوم:</h3><p id="motiv" class="text-base sm:text-lg font-black mt-1 transition-all duration-500"></p></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-5">
+                <h3 class="text-base font-black text-slate-900 dark:text-white">مستوى التقدم العام</h3>
+                <div><div class="flex justify-between text-xs font-bold mb-1"><span class="text-slate-400">الحصص المكتملة</span><span id="pLessons" class="text-blue-500"></span></div><div class="w-full bg-slate-100 dark:bg-slate-900 h-3 rounded-full overflow-hidden"><div id="pLessonsBar" class="bg-blue-500 h-full rounded-full" style="width:0%"></div></div></div>
+                <div><div class="flex justify-between text-xs font-bold mb-1"><span class="text-slate-400">الاختبارات الإلكترونية</span><span id="pTests" class="text-emerald-500"></span></div><div class="w-full bg-slate-100 dark:bg-slate-900 h-3 rounded-full overflow-hidden"><div id="pTestsBar" class="bg-emerald-500 h-full rounded-full" style="width:0%"></div></div></div>
+                <div><div class="flex justify-between text-xs font-bold mb-1"><span class="text-slate-400">حل الواجبات</span><span id="pHw" class="text-amber-500"></span></div><div class="w-full bg-slate-100 dark:bg-slate-900 h-3 rounded-full overflow-hidden"><div id="pHwBar" class="bg-amber-500 h-full rounded-full" style="width:0%"></div></div></div>
+                <div id="pOverall" class="bg-slate-50 dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 text-center text-xs font-bold text-slate-500"></div>
+            </div>
+            <div class="md:col-span-2 bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
+                <div class="flex justify-between items-center"><h3 class="text-base font-black text-slate-900 dark:text-white">تطور الأداء عبر الأسابيع</h3><span class="bg-amber-400/10 text-amber-500 border border-amber-400/20 px-3 py-1 rounded-xl text-xs font-black">الشهر الحالي</span></div>
+                <div id="weekly" class="h-52 flex items-end justify-between gap-3 pt-6 px-2 border-b border-slate-100 dark:border-slate-800"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== العملات ===== -->
+    <section id="tab-coins" class="tabpane hidden space-y-6">
+        <div class="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-300 text-blue-950 rounded-3xl p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-5 text-center md:text-right">
+                <div class="w-20 h-20 rounded-3xl bg-white/30 flex items-center justify-center text-4xl flex-shrink-0">🪙</div>
+                <div><h3 class="text-xs font-bold text-blue-900/80">إجمالي رصيد العملات والنجوم المكتسبة</h3>
+                <h1 class="text-3xl md:text-4xl font-black mt-1"><span id="cTotal">0</span> Coins <span id="cTag" class="text-xs font-bold bg-white/20 px-3 py-1 rounded-xl"></span></h1></div>
+            </div>
+            <div class="bg-white/90 px-6 py-4 rounded-2xl shadow-md text-center"><span class="text-xs font-bold text-slate-500 block">مستوى المكافآت</span><span id="cLevel" class="text-sm font-black text-amber-500"></span></div>
+        </div>
+        <div id="honorBox"></div>
+        <div id="coinCards" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ===== دعوة للاشتراك ===== -->
+    <div class="bg-gradient-to-r from-blue-950 to-brand-card text-white rounded-3xl p-8 shadow-xl border border-blue-900/50 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-right space-y-1">
+            <h3 class="text-xs font-bold text-amber-400">أعجبك النموذج؟</h3>
+            <h2 class="text-xl md:text-2xl font-black">ابدأ رحلتك مع El Husseiny English الآن 🌟</h2>
+            <p class="text-xs text-slate-300">حصص سنتر وأونلاين، اختبارات إلكترونية، مذكرات، ومتابعة كاملة لمستواك.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+            <a href="gateway.html" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-6 py-3 rounded-2xl text-xs font-black shadow-lg transition">ادخل للمنصة <i class="fa-solid fa-arrow-left"></i></a>
+            <a href="https://wa.me/201225909390" target="_blank" rel="noopener" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-2xl text-xs font-black shadow-lg transition"><i class="fa-brands fa-whatsapp"></i> تواصل مع المستر</a>
+        </div>
+    </div>
+
+    <p class="text-center text-[11px] text-slate-400 font-bold pb-4">El Husseiny English - Created by Mr. Mohamed Hussein © 2026</p>
+</div>
+
+<script type="module">
+    import { db, doc, getDoc, COL } from "./platform.js";
+    import { mountHonor } from "./honor.js";
+    const $ = (id) => document.getElementById(id);
+
+    const DEFAULTS = {
+        name: "محمد حسين", grade: "الصف الأول الإعدادي", group: "جروب الأحد - الساعة 6 مساءً", gov: "الإسكندرية",
+        phone: "01000000000", parent: "01111111111", email: "student@example.com", regDate: "2026/09/01", photo: "",
+        coins: { homework: 7, attendance: 8, paper: 5, electronic: 6, dictation: 7, bonus: 10 },
+        progress: { done: 6, total: 10, tests: 85, homework: 90 },
+        weekly: [60, 75, 80, 95]
+    };
+    const COIN_META = [
+        { k: "homework", ic: "fa-book-open-reader", tint: "bg-emerald-500/10 text-emerald-500", ar: "الواجب", en: "Homework", emoji: "📚" },
+        { k: "attendance", ic: "fa-user-check", tint: "bg-blue-500/10 text-blue-500", ar: "الحضور", en: "Attendance", emoji: "✅" },
+        { k: "paper", ic: "fa-file-pen", tint: "bg-purple-500/10 text-purple-500", ar: "الاختبار الورقي", en: "Paper Test", emoji: "📝" },
+        { k: "electronic", ic: "fa-laptop-code", tint: "bg-amber-500/10 text-amber-500", ar: "الاختبار الإلكتروني", en: "Electronic Test", emoji: "💻" },
+        { k: "dictation", ic: "fa-microphone-lines", tint: "bg-rose-500/10 text-rose-500", ar: "الإملاء", en: "Dictation", emoji: "🎙️" },
+        { k: "bonus", ic: "fa-gift", tint: "bg-indigo-500/10 text-indigo-500", ar: "مكافآت المستر", en: "Teacher Bonus", emoji: "🎁" }
+    ];
+    const LESSONS = [
+        { t: "شرح قواعد Unit 1: Present Simple", s: "done" },
+        { t: "Unit 1: Vocabulary & Reading Skills", s: "done" },
+        { t: "Unit 2: Present Continuous", s: "current" },
+        { t: "Review & Tests", s: "locked" }
+    ];
+    const PHRASES = ["أحسنت يا بطل! استمر في التقدم نحو القمة 🌟", "التميز ليس مقصداً، بل هو أسلوب حياة 💪", "كل كلمة جديدة تحفظها اليوم تقربك من هدفك الكبير 📚", "استمر في حل الواجبات لتجمع المزيد من العملات 🪙", "مجهودك اليوم هو أساس تفوقك غداً 🎓"];
+    const num = (v, d, lo, hi) => { const n = parseFloat(v); return isNaN(n) ? d : Math.min(hi, Math.max(lo, n)); };
+    const stageOf = (g) => /الابتدائي/.test(g) ? "المرحلة الابتدائية / Primary" : /الإعدادي/.test(g) ? "المرحلة الإعدادية / Preparatory" : /الثانوي/.test(g) ? "المرحلة الثانوية / Secondary" : "";
+    const levelOf = (c) => c >= 30 ? ["المستوى الذهبي 🌟", "رصيد ممتاز"] : c >= 10 ? ["المستوى الفضي 🥈", "رصيد جيد"] : ["المستوى البرونزي 🥉", "ابدأ الجمع"];
+
+    function normalize(raw) {
+        const d = { ...DEFAULTS, ...(raw || {}) };
+        d.coins = {}; COIN_META.forEach((m) => { d.coins[m.k] = num(raw?.coins?.[m.k], DEFAULTS.coins[m.k], 0, 9999); });
+        d.progress = {
+            done: num(raw?.progress?.done, DEFAULTS.progress.done, 0, 999), total: num(raw?.progress?.total, DEFAULTS.progress.total, 1, 999),
+            tests: num(raw?.progress?.tests, DEFAULTS.progress.tests, 0, 100), homework: num(raw?.progress?.homework, DEFAULTS.progress.homework, 0, 100)
+        };
+        const w = Array.isArray(raw?.weekly) ? raw.weekly : DEFAULTS.weekly;
+        d.weekly = [0, 1, 2, 3].map((i) => num(w[i], DEFAULTS.weekly[i], 0, 100));
+        if (!/^data:image\//.test(String(d.photo || ""))) d.photo = "";
+        return d;
+    }
+
+    function render(d) {
+        const total = COIN_META.reduce((s, m) => s + d.coins[m.k], 0);
+        $("hdrName").textContent = d.name; $("pfTitle").textContent = d.name;
+        $("hdrGrade").textContent = d.grade + (d.group ? " | " + d.group : "") + " - منصة مستر محمد الحسيني";
+        $("hdrCoins").textContent = "Coin " + total;
+        const av = $("hdrAvatar"); av.innerHTML = "";
+        if (d.photo) { const im = document.createElement("img"); im.src = d.photo; im.alt = ""; im.className = "w-full h-full object-cover"; av.appendChild(im); }
+        else av.innerHTML = '<i class="fa-solid fa-user-graduate"></i>';
+        if (d.photo) { $("pfPhoto").src = d.photo; $("pfPhoto").classList.remove("hidden"); $("pfPhotoIcon").classList.add("hidden"); }
+        // الملف الشخصي
+        $("vName").textContent = d.name; $("vStage").textContent = stageOf(d.grade); $("vGrade").textContent = d.grade;
+        $("vGroup").textContent = d.group; $("vReg").textContent = d.regDate;
+        $("vPhone").textContent = d.phone || "—"; $("vParent").textContent = d.parent || "—"; $("vEmail").textContent = d.email || "—"; $("vGov").textContent = d.gov || "—";
+        // التقدم
+        const p = d.progress, lessonsPct = Math.min(100, Math.round((p.done / p.total) * 100));
+        $("pLessons").textContent = p.done + " / " + p.total + " حصة"; $("pLessonsBar").style.width = lessonsPct + "%";
+        $("pTests").textContent = p.tests + "%"; $("pTestsBar").style.width = p.tests + "%";
+        $("pHw").textContent = p.homework + "%"; $("pHwBar").style.width = p.homework + "%";
+        $("pOverall").textContent = "نسبة التزامك الإجمالية: " + Math.round((lessonsPct + p.tests + p.homework) / 3) + "% 🚀";
+        const wk = $("weekly"); wk.innerHTML = "";
+        d.weekly.forEach((v, i) => {
+            const last = i === 3, col = $("weekly").appendChild(document.createElement("div"));
+            col.className = "w-full flex flex-col items-center gap-2 h-full justify-end";
+            const a = document.createElement("span"); a.className = "text-[10px] font-bold " + (last ? "text-amber-500" : "text-slate-400"); a.textContent = v + "%";
+            const b = document.createElement("div"); b.className = "w-full rounded-t-xl " + ["bg-amber-400/20", "bg-amber-400/30", "bg-amber-400/50", "bg-amber-400 shadow-md"][i]; b.style.height = v + "%";
+            const c = document.createElement("span"); c.className = "text-[10px] font-black " + (last ? "text-slate-900 dark:text-white" : "text-slate-500"); c.textContent = last ? "الأسبوع 4 (الآن)" : "الأسبوع " + (i + 1);
+            col.appendChild(a); col.appendChild(b); col.appendChild(c);
+        });
+        // العملات
+        const [lv, tag] = levelOf(total);
+        $("cTotal").textContent = total; $("cTag").textContent = tag; $("cLevel").textContent = lv;
+        const box = $("coinCards"); box.innerHTML = "";
+        COIN_META.forEach((m) => {
+            const el = document.createElement("div");
+            el.className = "bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl flex flex-col justify-between hover:border-amber-400 transition";
+            el.innerHTML = '<div class="flex justify-between items-start mb-4"><div class="w-14 h-14 rounded-2xl ' + m.tint + ' flex items-center justify-center text-2xl"><i class="fa-solid ' + m.ic + '"></i></div><span class="bg-amber-400/10 text-amber-500 border border-amber-400/20 px-3 py-1 rounded-xl text-xs font-black">+' + d.coins[m.k] + ' Coin ' + m.emoji + '</span></div><div><h3 class="text-base font-black text-slate-900 dark:text-white">' + m.ar + '</h3><p class="text-xs text-slate-400 mt-0.5">' + m.en + '</p></div>';
+            box.appendChild(el);
+        });
+    }
+
+    function renderLessons() {
+        const box = $("lessonsList"); box.innerHTML = "";
+        LESSONS.forEach((l, i) => {
+            const row = document.createElement("div");
+            row.className = "bg-slate-50 dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col md:flex-row justify-between items-center gap-4 transition hover:border-amber-400/50";
+            const left = document.createElement("div"); left.className = "flex items-center gap-3 w-full md:w-auto";
+            const n = document.createElement("div"); n.className = "w-10 h-10 bg-amber-400 text-slate-900 rounded-xl flex items-center justify-center font-black text-sm shadow-md"; n.textContent = i + 1;
+            const tx = document.createElement("div");
+            const h = document.createElement("h4"); h.className = "text-sm font-black text-slate-900 dark:text-white"; h.textContent = l.t;
+            const p = document.createElement("p"); p.className = "text-[11px] text-slate-400"; p.textContent = "تشمل الفيديو والواجب والاختبارات";
+            tx.appendChild(h); tx.appendChild(p); left.appendChild(n); left.appendChild(tx);
+            const btn = document.createElement("button"); btn.type = "button";
+            if (l.s === "locked") { btn.className = "bg-slate-200 dark:bg-slate-800 text-slate-500 px-5 py-2.5 rounded-xl font-black text-xs flex items-center gap-2 w-full md:w-auto justify-center cursor-not-allowed"; btn.innerHTML = '<i class="fa-solid fa-lock"></i> مقفلة'; }
+            else { btn.className = "bg-amber-400 hover:bg-amber-500 text-slate-900 px-5 py-2.5 rounded-xl font-black text-xs transition shadow-md flex items-center gap-2 w-full md:w-auto justify-center"; btn.innerHTML = 'دخول الحصة <i class="fa-solid fa-arrow-left"></i>'; btn.addEventListener("click", () => { $("lessonsList").classList.add("hidden"); $("lessonDemo").classList.remove("hidden"); $("lessonDemoTitle").textContent = l.t; }); }
+            row.appendChild(left); row.appendChild(btn); box.appendChild(row);
+        });
+    }
+
+    function showTab(name) {
+        document.querySelectorAll(".tabpane").forEach((s) => s.classList.add("hidden"));
+        $("tab-" + name).classList.remove("hidden");
+        document.querySelectorAll(".tabbtn").forEach((b) => b.classList.toggle("border-amber-400", b.dataset.tab === name));
+        if (name === "lessons") { $("lessonDemo").classList.add("hidden"); $("lessonsList").classList.remove("hidden"); }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
+    $("lessonBack").addEventListener("click", () => { $("lessonDemo").classList.add("hidden"); $("lessonsList").classList.remove("hidden"); });
+    $("themeBtn").addEventListener("click", () => { const dark = document.documentElement.classList.toggle("dark"); $("themeIcon").className = "fa-solid " + (dark ? "fa-moon" : "fa-sun") + " text-sm"; });
+    let mi = 0; const mEl = $("motiv"); mEl.textContent = PHRASES[0];
+    setInterval(() => { mEl.style.opacity = 0; setTimeout(() => { mi = (mi + 1) % PHRASES.length; mEl.textContent = PHRASES[mi]; mEl.style.opacity = 1; }, 300); }, 5000);
+
+    const first2 = (n) => String(n || "").trim().split(/\s+/).slice(0, 2).join(" ");
+    function mountDemoHonor(d) {
+      const total = COIN_META.reduce((s, m) => s + d.coins[m.k], 0);
+      mountHonor($("honorBox"),
+        { groupName: d.group, cycleLabel: "الدورة الحالية (نموذج)", cycleEnd: Date.now() + 12 * 86400000,
+          top: [{ rank: 1, name: first2(d.name), coins: total }, { rank: 2, name: "أحمد علي", coins: Math.max(2, total - 4) }, { rank: 3, name: "سارة محمود", coins: Math.max(1, total - 8) }],
+          history: [{ label: "الدورة السابقة (نموذج)", top: [{ rank: 1, name: "ياسمين خالد", coins: 41 }, { rank: 2, name: "عمر حسن", coins: 38 }, { rank: 3, name: "مريم أحمد", coins: 35 }] }] },
+        { rank: 1, total: 25, coins: total, toNext: 0 });
+    }
+    renderLessons(); render(normalize(null)); mountDemoHonor(normalize(null)); showTab("lessons");
+    // بيانات الطالب النموذجي تأتي من لوحة المعلم
+    getDoc(doc(db, COL.settings, "demoStudent")).then((s) => { if (s.exists()) { const n = normalize(s.data()); render(n); mountDemoHonor(n); } }).catch(() => {});
+</script>
+</body>
+</html>
