@@ -74,6 +74,9 @@
       </div>
     </div>
 
+    <!-- لوحة الشرف -->
+    <div id="honorBox"></div>
+
     <!-- شبكة مصادر العملات الستة -->
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
       
@@ -230,11 +233,22 @@
     }
   </script>
   <script type="module">
-    import { requireStudent, myRecords, totalCoins, baseCoins, levelOf, COIN_RULES } from "./platform.js";
+    import { requireStudent, myRecords, totalCoins, baseCoins, levelOf, COIN_RULES, db, doc, getDoc, sKey } from "./platform.js";
+    import { honorGroupId, mountHonor } from "./honor.js";
     const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
     const num = (v) => { const n = parseFloat(String(v ?? "").split("/")[0]); return isNaN(n) ? 0 : n; };
     (async () => {
       const st = await requireStudent();
+      (async () => {
+        try {
+          const gid = await honorGroupId(st.group);
+          const [b, m] = await Promise.all([
+            getDoc(doc(db, "platform_honor", gid)).catch(() => null),
+            getDoc(doc(db, "platform_honor_me", sKey(st.id))).catch(() => null)
+          ]);
+          mountHonor(document.getElementById("honorBox"), b && b.exists() ? b.data() : null, m && m.exists() ? m.data() : null);
+        } catch (e) {}
+      })();
       let recs = [];
       try { recs = await myRecords(st); } catch (e) {}
       const total = recs.reduce((s, r) => s + (typeof r.coins === "number" ? r.coins : totalCoins(r)), 0);
