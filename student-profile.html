@@ -161,6 +161,10 @@
             </div>
           </div>
           <p id="pfEmailMsg" class="text-[10px] font-bold text-slate-400">اكتب نفس البريد الذي ستدخل به الاختبارات الإلكترونية ليُسجَّل لك الـ Coin.</p>
+          <label class="flex items-center justify-between gap-3 py-2 text-xs font-bold cursor-pointer">
+            <span class="text-slate-400">إخفاء اسمي من لوحة الشرف (يظهر "طالب مميز" بدل اسمي)</span>
+            <input type="checkbox" id="pfHide" class="w-5 h-5 accent-amber-400">
+          </label>
           <div class="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800/50">
             <span class="text-slate-400">اشتراك الأونلاين / Online Plan:</span>
             <span id="pfOnline" class="text-slate-900 dark:text-white">—</span>
@@ -241,6 +245,11 @@
       set("pfOnline", st.isPaidOnline ? "مفعل" : "غير مشترك");
       const $i = (id) => document.getElementById(id);
       const msg = $i("pfEmailMsg");
+      $i("pfHide").checked = !!st.hideName;
+      $i("pfHide").addEventListener("change", async (e) => {
+        try { await setDoc(doc(db, COL.students, sKey(st.id)), { hideName: !!e.target.checked }, { merge: true }); msg.textContent = e.target.checked ? "تم إخفاء اسمك من لوحة الشرف ✅" : "سيظهر اسمك في لوحة الشرف ✅"; msg.className = "text-xs font-black text-emerald-500"; }
+        catch (err) { e.target.checked = !e.target.checked; msg.textContent = "تعذر الحفظ، حاول مرة أخرى."; msg.className = "text-xs font-black text-rose-500"; }
+      });
       $i("pfEmail").value = st.email || "";
       if (new URLSearchParams(location.search).get("welcome") || !st.phone || !st.parentPhone) {
         msg.textContent = "👋 أهلاً بك! أكمل بياناتك (رقم هاتفك، ورقم ولي الأمر، وبريدك الإلكتروني) ثم اضغط حفظ.";
