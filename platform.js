@@ -26,7 +26,9 @@ export const COL = {
   visitor: "platform_visitor",
   codes: "platform_codes",
   access: "platform_access",
-  attempts: "platform_attempts"
+  attempts: "platform_attempts",
+  honor: "platform_honor",
+  honorMe: "platform_honor_me"
 };
 export const DEFAULT_WALLET = "01011987141";
 
