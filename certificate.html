@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Appreciation | Mr. Mohamed Hussein's Platform</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Cinzel:wght@500;700&family=Great+Vibes&family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&display=swap');
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        :root { --navy: #0b1f3a; --navy2: #1c3a63; --gold: #b8892b; --gold2: #d4a73a; --cream: #fffdf7; --ink: #1b2437; }
+        body { margin: 0; font-family: 'Cairo', sans-serif; background: #0f172a; color: var(--ink); }
+        .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 16px; }
+        .toolbar button, .toolbar a { background: #fbbf24; color: #0b1224; border: 0; padding: 10px 18px; border-radius: 12px; font-family: inherit; font-weight: 900; font-size: 13px; cursor: pointer; text-decoration: none; }
+        .toolbar .alt { background: #1e293b; color: #fbbf24; border: 1px solid #334155; }
+        .wrap { display: flex; justify-content: center; padding: 0 12px 30px; overflow-x: auto; }
+
+        #cert { width: 1123px; height: 794px; flex: none; position: relative; overflow: hidden; background: var(--cream);
+                background-image: radial-gradient(circle at 50% 45%, #ffffff 0, #fff9ea 55%, #f6ecd2 100%); }
+        .pattern { position: absolute; inset: 0; opacity: .5;
+                   background-image: repeating-radial-gradient(circle at 50% 50%, rgba(184,137,43,.10) 0 1.2px, transparent 1.2px 16px); }
+        .b1 { position: absolute; inset: 14px; border: 10px solid var(--navy); }
+        .b2 { position: absolute; inset: 32px; border: 2px solid var(--gold); }
+        .b3 { position: absolute; inset: 40px; border: 1px solid var(--gold2); }
+        .orn { position: absolute; width: 110px; height: 110px; }
+        .o1 { top: 40px; left: 40px; } .o2 { top: 40px; right: 40px; transform: scaleX(-1); }
+        .o3 { bottom: 40px; left: 40px; transform: scaleY(-1); } .o4 { bottom: 40px; right: 40px; transform: scale(-1, -1); }
+        .watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: .06; }
+        .watermark img { width: 440px; height: 440px; border-radius: 50%; object-fit: cover; }
+
+        .content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; padding: 50px 120px 40px; }
+        .brand { display: flex; align-items: center; gap: 18px; direction: ltr; }
+        .logo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background: var(--navy); border: 3px solid var(--gold2); box-shadow: 0 0 0 5px var(--cream), 0 0 0 7px var(--gold); }
+        .brand-name { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 29px; color: var(--navy); line-height: 1.1; text-align: left; }
+        .brand-sub { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 5px; color: var(--gold); font-weight: 700; margin-top: 5px; text-align: left; }
+        .divider { display: flex; align-items: center; gap: 10px; width: 420px; color: var(--gold); }
+        .divider i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+        .divider b { font-size: 12px; }
+        .t-en { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 66px; color: var(--navy); line-height: 1; letter-spacing: 1px; }
+        .t-en2 { font-family: 'Cinzel', serif; font-weight: 700; font-size: 20px; letter-spacing: 11px; color: var(--gold); margin-top: 4px; }
+        .t-ar { font-family: 'Amiri', serif; font-weight: 700; font-size: 38px; color: var(--navy2); margin-top: 2px; line-height: 1.3; }
+        .p-en { font-family: 'Playfair Display', serif; font-style: italic; font-size: 17px; color: #475569; }
+        .p-ar { font-family: 'Amiri', serif; font-size: 20px; color: #334155; margin-top: 2px; }
+        .name { font-family: 'Amiri', serif; font-weight: 700; font-size: 58px; color: var(--navy); line-height: 1.25; padding: 0 46px 2px; border-bottom: 2px solid var(--gold); position: relative; max-width: 100%; word-break: break-word; }
+        .name::after { content: "◆"; position: absolute; bottom: -11px; left: 50%; transform: translateX(-50%); font-size: 13px; color: var(--gold); background: var(--cream); padding: 0 8px; }
+        .ribbon { background: linear-gradient(180deg, var(--navy2), var(--navy)); color: #f6dc86; font-family: 'Amiri', serif; font-weight: 700; font-size: 29px; padding: 7px 50px; position: relative; border-top: 2px solid var(--gold2); border-bottom: 2px solid var(--gold2); box-shadow: 0 6px 14px rgba(11,31,58,.25); }
+        .ribbon::before, .ribbon::after { content: ""; position: absolute; top: 8px; width: 28px; height: 100%; background: var(--navy); z-index: -1; }
+        .ribbon::before { left: -22px; clip-path: polygon(100% 0, 100% 100%, 0 100%, 25% 50%, 0 0); }
+        .ribbon::after { right: -22px; clip-path: polygon(0 0, 100% 0, 75% 50%, 100% 100%, 0 100%); }
+        .meta { font-family: 'Amiri', serif; font-size: 22px; line-height: 1.7; color: #1e293b; }
+        .wish { font-family: 'Amiri', serif; font-size: 18px; color: #475569; line-height: 1.6; }
+        .wish small { display: block; font-family: 'Playfair Display', serif; font-style: italic; font-size: 13px; color: #64748b; }
+        .foot { width: 100%; display: flex; align-items: flex-end; justify-content: space-between; direction: ltr; }
+        .blk { width: 270px; text-align: center; }
+        .sig { font-family: 'Great Vibes', cursive; font-size: 42px; color: var(--navy2); line-height: 1; height: 46px; }
+        .line { border-top: 1.5px solid var(--navy); margin: 2px 0 4px; }
+        .blk b { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 1.5px; color: var(--navy); display: block; }
+        .blk span { font-size: 12px; color: #64748b; font-weight: 700; display: block; }
+        .dt { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--navy); height: 46px; display: flex; align-items: flex-end; justify-content: center; }
+        .seal { width: 118px; height: 134px; }
+        .serial { position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%); font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: #94a3b8; z-index: 3; }
+
+        @media print {
+            @page { size: A4 landscape; margin: 0; }
+            html, body { width: 297mm; height: 210mm; background: #fff; }
+            .toolbar { display: none; }
+            .wrap { padding: 0; display: block; overflow: visible; }
+            #cert { width: 297mm; height: 210mm; transform-origin: top left; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <button type="button" id="btnPrint">🖨️ طباعة / حفظ PDF</button>
+        <button type="button" id="btnPng" class="alt">⬇️ تنزيل كصورة PNG</button>
+        <a href="javascript:window.close()" class="alt">إغلاق</a>
+    </div>
+    <div class="wrap">
+        <div id="cert">
+            <div class="pattern"></div>
+            <div class="watermark"><img src="mr-mohamed.png" alt="" onerror="this.style.display='none'"></div>
+            <div class="b1"></div><div class="b2"></div><div class="b3"></div>
+            <div id="orns"></div>
+            <div class="content">
+                <div class="brand">
+                    <img class="logo" src="mr-mohamed.png" alt="Logo" onerror="this.style.display='none'">
+                    <div><div class="brand-name">Mr. Mohamed Hussein's Platform</div><div class="brand-sub">EL HUSSEINY ENGLISH</div></div>
+                </div>
+                <div>
+                    <div class="t-en">Certificate</div>
+                    <div class="t-en2">OF APPRECIATION</div>
+                    <div class="t-ar">شهادة تقدير</div>
+                </div>
+                <div>
+                    <div class="p-en">This certificate is proudly presented to</div>
+                    <div class="p-ar">تتشرف المنصة بمنح الطالب / الطالبة</div>
+                </div>
+                <div class="name" id="cName">........</div>
+                <div class="ribbon" id="cTitle">........</div>
+                <div class="meta" id="cMeta"></div>
+                <div class="wish">تقديراً لتفوقه واجتهاده والتزامه، متمنين له دوام التقدم والنجاح.<small>In recognition of outstanding effort, commitment and excellence.</small></div>
+                <div class="foot">
+                    <div class="blk"><div class="dt" id="cDate"></div><div class="line"></div><b>DATE OF ISSUE</b><span>تاريخ الإصدار</span></div>
+                    <div id="sealBox"></div>
+                    <div class="blk"><div class="sig">Mohamed Hussein</div><div class="line"></div><b>MR. MOHAMED HUSSEIN</b><span>English Language Teacher | مدرس اللغة الإنجليزية</span></div>
+                </div>
+            </div>
+            <div class="serial" id="cSerial"></div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            var q = new URLSearchParams(location.search);
+            var cut = function (v, n) { return String(v || "").trim().slice(0, n); };
+            var name = cut(q.get("n"), 60) || "........";
+            var title = cut(q.get("t"), 60) || "........";
+            var cycle = cut(q.get("c"), 60), group = cut(q.get("g"), 80);
+
+            // زخارف الزوايا
+            var corner = '<svg class="orn %C%" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M4 116 V34 Q4 4 34 4 H116" fill="none" stroke="#b8892b" stroke-width="3"/><path d="M14 116 V40 Q14 14 40 14 H116" fill="none" stroke="#d4a73a" stroke-width="1.2"/><path d="M26 26 q18 -2 30 -16 q-6 18 -30 16z" fill="#b8892b"/><path d="M26 26 q-2 18 -16 30 q18 -6 16 -30z" fill="#b8892b"/><circle cx="26" cy="26" r="5" fill="#0b1f3a"/><circle cx="26" cy="26" r="2" fill="#f6dc86"/></svg>';
+            document.getElementById("orns").innerHTML = ["o1", "o2", "o3", "o4"].map(function (c) { return corner.replace("%C%", c); }).join("");
+
+            // الختم الذهبي
+            document.getElementById("sealBox").innerHTML = '<svg class="seal" viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg">'
+                + '<defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc86"/><stop offset=".5" stop-color="#d4a73a"/><stop offset="1" stop-color="#9a6f14"/></linearGradient></defs>'
+                + '<polygon points="42,100 20,156 52,144 70,160 80,108" fill="#0b1f3a"/><polygon points="98,100 120,156 88,144 70,160 60,108" fill="#1c3a63"/>'
+                + '<circle cx="70" cy="62" r="57" fill="url(#gd)"/><circle cx="70" cy="62" r="57" fill="none" stroke="#8a6414" stroke-width="4" stroke-dasharray="2.4 4.6"/>'
+                + '<circle cx="70" cy="62" r="46" fill="none" stroke="#fff6d8" stroke-width="2"/><circle cx="70" cy="62" r="40" fill="none" stroke="#8a6414" stroke-width="1"/>'
+                + '<text x="70" y="40" text-anchor="middle" font-family="Cinzel, serif" font-size="10" font-weight="700" fill="#5a3f08" letter-spacing="2">EXCELLENCE</text>'
+                + '<polygon points="70,48 75,60 88,60 77,68 81,80 70,73 59,80 63,68 52,60 65,60" fill="#0b1f3a"/>'
+                + '<text x="70" y="94" text-anchor="middle" font-family="Cinzel, serif" font-size="9" font-weight="700" fill="#5a3f08" letter-spacing="1.5">MH PLATFORM</text></svg>';
+
+            var nm = document.getElementById("cName");
+            nm.textContent = name;
+            if (name.length > 26) nm.style.fontSize = "44px"; else if (name.length > 20) nm.style.fontSize = "50px";
+            document.getElementById("cTitle").textContent = title;
+            var m = document.getElementById("cMeta");
+            [group ? "في مجموعة: " + group : "", cycle ? "خلال دورة: " + cycle : ""].filter(Boolean).forEach(function (ln, i) {
+                if (i) m.appendChild(document.createElement("br")); m.appendChild(document.createTextNode(ln));
+            });
+            var now = new Date();
+            document.getElementById("cDate").textContent = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+            var h = 0, src = name + "|" + title + "|" + cycle;
+            for (var i = 0; i < src.length; i++) h = (h * 31 + src.charCodeAt(i)) >>> 0;
+            document.getElementById("cSerial").textContent = "CERTIFICATE No. EH-" + now.getFullYear() + "-" + String(10000 + (h % 90000));
+            document.title = "Certificate - " + name;
+
+            document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
+            document.getElementById("btnPng").addEventListener("click", function () {
+                if (!window.html2canvas) { alert("تعذر تحميل أداة التنزيل. استخدم الطباعة ثم احفظ PDF."); return; }
+                html2canvas(document.getElementById("cert"), { scale: 2, useCORS: true, backgroundColor: "#fffdf7" }).then(function (canvas) {
+                    canvas.toBlob(function (b) {
+                        var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "certificate-" + name + ".png";
+                        document.body.appendChild(a); a.click(); a.remove();
+                    }, "image/png");
+                }).catch(function () { alert("تعذر إنشاء الصورة. استخدم الطباعة ثم احفظ PDF."); });
+            });
+        })();
+    </script>
+</body>
+</html>
