@@ -180,6 +180,26 @@
         </div>
       </div>
 
+      <!-- 6. السلوك / Behavior -->
+      <div class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl flex flex-col justify-between hover:border-amber-400 transition group">
+        <div class="flex justify-between items-start mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-teal-500/10 text-teal-500 flex items-center justify-center text-2xl font-bold group-hover:scale-110 transition shadow-inner">
+            <i class="fa-solid fa-face-smile-beam"></i>
+          </div>
+          <span class="bg-amber-400/10 text-amber-500 border border-amber-400/20 px-3 py-1 rounded-xl text-xs font-black">
+            +1 Coin 🟢 للملتزم
+          </span>
+        </div>
+        <div>
+          <h3 class="text-base font-black text-slate-900 dark:text-white">السلوك</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Class Behavior (ملتزم فقط)</p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 font-bold flex justify-between">
+          <span id="cBeh">الحصص الملتزم فيها: 0</span>
+          <span id="cBehS" class="text-amber-500 font-extrabold">—</span>
+        </div>
+      </div>
+
       <!-- 6. نشر لينك المنصة / Share Platform Link (بحد أقصى كوين واحد يومياً مع منع النشر لأعضاء المنصة) -->
       <div class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl flex flex-col justify-between hover:border-amber-400 transition group">
         <div class="flex justify-between items-start mb-4">
@@ -193,10 +213,6 @@
         <div>
           <h3 class="text-base font-black text-slate-900 dark:text-white">نشر لينك المنصة</h3>
           <p class="text-xs text-slate-400 mt-0.5">Share Platform Link (خارج المنصة فقط)</p>
-        </div>
-        <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 font-bold flex justify-between">
-          <span id="cBonus">مكافآت المعلم: 0 Coin</span>
-          <span class="text-amber-500">يمنحها المعلم</span>
         </div>
       </div>
 
@@ -233,7 +249,7 @@
     }
   </script>
   <script type="module">
-    import { requireStudent, myRecords, totalCoins, baseCoins, levelOf, COIN_RULES, db, doc, getDoc, sKey } from "./platform.js";
+    import { requireStudent, myRecords, totalCoins, baseCoins, levelOf, COIN_RULES, db, doc, getDoc, sKey, earned } from "./platform.js";
     import { honorGroupId, mountHonor } from "./honor.js";
     const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
     const num = (v) => { const n = parseFloat(String(v ?? "").split("/")[0]); return isNaN(n) ? 0 : n; };
@@ -254,18 +270,18 @@
       const total = recs.reduce((s, r) => s + (typeof r.coins === "number" ? r.coins : totalCoins(r)), 0);
       const lv = levelOf(total);
       set("cTotal", total); set("cTag", lv.tag); set("cLevel", lv.name);
-      const hw = recs.filter((r) => r.homework && r.homework !== "لم يسلم");
+      const hw = recs.filter(earned.homework);
       const att = recs.filter((r) => r.attendance === "حاضر");
-      const paper = recs.filter((r) => String(r.paper ?? "").trim() !== "" && num(r.paper) > 0);
+      const paper = recs.filter(earned.paper);
       const elec = recs.filter((r) => r.electronic === "تم");
-      const dict = recs.filter((r) => String(r.dictation ?? "").trim() !== "" && num(r.dictation) > 0);
-      const bonus = recs.reduce((s, r) => s + (parseFloat(r.bonus) || 0), 0);
-      set("cHw", `الواجبات المسلمة: ${hw.length}`); set("cHwS", hw.length ? `+${hw.length * COIN_RULES.homework} Coin` : "لا يوجد");
-      set("cAtt", `الحصص المحضورة: ${att.length} من ${recs.length}`); set("cAttS", att.length ? `+${att.length * COIN_RULES.attendance} Coin` : "لا يوجد");
-      set("cPaper", `الاختبارات: ${paper.length}`); set("cPaperS", paper.length ? `+${paper.length * COIN_RULES.paper} Coin` : "لا يوجد");
+      const dict = recs.filter(earned.dictation);
+      set("cHw", `الواجبات الكاملة: ${hw.length}`); set("cHwS", hw.length ? `+${hw.length * COIN_RULES.homework} Coin` : "لا يوجد");
+      set("cAtt", `الحصص المحضورة: ${att.length} من ${recs.filter((r) => !r.isAward).length}`); set("cAttS", att.length ? `+${att.length * COIN_RULES.attendance} Coin` : "لا يوجد");
+      set("cPaper", `الورقي بالدرجة الكاملة: ${paper.length}`); set("cPaperS", paper.length ? `+${paper.length * COIN_RULES.paper} Coin` : "لا يوجد");
       set("cElec", `عدد الاختبارات: ${elec.length}`); set("cElecS", elec.length ? `+${elec.length * COIN_RULES.electronic} Coin` : "لا يوجد");
-      set("cDict", `الجلسات: ${dict.length}`); set("cDictS", dict.length ? `+${dict.length * COIN_RULES.dictation} Coin` : "لا يوجد");
-      set("cBonus", `مكافآت المعلم: ${bonus} Coin`);
+      set("cDict", `الإملاء بالدرجة الكاملة: ${dict.length}`); set("cDictS", dict.length ? `+${dict.length * COIN_RULES.dictation} Coin` : "لا يوجد");
+      const beh = recs.filter(earned.behavior);
+      set("cBeh", `الحصص الملتزم فيها: ${beh.length}`); set("cBehS", beh.length ? `+${beh.length * COIN_RULES.behavior} Coin` : "لا يوجد");
     })();
   
   </script>
