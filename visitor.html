@@ -262,6 +262,22 @@
             text-align: center;
             transition: opacity 0.5s ease, transform 0.5s ease;
         }
+        .demo-hero { background: linear-gradient(135deg, #1b263b, #0d1b2a); border: 1px solid #f59e0b; border-radius: 16px; padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; box-shadow: 0 8px 24px rgba(245,158,11,0.12); }
+        .demo-hero h2 { margin: 0 0 6px; color: #fbbf24; font-size: 20px; }
+        .demo-hero p { margin: 0; color: #cbd5e1; font-size: 13px; max-width: 620px; }
+        .demo-btn { background: #f59e0b; color: #0b132b !important; }
+        .demo-profile { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 32px; }
+        .dp-photo { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #f59e0b; object-fit: cover; background: #1b263b; display: flex; align-items: center; justify-content: center; font-size: 42px; flex-shrink: 0; }
+        .dp-info { flex: 1; min-width: 200px; }
+        .dp-tag { display: inline-block; background: rgba(245,158,11,.15); color: #f59e0b; border: 1px solid rgba(245,158,11,.35); font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+        .dp-info h3 { margin: 0 0 4px; font-size: 22px; color: var(--text-color); }
+        .dp-info p { margin: 0 0 8px; font-size: 13px; color: var(--text-secondary); }
+        .dp-chips span { display: inline-block; margin-left: 8px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 10px; padding: 4px 10px; font-size: 12px; font-weight: bold; color: var(--text-color); }
+        .dp-bars { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 10px; }
+        .dp-bl { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 3px; }
+        .dp-bt { height: 8px; background: var(--bg-color); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-color); }
+        .dp-bt div { height: 100%; border-radius: 999px; }
+        .btn-demo { background-color: #f59e0b; color: #0b132b; }
         .v-section { margin-bottom: 40px; }
         .v-title { color: #60a5fa; font-size: 19px; display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
         .v-sub { color: var(--text-secondary); font-size: 12px; margin: 0 0 16px; }
@@ -318,6 +334,7 @@
     <!-- شريط الأزرار -->
     <div class="action-bar">
         <a href="gateway.html" class="btn btn-back" id="backBtn">العودة للبوابة / Back</a>
+        <a href="student-demo.html" class="btn btn-demo">🎓 شاهد صفحة الطالب</a>
         <a href="gateway.html" class="btn btn-signup" id="signupBtn">إنشاء حساب / Online Sign Up</a>
         <button class="btn btn-share" onclick="sharePlatform()" id="shareBtn">نشر المنصة / Share</button>
     </div>
@@ -330,6 +347,23 @@
 
     <!-- محتوى صفحة الزوار (يُدار من لوحة المعلم) -->
     <div class="container">
+        <div class="demo-hero">
+            <div>
+                <h2>🎓 شوف المنصة من جوه!</h2>
+                <p>شاهد نموذجاً لطالب موجود داخل المنصة: بياناته وحصصه ومستوى تقدمه وعملاته ومكافآته، لتأخذ فكرة كاملة عن المنصة.</p>
+            </div>
+            <a class="v-btn demo-btn" href="student-demo.html">شاهد صفحة الطالب (نموذج) ←</a>
+        </div>
+        <div id="demoCard"><div class="demo-profile">
+            <div class="dp-photo">🎓</div>
+            <div class="dp-info"><span class="dp-tag">طالب نموذجي من المنصة</span><h3>أحمد ابراهيم</h3><p>الصف الأول الإعدادي | جروب الأحد - الساعة 6 مساءً</p>
+                <div class="dp-chips"><span>🪙 43 Coin</span><span>🌟 المستوى الذهبي</span></div></div>
+            <div class="dp-bars">
+                <div><div class="dp-bl"><span>الحصص المكتملة</span><b>60%</b></div><div class="dp-bt"><div style="width:60%;background:#3b82f6"></div></div></div>
+                <div><div class="dp-bl"><span>الاختبارات الإلكترونية</span><b>85%</b></div><div class="dp-bt"><div style="width:85%;background:#10b981"></div></div></div>
+                <div><div class="dp-bl"><span>حل الواجبات</span><b>90%</b></div><div class="dp-bt"><div style="width:90%;background:#f59e0b"></div></div></div>
+            </div>
+            <a class="v-btn demo-btn" href="student-demo.html">افتح صفحة الطالب كاملة ←</a></div></div>
         <div id="visitorRoot"><div class="v-empty">جاري تحميل المحتوى...</div></div>
     </div>
 
@@ -368,7 +402,7 @@
         }
     </script>
     <script type="module">
-        import { visitorItems, ytEmbed, protectYouTube, safeUrl, driveImage, esc } from "./platform.js";
+        import { visitorItems, ytEmbed, protectYouTube, safeUrl, driveImage, esc, db, doc, getDoc, COL } from "./platform.js";
 
         const DEFAULT_PHRASES = [
             "أحسنت يا بطل! استمر في التقدم نحو القمة 🌟",
@@ -377,6 +411,31 @@
             "ابدأ الآن، فالنجاح يبدأ بخطوة واحدة 🚀",
             "مجهودك اليوم هو أساس تفوقك غداً مع مستر محمد الحسيني 🎓"
         ];
+
+        // بطاقة الطالب النموذجي (بيانات تُدار من لوحة المعلم - قسم 8)
+        const DEMO = { name: "أحمد ابراهيم", grade: "الصف الأول الإعدادي", group: "جروب الأحد - الساعة 6 مساءً", photo: "",
+            coins: { homework: 7, attendance: 8, paper: 5, electronic: 6, dictation: 7, bonus: 10 }, progress: { done: 6, total: 10, tests: 85, homework: 90 } };
+        async function renderDemoCard() {
+            const box = document.getElementById("demoCard");
+            let d = DEMO;
+            try {
+                const sn = await getDoc(doc(db, COL.settings, "demoStudent"));
+                if (sn.exists()) { const r = sn.data(); d = { ...DEMO, ...r, coins: { ...DEMO.coins, ...(r.coins || {}) }, progress: { ...DEMO.progress, ...(r.progress || {}) } }; }
+            } catch (e) {}
+            const num = (v, def, lo, hi) => { const n = parseFloat(v); return isNaN(n) ? def : Math.min(hi, Math.max(lo, n)); };
+            const total = Object.values(d.coins).reduce((s, v) => s + num(v, 0, 0, 9999), 0);
+            const lvl = total >= 30 ? "🌟 المستوى الذهبي" : total >= 10 ? "🥈 المستوى الفضي" : "🥉 المستوى البرونزي";
+            const p = d.progress, lp = Math.min(100, Math.round((num(p.done, 0, 0, 999) / Math.max(1, num(p.total, 1, 1, 999))) * 100)), tp = num(p.tests, 0, 0, 100), hp = num(p.homework, 0, 0, 100);
+            const photo = /^data:image\//.test(String(d.photo || "")) ? d.photo : "";
+            const bar = (label, pct, color) => `<div><div class="dp-bl"><span>${label}</span><b>${pct}%</b></div><div class="dp-bt"><div style="width:${pct}%;background:${color}"></div></div></div>`;
+            box.innerHTML = `<div class="demo-profile">
+                ${photo ? `<img class="dp-photo" src="${esc(photo)}" alt="">` : `<div class="dp-photo">🎓</div>`}
+                <div class="dp-info"><span class="dp-tag">طالب نموذجي من المنصة</span><h3>${esc(d.name)}</h3><p>${esc(d.grade)}${d.group ? " | " + esc(d.group) : ""}</p>
+                    <div class="dp-chips"><span>🪙 ${total} Coin</span><span>${lvl}</span></div></div>
+                <div class="dp-bars">${bar("الحصص المكتملة", lp, "#3b82f6")}${bar("الاختبارات الإلكترونية", tp, "#10b981")}${bar("حل الواجبات", hp, "#f59e0b")}</div>
+                <a class="v-btn demo-btn" href="student-demo.html">افتح صفحة الطالب كاملة ←</a></div>`;
+        }
+        renderDemoCard();
 
         (async () => {
             let items = [];
@@ -424,12 +483,19 @@
                     <a class="v-btn" href="${esc(u)}" target="_blank" rel="noopener">فتح / تحميل المذكرة</a></div>`;
             }).join("");
 
+            const exams = by("exam").map((x) => {
+                const u = safeUrl(x.url); if (!u) return "";
+                return `<div class="v-card"><div class="v-icon">💻</div><h4>${esc(x.title)}</h4>${x.desc ? `<p>${esc(x.desc)}</p>` : ""}
+                    <a class="v-btn" href="${esc(u)}" target="_blank" rel="noopener">ابدأ الامتحان التجريبي</a></div>`;
+            }).join("");
+
             const notes = by("note").map((v) => `<div class="v-card"><div class="v-icon">📝</div><h4>${esc(v.title)}</h4>${v.desc ? `<p>${esc(v.desc)}</p>` : ""}</div>`).join("");
 
             document.getElementById("visitorRoot").innerHTML =
                 section("▶️", "فيديوهات الشرح التجريبية", "Preview Videos", "شاهد نماذج لأسلوب الشرح. الفيديوهات الكاملة تتطلب اشتراك أو تسجيل دخول.", videos, "سيتم إضافة فيديوهات تجريبية قريباً.") +
                 section("🖼️", "المعرض والصور التوضيحية", "Photo Gallery", "لقطات من المناهج والأنشطة.", images, "سيتم إضافة الصور قريباً.") +
                 section("📄", "الملفات والملازم الاسترشادية", "Study Materials & PDFs", "نماذج من المذكرات والتدريبات الخاصة بالمناهج.", pdfs, "سيتم إضافة المذكرات قريباً.") +
+                section("💻", "الامتحان الإلكتروني التجريبي", "Free Electronic Test", "جرّب امتحاناً إلكترونياً من المنصة وشوف مستواك قبل الاشتراك.", exams, "سيتم إضافة امتحان تجريبي قريباً.") +
                 section("📢", "توجيهات وإعلانات هامة", "Instructions & Notes", "أهم المواعيد والإعلانات وشروط الانضمام لمنصة El Husseiny English.", notes, "لا توجد إعلانات حالياً.");
             protectYouTube(document.getElementById("visitorRoot"));
         })();
