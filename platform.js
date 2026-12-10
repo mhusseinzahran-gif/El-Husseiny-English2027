@@ -28,12 +28,14 @@ export const COL = {
   access: "platform_access",
   attempts: "platform_attempts",
   honor: "platform_honor",
-  honorMe: "platform_honor_me"
+  honorMe: "platform_honor_me",
+  centerVideos: "platform_center_videos",
+  views: "platform_views"
 };
 export const DEFAULT_WALLET = "01011987141";
 
 // ===== نظام الـ Coins (عدّل القيم من هنا فقط) =====
-export const COIN_RULES = { attendance: 1, homework: 1, dictation: 1, paper: 1, electronic: 1 };
+export const COIN_RULES = { attendance: 1, homework: 1, dictation: 1, paper: 1, electronic: 1, behavior: 1 };
 
 export const STUDENT_DOMAIN = "students.elhusseiny.app";
 export const sKey = (id) => String(id || "").trim().toLowerCase();               // مفتاح الطالب (معرّف المستند)
@@ -43,14 +45,23 @@ export const studentPass = (id) => `EH#${String(id || "").trim().toUpperCase()}`
 const num = (v) => { const n = parseFloat(String(v ?? "").split("/")[0]); return isNaN(n) ? 0 : n; };
 
 // يحسب coins الحصة الواحدة من سجل الطالب (الأساسي + مكافأة المعلم)
+// الدرجات النهائية الثابتة: الإملاء من 10، والاختبار الورقي من 15
+export const FULL_MARKS = { paper: 15, dictation: 10 };
+const scoreOf = (v) => { const n = parseFloat(String(v ?? "").split("/")[0]); return isNaN(n) ? 0 : n; };
+// قواعد العملات الجديدة (ruleV = 2): الواجب "كامل" فقط، والإملاء والورقي بالدرجة الكاملة فقط.
+// السجلات القديمة (بدون ruleV أو ruleV = 1) تحتفظ بقواعدها القديمة كما هي.
+export const earned = {
+  attendance: (r) => !!r && r.attendance === "حاضر",
+  homework: (r) => !!r && (r.ruleV >= 2 ? r.homework === "كامل" : !!r.homework && r.homework !== "لم يسلم" && r.homework !== "غير كامل"),
+  dictation: (r) => !!r && (r.ruleV >= 2 ? scoreOf(r.dictation) >= FULL_MARKS.dictation : String(r.dictation ?? "").trim() !== "" && scoreOf(r.dictation) > 0),
+  paper: (r) => !!r && (r.ruleV >= 2 ? scoreOf(r.paper) >= FULL_MARKS.paper : String(r.paper ?? "").trim() !== "" && scoreOf(r.paper) > 0),
+  electronic: (r) => !!r && r.electronic === "تم",
+  behavior: (r) => !!r && r.ruleV >= 2 && r.behavior === "ملتزم"      // عملة للملتزم فقط (الحصص الجديدة)
+};
 export function baseCoins(r) {
   if (!r) return 0;
   let c = 0;
-  if (r.attendance === "حاضر") c += COIN_RULES.attendance;
-  if (r.homework && r.homework !== "لم يسلم") c += COIN_RULES.homework;
-  if (String(r.dictation ?? "").trim() !== "" && num(r.dictation) > 0) c += COIN_RULES.dictation;
-  if (String(r.paper ?? "").trim() !== "" && num(r.paper) > 0) c += COIN_RULES.paper;
-  if (r.electronic === "تم") c += COIN_RULES.electronic;
+  for (const k of Object.keys(earned)) if (earned[k](r)) c += COIN_RULES[k];
   return c;
 }
 export const totalCoins = (r) => baseCoins(r) + (parseFloat(r?.bonus) || 0);
@@ -106,10 +117,26 @@ const authReady = () => new Promise((res) => { const u = onAuthStateChanged(auth
 const isStudentUser = (u) => !!u && (u.email || "").endsWith("@" + STUDENT_DOMAIN);
 
 // ===== دخول الطالب بالـ ID =====
+// حروف وأرقام متشابهة (O/0 و I/1 و L/1): نجرّب بدائل بسيطة لو الطالب اختلط عليه الأمر
+const AMBIG = { O: ["0"], "0": ["O"], I: ["1"], L: ["1"], "1": ["I", "L"] };
+function idVariants(id) {
+  const base = String(id || "").trim().toUpperCase();
+  const out = new Set([base]);
+  for (let i = 0; i < base.length; i++) { (AMBIG[base[i]] || []).forEach((a) => out.add(base.slice(0, i) + a + base.slice(i + 1))); }
+  return Array.from(out).slice(0, 5);
+}
 export async function studentLogin(id, remember) {
   await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
-  const cred = await signInWithEmailAndPassword(auth, studentEmail(id), studentPass(id));
-  const snap = await getDoc(doc(db, COL.students, sKey(id)));
+  let cred = null, usedId = id, lastErr = null;
+  for (const v of idVariants(id)) {
+    try { cred = await signInWithEmailAndPassword(auth, studentEmail(v), studentPass(v)); usedId = v; break; }
+    catch (e) {
+      lastErr = e;
+      if (!["auth/invalid-credential", "auth/user-not-found", "auth/wrong-password", "auth/invalid-email"].includes(e.code)) throw e;
+    }
+  }
+  if (!cred) throw lastErr;
+  const snap = await getDoc(doc(db, COL.students, sKey(usedId)));
   if (!snap.exists() || snap.data().uid !== cred.user.uid) { await signOut(auth); throw { code: "app/not-found" }; }
   if (snap.data().isBanned) { await signOut(auth); throw { code: "app/banned" }; }
   return snap.data();
