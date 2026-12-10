@@ -34,6 +34,8 @@ const CSS = `
 .honor-hist{margin-top:12px;font-size:12px}
 .honor-hist summary{cursor:pointer;color:#fbbf24;font-weight:900}
 .honor-hist .hh{margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05);font-weight:700;color:#e2e8f0;line-height:1.9}
+.honor-titles{margin-top:10px;font-size:12px;font-weight:800;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.honor-titles .ht{background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.35);color:#fde68a;border-radius:999px;padding:3px 10px}
 @keyframes hRise{from{transform:scaleY(0);opacity:.3}to{transform:scaleY(1);opacity:1}}
 @keyframes hBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
 @keyframes hPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
@@ -69,6 +71,8 @@ export function celebrate(stage, big) {
   })(t0);
 }
 
+const TI = { 'طالب الدورة': '🏆', 'الأكثر تقدماً': '🚀', 'الأكثر التزاماً': '✅' };
+
 // board: { groupName, cycleLabel, cycleEnd, top:[{rank,name,coins}], history:[{label,top}] } | null
 // me: { rank, total, coins, toNext } | null
 export function mountHonor(box, board, me) {
@@ -86,13 +90,16 @@ export function mountHonor(box, board, me) {
   const sparks = [[8, 14], [20, 55], [33, 22], [47, 8], [60, 40], [72, 18], [85, 52], [92, 20], [14, 80], [78, 76]].map(([l, t], i) => `<i class="hs" style="left:${l}%;top:${t}%;animation-delay:${(i * 0.35).toFixed(2)}s">✦</i>`).join("");
   const isTop = !!(me && me.rank && me.rank <= 3 && me.coins > 0);
   const hist = board && Array.isArray(board.history) && board.history.length
-    ? `<details class="honor-hist"><summary>🏅 أبطال الدورات السابقة</summary>${board.history.map((h) => `<div class="hh"><b style="color:#fbbf24">${esc(h.label)}</b><br>${(h.top || []).map((x) => `${["🥇", "🥈", "🥉"][x.rank - 1] || "🏅"} ${esc(x.name)} (${esc(x.coins)})`).join(" &nbsp;|&nbsp; ")}</div>`).join("")}</details>` : "";
+    ? `<details class="honor-hist"><summary>🏅 أبطال الدورات السابقة</summary>${board.history.map((h) => `<div class="hh"><b style="color:#fbbf24">${esc(h.label)}</b><br>${(h.top || []).map((x) => `${["🥇", "🥈", "🥉"][x.rank - 1] || "🏅"} ${esc(x.name)} (${esc(x.coins)})`).join(" &nbsp;|&nbsp; ")}${(h.awards || []).map((a) => `<br>${TI[a.title] || "🏅"} <b>${esc(a.title)}:</b> ${(a.names || []).map(esc).join("، ")}`).join("")}</div>`).join("")}</details>` : "";
+  const titles = me && Array.isArray(me.titles) && me.titles.length
+    ? `<div class="honor-titles"><b>🎖️ ألقابي:</b> ${me.titles.map((t) => `<span class="ht">${TI[t.title] || "🏅"} ${esc(t.title)} <small>(دورة ${esc(t.n)})</small></span>`).join("")}</div>` : "";
   box.innerHTML = `<div class="honor">
     <div class="honor-head"><div><h3>🏆 لوحة الشرف</h3><p>${esc(board ? board.groupName || "" : "")}${board && board.cycleLabel ? " | " + esc(board.cycleLabel) : ""}</p></div>${left !== null ? `<span class="honor-days">متبقي ${left} يوم على نهاية الدورة</span>` : ""}</div>
     <div class="honor-stage">${sparks}<div class="honor-podium">${col(2, "🥈", "s2")}${col(1, "🥇", "s1")}${col(3, "🥉", "s3")}</div><canvas class="honor-confetti"></canvas></div>
     ${top.length ? "" : `<div class="honor-empty">ستظهر أسماء الأوائل هنا بعد بدء الدورة وتسجيل العملات. جمّع عملاتك بالحضور وحل الواجبات والاختبارات! 🌟</div>`}
     ${isTop ? `<div class="honor-congrats">🎉 مبروك! أنت في المركز ${esc(me.rank)} هذه الدورة، استمر يا بطل!</div>` : ""}
     ${me && me.rank ? `<div class="honor-me"><span>ترتيبك: <b>${esc(me.rank)}</b> من ${esc(me.total)}</span><span>عملاتك في الدورة: <b>${esc(me.coins)}</b> 🪙</span>${me.rank > 1 && me.toNext > 0 ? `<span>ينقصك <b>${esc(me.toNext)}</b> عملة لتتخطى المركز الأعلى 🚀</span>` : ""}</div>` : ""}
+    ${titles}
     ${hist}</div>`;
   const stage = box.querySelector(".honor-stage");
   const run = () => celebrate(stage, isTop);
