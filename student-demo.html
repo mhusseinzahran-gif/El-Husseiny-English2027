@@ -88,11 +88,11 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center"><i class="fa-solid fa-user-check"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الحضور</p><p class="text-sm font-black">حاضر ✅</p></div></div>
-                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center"><i class="fa-solid fa-book-open-reader"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الواجب</p><p class="text-sm font-black">ممتاز 📚</p></div></div>
-                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center"><i class="fa-solid fa-microphone-lines"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الإملاء</p><p class="text-sm font-black">18 / 20 🎙️</p></div></div>
-                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center"><i class="fa-solid fa-file-pen"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الاختبار الورقي</p><p class="text-sm font-black">9 / 10 📝</p></div></div>
+                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center"><i class="fa-solid fa-book-open-reader"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الواجب</p><p class="text-sm font-black">كامل ✅ 📚</p></div></div>
+                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center"><i class="fa-solid fa-microphone-lines"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الإملاء</p><p class="text-sm font-black">10 / 10 ✅ 🎙️</p></div></div>
+                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-purple-500/10 text-purple-500 flex items-center justify-center"><i class="fa-solid fa-file-pen"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الاختبار الورقي</p><p class="text-sm font-black">15 / 15 ✅ 📝</p></div></div>
                 <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center"><i class="fa-solid fa-laptop-code"></i></div><div><p class="text-[11px] text-slate-400 font-bold">الاختبار الإلكتروني</p><p class="text-sm font-black">تم الاختبار 💻</p></div></div>
-                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-teal-500/10 text-teal-500 flex items-center justify-center"><i class="fa-solid fa-star"></i></div><div><p class="text-[11px] text-slate-400 font-bold">ملاحظة المستر</p><p class="text-sm font-black">مجتهد ومنضبط 🟢</p></div></div>
+                <div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-teal-500/10 text-teal-500 flex items-center justify-center"><i class="fa-solid fa-star"></i></div><div><p class="text-[11px] text-slate-400 font-bold">السلوك</p><p class="text-sm font-black">ملتزم 🟢 ✅</p></div></div>
             </div>
         </div>
     </section>
@@ -176,7 +176,6 @@
             </div>
             <div class="bg-white/90 px-6 py-4 rounded-2xl shadow-md text-center"><span class="text-xs font-bold text-slate-500 block">مستوى المكافآت</span><span id="cLevel" class="text-sm font-black text-amber-500"></span></div>
         </div>
-        <div id="honorBox"></div>
         <div id="coinCards" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
     </section>
 
@@ -198,11 +197,10 @@
 
 <script type="module">
     import { db, doc, getDoc, COL } from "./platform.js";
-    import { mountHonor } from "./honor.js";
     const $ = (id) => document.getElementById(id);
 
     const DEFAULTS = {
-        name: "محمد حسين", grade: "الصف الأول الإعدادي", group: "جروب الأحد - الساعة 6 مساءً", gov: "الإسكندرية",
+        name: "أحمد ابراهيم", grade: "الصف الأول الإعدادي", group: "جروب الأحد - الساعة 6 مساءً", gov: "الإسكندرية",
         phone: "01000000000", parent: "01111111111", email: "student@example.com", regDate: "2026/09/01", photo: "",
         coins: { homework: 7, attendance: 8, paper: 5, electronic: 6, dictation: 7, bonus: 10 },
         progress: { done: 6, total: 10, tests: 85, homework: 90 },
@@ -214,7 +212,7 @@
         { k: "paper", ic: "fa-file-pen", tint: "bg-purple-500/10 text-purple-500", ar: "الاختبار الورقي", en: "Paper Test", emoji: "📝" },
         { k: "electronic", ic: "fa-laptop-code", tint: "bg-amber-500/10 text-amber-500", ar: "الاختبار الإلكتروني", en: "Electronic Test", emoji: "💻" },
         { k: "dictation", ic: "fa-microphone-lines", tint: "bg-rose-500/10 text-rose-500", ar: "الإملاء", en: "Dictation", emoji: "🎙️" },
-        { k: "bonus", ic: "fa-gift", tint: "bg-indigo-500/10 text-indigo-500", ar: "مكافآت المستر", en: "Teacher Bonus", emoji: "🎁" }
+        { k: "bonus", ic: "fa-face-smile-beam", tint: "bg-teal-500/10 text-teal-500", ar: "السلوك", en: "Behavior", emoji: "🟢" }
     ];
     const LESSONS = [
         { t: "شرح قواعد Unit 1: Present Simple", s: "done" },
@@ -311,18 +309,9 @@
     let mi = 0; const mEl = $("motiv"); mEl.textContent = PHRASES[0];
     setInterval(() => { mEl.style.opacity = 0; setTimeout(() => { mi = (mi + 1) % PHRASES.length; mEl.textContent = PHRASES[mi]; mEl.style.opacity = 1; }, 300); }, 5000);
 
-    const first2 = (n) => String(n || "").trim().split(/\s+/).slice(0, 2).join(" ");
-    function mountDemoHonor(d) {
-      const total = COIN_META.reduce((s, m) => s + d.coins[m.k], 0);
-      mountHonor($("honorBox"),
-        { groupName: d.group, cycleLabel: "الدورة الحالية (نموذج)", cycleEnd: Date.now() + 12 * 86400000,
-          top: [{ rank: 1, name: first2(d.name), coins: total }, { rank: 2, name: "أحمد علي", coins: Math.max(2, total - 4) }, { rank: 3, name: "سارة محمود", coins: Math.max(1, total - 8) }],
-          history: [{ label: "الدورة السابقة (نموذج)", top: [{ rank: 1, name: "ياسمين خالد", coins: 41 }, { rank: 2, name: "عمر حسن", coins: 38 }, { rank: 3, name: "مريم أحمد", coins: 35 }] }] },
-        { rank: 1, total: 25, coins: total, toNext: 0 });
-    }
-    renderLessons(); render(normalize(null)); mountDemoHonor(normalize(null)); showTab("lessons");
+    renderLessons(); render(normalize(null)); showTab("lessons");
     // بيانات الطالب النموذجي تأتي من لوحة المعلم
-    getDoc(doc(db, COL.settings, "demoStudent")).then((s) => { if (s.exists()) { const n = normalize(s.data()); render(n); mountDemoHonor(n); } }).catch(() => {});
+    getDoc(doc(db, COL.settings, "demoStudent")).then((s) => { if (s.exists()) render(normalize(s.data())); }).catch(() => {});
 </script>
 </body>
 </html>
