@@ -229,7 +229,7 @@
     import { studentLogin, onlineLogin, onlineSignup } from "./platform.js";
 
     window.verifyCenterStudent = async function() {
-      const idInput = document.getElementById("centerIdInput").value.trim().toUpperCase();
+      const idInput = document.getElementById("centerIdInput").value.replace(/\s+/g, "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).toUpperCase();
       const errorMsg = document.getElementById("centerErrorMsg");
       const rememberMe = document.getElementById("rememberStudent").checked;
       const show = (t) => { errorMsg.classList.remove("hidden"); errorMsg.innerText = t; };
