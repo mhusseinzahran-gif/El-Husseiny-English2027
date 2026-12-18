@@ -83,23 +83,27 @@ export function mountHonor(box, board, me) {
   const col = (r, medal, cls) => {
     const items = by(r), shown = items.slice(0, 4), more = items.length - shown.length;
     return `<div class="hcol">${r === 1 ? '<div class="htrophy" title="اضغط للاحتفال">🏆</div>' : ""}
-      <div class="hnames">${shown.map((x) => `<div class="hname"><b>${esc(x.name)}</b><small>${esc(x.coins)} 🪙</small></div>`).join("")}${more > 0 ? `<div class="hname"><b>+${more}</b></div>` : ""}</div>
+      <div class="hnames">${shown.map((x) => `<div class="hname"><b>${esc(x.name)}</b><small>${esc(x.points ?? x.coins)} نقطة</small></div>`).join("")}${more > 0 ? `<div class="hname"><b>+${more}</b></div>` : ""}</div>
       <div class="hstep ${cls}"><span class="hm">${medal}</span><span class="hn">${r}</span></div></div>`;
   };
   const left = board && board.cycleEnd ? Math.max(0, Math.ceil((board.cycleEnd - Date.now()) / 86400000)) : null;
   const sparks = [[8, 14], [20, 55], [33, 22], [47, 8], [60, 40], [72, 18], [85, 52], [92, 20], [14, 80], [78, 76]].map(([l, t], i) => `<i class="hs" style="left:${l}%;top:${t}%;animation-delay:${(i * 0.35).toFixed(2)}s">✦</i>`).join("");
-  const isTop = !!(me && me.rank && me.rank <= 3 && me.coins > 0);
+  const myPts = me ? (me.points ?? me.coins ?? 0) : 0;
+  const isTop = !!(me && me.rank && me.rank <= 3 && myPts > 0);
   const hist = board && Array.isArray(board.history) && board.history.length
-    ? `<details class="honor-hist"><summary>🏅 أبطال الدورات السابقة</summary>${board.history.map((h) => `<div class="hh"><b style="color:#fbbf24">${esc(h.label)}</b><br>${(h.top || []).map((x) => `${["🥇", "🥈", "🥉"][x.rank - 1] || "🏅"} ${esc(x.name)} (${esc(x.coins)})`).join(" &nbsp;|&nbsp; ")}${(h.awards || []).map((a) => `<br>${TI[a.title] || "🏅"} <b>${esc(a.title)}:</b> ${(a.names || []).map(esc).join("، ")}`).join("")}</div>`).join("")}</details>` : "";
+    ? `<details class="honor-hist"><summary>🏅 أبطال الدورات السابقة</summary>${board.history.map((h) => `<div class="hh"><b style="color:#fbbf24">${esc(h.label)}</b><br>${(h.top || []).map((x) => `${["🥇", "🥈", "🥉"][x.rank - 1] || "🏅"} ${esc(x.name)} (${esc(x.points ?? x.coins)})`).join(" &nbsp;|&nbsp; ")}${(h.awards || []).map((a) => `<br>${TI[a.title] || "🏅"} <b>${esc(a.title)}:</b> ${(a.names || []).map(esc).join("، ")}`).join("")}</div>`).join("")}</details>` : "";
   const titles = me && Array.isArray(me.titles) && me.titles.length
     ? `<div class="honor-titles"><b>🎖️ ألقابي:</b> ${me.titles.map((t) => `<span class="ht">${TI[t.title] || "🏅"} ${esc(t.title)} <small>(دورة ${esc(t.n)})</small></span>`).join("")}</div>` : "";
+  const certs = me && Array.isArray(me.certs) && me.certs.length
+    ? `<div class="honor-titles"><b>🎓 شهاداتي:</b> ${me.certs.map((c, i) => `<a class="ht" style="text-decoration:none" href="certificate.html?mine=${i}" target="_blank" rel="noopener">${esc(c.title)} <small>(دورة ${esc(c.n)})</small></a>`).join("")}</div>` : "";
   box.innerHTML = `<div class="honor">
-    <div class="honor-head"><div><h3>🏆 لوحة الشرف</h3><p>${esc(board ? board.groupName || "" : "")}${board && board.cycleLabel ? " | " + esc(board.cycleLabel) : ""}</p></div>${left !== null ? `<span class="honor-days">متبقي ${left} يوم على نهاية الدورة</span>` : ""}</div>
+    <div class="honor-head"><div><h3>🏆 لوحة الشرف</h3><p>${esc(board ? board.groupName || "" : "")}${board && board.cycleLabel ? " | " + esc(board.cycleLabel) : ""}<br>الترتيب بنقاط الإملاء والاختبار الورقي</p></div>${left !== null ? `<span class="honor-days">متبقي ${left} يوم على نهاية الدورة</span>` : ""}</div>
     <div class="honor-stage">${sparks}<div class="honor-podium">${col(2, "🥈", "s2")}${col(1, "🥇", "s1")}${col(3, "🥉", "s3")}</div><canvas class="honor-confetti"></canvas></div>
-    ${top.length ? "" : `<div class="honor-empty">ستظهر أسماء الأوائل هنا بعد بدء الدورة وتسجيل العملات. جمّع عملاتك بالحضور وحل الواجبات والاختبارات! 🌟</div>`}
+    ${top.length ? "" : `<div class="honor-empty">ستظهر أسماء الأوائل هنا بعد بدء الدورة وتسجيل درجات الإملاء والاختبار الورقي. اجتهد في الإملاء والاختبارات وسلّم واجبك! 🌟</div>`}
     ${isTop ? `<div class="honor-congrats">🎉 مبروك! أنت في المركز ${esc(me.rank)} هذه الدورة، استمر يا بطل!</div>` : ""}
-    ${me && me.rank ? `<div class="honor-me"><span>ترتيبك: <b>${esc(me.rank)}</b> من ${esc(me.total)}</span><span>عملاتك في الدورة: <b>${esc(me.coins)}</b> 🪙</span>${me.rank > 1 && me.toNext > 0 ? `<span>ينقصك <b>${esc(me.toNext)}</b> عملة لتتخطى المركز الأعلى 🚀</span>` : ""}</div>` : ""}
+    ${me && me.rank ? `<div class="honor-me"><span>ترتيبك: <b>${esc(me.rank)}</b> من ${esc(me.total)}</span><span>نقاطك في الدورة: <b>${esc(myPts)}</b> ⭐${me.gain !== undefined ? ` <small style="color:#94a3b8">(درجات ${esc(me.gain)}${me.lost ? ` − خصم ${esc(me.lost)}` : ""})</small>` : ""}</span>${me.rank > 1 && me.toNext > 0 ? `<span>ينقصك <b>${esc(me.toNext)}</b> نقطة لتتخطى المركز الأعلى 🚀</span>` : ""}</div>` : ""}
     ${titles}
+    ${certs}
     ${hist}</div>`;
   const stage = box.querySelector(".honor-stage");
   const run = () => celebrate(stage, isTop);
