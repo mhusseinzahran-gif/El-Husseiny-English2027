@@ -130,11 +130,12 @@
                 + '<polygon points="70,48 75,60 88,60 77,68 81,80 70,73 59,80 63,68 52,60 65,60" fill="#0b1f3a"/>'
                 + '<text x="70" y="94" text-anchor="middle" font-family="Cinzel, serif" font-size="9" font-weight="700" fill="#5a3f08" letter-spacing="1.5">MH PLATFORM</text></svg>';
 
+            function paint() {
             var nm = document.getElementById("cName");
             nm.textContent = name;
             if (name.length > 26) nm.style.fontSize = "44px"; else if (name.length > 20) nm.style.fontSize = "50px";
             document.getElementById("cTitle").textContent = title;
-            var m = document.getElementById("cMeta");
+            var m = document.getElementById("cMeta"); m.textContent = "";
             [group ? "في مجموعة: " + group : "", cycle ? "خلال دورة: " + cycle : ""].filter(Boolean).forEach(function (ln, i) {
                 if (i) m.appendChild(document.createElement("br")); m.appendChild(document.createTextNode(ln));
             });
@@ -144,6 +145,10 @@
             for (var i = 0; i < src.length; i++) h = (h * 31 + src.charCodeAt(i)) >>> 0;
             document.getElementById("cSerial").textContent = "CERTIFICATE No. EH-" + now.getFullYear() + "-" + String(10000 + (h % 90000));
             document.title = "Certificate - " + name;
+            }
+            // وضع "شهادتي": يُملأ بعد التحقق من بيانات الطالب الحقيقية (انظر السكربت التالي)
+            window.__setCert = function (n, t, cy, g) { name = n; title = t; cycle = cy; group = g; paint(); };
+            if (!q.get("mine")) paint();
 
             document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
             document.getElementById("btnPng").addEventListener("click", function () {
@@ -156,6 +161,23 @@
                 }).catch(function () { alert("تعذر إنشاء الصورة. استخدم الطباعة ثم احفظ PDF."); });
             });
         })();
+    </script>
+    <script type="module">
+        import { requireStudent, db, doc, getDoc, COL, sKey } from "./platform.js";
+        const q = new URLSearchParams(location.search);
+        if (q.get("mine") !== null && q.get("mine") !== "") {
+            (async () => {
+                const st = await requireStudent();
+                let cert = null;
+                try {
+                    const sn = await getDoc(doc(db, COL.honorMe, sKey(st.id)));
+                    cert = sn.exists() ? (sn.data().certs || [])[parseInt(q.get("mine"), 10)] : null;
+                } catch (e) {}
+                const two = (n) => String(n || "").trim().split(/\s+/).slice(0, 2).join(" ");
+                if (!cert) { document.getElementById("cName").textContent = "لا توجد شهادة بهذا الرقم"; return; }
+                window.__setCert((st.displayName && st.displayName.trim()) || two(st.name), cert.title, cert.label, st.group);
+            })();
+        }
     </script>
 </body>
 </html>
