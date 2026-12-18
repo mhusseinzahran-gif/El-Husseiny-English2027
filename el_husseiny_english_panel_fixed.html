@@ -619,7 +619,7 @@
     <!-- لوحة الشرف -->
     <div id="honorAdmin" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
       <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-trophy text-amber-500"></i> 10. لوحة الشرف (دورة كل 4 أسابيع)</h3>
-      <p class="text-xs text-slate-400">تتجدد كل <b class="text-amber-400">28 يوماً</b> من تاريخ البداية، وتحسب عملات حصص السنتر التي <b class="text-amber-400">حُفظت</b> داخل الدورة. المتعادلون يتشاركون المركز. تظهر لكل مجموعة في قسم العملات عند الطلاب بالاسم الأول واسم الأب، وتتحدث تلقائياً بعد حفظ الحضور أو الدرجات (خلال ثوانٍ، والمعلم لازم يكون فاتح اللوحة).</p>
+      <p class="text-xs text-slate-400">تتجدد كل <b class="text-amber-400">28 يوماً</b> من تاريخ البداية. <b class="text-amber-400">الترتيب بنقاط الإملاء والاختبار الورقي</b> لحصص السنتر المحفوظة داخل الدورة، <b class="text-amber-400">مخصوماً منها</b>: واجب غير كامل (1)، واجب لم يسلم (3)، سلوك غير ملتزم (2) (ولا تقل النقاط عن صفر). المتعادلون يتشاركون المركز. المكافآت والعملات لا تدخل في الترتيب. تتحدث تلقائياً بعد حفظ الحضور أو الدرجات (والمعلم لازم يكون فاتح اللوحة).</p>
       <div class="flex flex-wrap items-end gap-3">
         <label class="space-y-1 block text-xs font-bold text-slate-400">تاريخ بداية الدورة الأولى<input type="date" id="hStart" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400 block"></label>
         <button type="button" onclick="saveHonorSettings()" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-5 py-2.5 rounded-xl font-black text-xs transition shadow-md">حفظ التاريخ</button>
@@ -644,6 +644,30 @@
       <h4 class="text-xs font-black text-white pt-2 border-t border-slate-700">الطلاب المحظورون من الفيديو</h4>
       <div id="blockedList" class="space-y-2"></div>
     </div>
+    <!-- إشعارات الطلاب -->
+    <div id="notifAdmin" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
+      <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-bell text-amber-500"></i> 12. إشعارات الطلاب (الجرس 🔔)</h3>
+      <p class="text-xs text-slate-400"><b class="text-amber-400">تلقائي:</b> عند إضافة حصة سنتر أو تعديل (عنوانها، الفيديو، المذكرة، الاختبار الإلكتروني، الواجب) يصل إشعار لطلاب نفس المجموعة (ولو عدّلت نفس الحصة أكثر من مرة خلال ساعة يُدمج في إشعار واحد). لا تُرسل إشعارات عند تعديل الحضور أو الدرجات. <b class="text-amber-400">يدوي:</b> اكتب إعلاناً لمجموعة أو لكل المجموعات.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <select id="nTarget" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400"></select>
+        <input id="nTitle" maxlength="80" placeholder="عنوان الإعلان" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400 md:col-span-2">
+        <textarea id="nBody" rows="2" maxlength="300" placeholder="نص الإعلان (اختياري)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400 md:col-span-3"></textarea>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" onclick="sendNotif()" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-5 py-2.5 rounded-xl font-black text-xs transition shadow-md">إرسال الإشعار</button>
+        <span id="nMsg" class="text-xs font-black"></span>
+      </div>
+      <h4 class="text-xs font-black text-white pt-2 border-t border-slate-700">آخر الإشعارات المرسلة</h4>
+      <div id="notifList" class="space-y-2"></div>
+    </div>
+
+    <!-- آراء الطلاب -->
+    <div id="reviewsAdmin" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
+      <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-star text-amber-500"></i> 13. آراء الطلاب
+        <span id="reviewsBadge" class="hidden bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-lg"></span></h3>
+      <p class="text-xs text-slate-400">الطالب يكتب رأيه (نجوم + نص قصير) من ملفه الشخصي بعد موافقته وولي أمره على النشر. <b class="text-amber-400">لا يظهر شيء للزوار إلا بعد اعتمادك</b>، وبعد الاعتماد لا يستطيع الطالب تعديله. يظهر باسمه الأول وصفه (أو "طالب بالصف..." لو اختار إخفاء الاسم).</p>
+      <div id="reviewsList" class="space-y-2"></div>
+    </div>
   </main>
 
   <footer class="w-full text-center py-6 text-[11px] text-slate-400 font-bold">
@@ -657,7 +681,7 @@
     import { firebaseConfig } from "./firebase-config.js";
     import { auth, db, COL, STUDENT_DOMAIN, sKey, studentEmail, studentPass, lessonId, totalCoins, esc,
              signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged,
-             collection, doc, getDoc, setDoc, getDocs, query, where, DEFAULT_WALLET, safeUrl, codeIdOf, FULL_MARKS } from "./platform.js";
+             collection, doc, getDoc, setDoc, getDocs, query, where, DEFAULT_WALLET, safeUrl, codeIdOf, FULL_MARKS, notifGroupId } from "./platform.js";
     import { honorGroupId } from "./honor.js";
 
     // تطبيق ثانوي لإنشاء حسابات دخول الطلاب بدون تسجيل خروج المعلم
@@ -675,7 +699,7 @@
     let lessonDirty = false;
     let fetchTimer = null;
     let groupsLoaded = false, studentsLoaded = false, inlineDirty = false;
-    let privateData = {}, visitorList = [], paymentsList = [], onlineSettings = {}, centerVideos = {};
+    let privateData = {}, visitorList = [], paymentsList = [], onlineSettings = {}, centerVideos = {}, notifDocs = {}, reviewsList = [];
     let coinV2Start = null, coinInit = false;
     let recordsLoaded = false, lessonsLoaded = false, honorDocsLoaded = 0, honorSettings = {}, honorTimer = null, honorPreview = [];
     const honorLast = new Map();
@@ -718,7 +742,7 @@
 
       unsubs.push(onSnapshot(collection(db, COL.groups), (snap) => {
         customGroups = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byName);
-        groupsLoaded = true; scheduleHonor();
+        groupsLoaded = true; scheduleHonor(); fillNotifTargets();
         renderGroupsBadges();
         populateAllGroupDropdowns();
         loadAttendanceTable();
@@ -756,6 +780,16 @@
       unsubs.push(onSnapshot(doc(db, COL.settings, 'coinRules'), (snap) => {
         if (snap.exists() && snap.data().v2Start && snap.data().v2Start.toMillis) coinV2Start = snap.data().v2Start.toMillis();
         else if (!snap.exists() && !coinInit) { coinInit = true; setDoc(doc(db, COL.settings, 'coinRules'), { v2Start: serverTimestamp() }).catch(() => {}); }
+      }, onErr));
+
+      unsubs.push(onSnapshot(collection(db, COL.notifs), (snap) => {
+        notifDocs = {};
+        snap.docs.forEach(d => { notifDocs[d.id] = d.data(); });
+        renderNotifAdmin();
+      }, onErr));
+      unsubs.push(onSnapshot(collection(db, COL.reviews), (snap) => {
+        reviewsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderReviews();
       }, onErr));
 
       unsubs.push(onSnapshot(collection(db, COL.centerVideos), (snap) => {
@@ -1060,6 +1094,8 @@
         quiz: $('lesQuiz').value.trim(),
         pdf: $('lesPdf').value.trim()
       };
+      const prevVals = existing ? { title: existing.title || '', homework: existing.homework || '', quiz: existing.quiz || '', pdf: existing.pdf || '',
+        video: (centerVideos[id] && centerVideos[id].video !== undefined) ? centerVideos[id].video : (existing.video || '') } : null;
       try {
         if (c.category === 'online') {
           if (!existing) {
@@ -1081,6 +1117,10 @@
           await setDoc(doc(db, COL.centerVideos, id), { video, grade: c.grade, group: c.group, lessonName: c.name, updatedAt: serverTimestamp() });
         }
         lessonDirty = false; lessonNameTyped = false;
+        if (c.category === 'center') {
+          const nm = buildLessonNotif(prevVals, { title, ...content }, c, id);
+          if (nm) { try { await pushNotif([c.group], nm); } catch (e) {} }
+        }
         alert("تم حفظ تغييرات الحصة بنجاح!");
       } catch (e) { alert("تعذر حفظ الحصة. تحقق من الاتصال وصلاحيات Firestore."); }
     };
@@ -1589,7 +1629,7 @@
     };
 
     // ================= محتوى صفحة الزوار =================
-    const V_TYPES = { video: 'فيديو', image: 'صورة', pdf: 'مذكرة PDF', exam: 'امتحان إلكتروني', phrase: 'جملة تحفيزية', note: 'إعلان / نص' };
+    const V_TYPES = { video: 'فيديو', image: 'صورة', pdf: 'مذكرة PDF', exam: 'امتحان إلكتروني', review: 'رأي طالب', phrase: 'جملة تحفيزية', note: 'إعلان / نص' };
     window.vTypeChanged = function() {
       const t = $('vType').value;
       $('vUrl').classList.toggle('hidden', t === 'phrase' || t === 'note');
@@ -1606,6 +1646,7 @@
     };
     window.deleteVisitorItem = async function(id) {
       if (!confirm("حذف هذا العنصر من صفحة الزوار؟")) return;
+      if (String(id).startsWith("rev_")) { try { await updateDoc(doc(db, COL.reviews, String(id).slice(4)), { status: "hidden" }); } catch (e) {} }
       try { await deleteDoc(doc(db, COL.visitor, id)); } catch (e) { alert("تعذر الحذف."); }
     };
     function renderVisitorAdmin() {
@@ -1868,6 +1909,121 @@
       } catch (e) { m.textContent = `تعذر إكمال النقل (تم نقل ${n}). حاول مرة أخرى.`; m.className = 'text-xs font-black text-rose-400'; }
     };
 
+    // ================= إشعارات الطلاب (الجرس) =================
+    async function pushNotif(groupNames, item) {
+      const now = Date.now();
+      for (const gname of groupNames) {
+        const gid = await notifGroupId(gname);
+        let items = (notifDocs[gid] && Array.isArray(notifDocs[gid].items)) ? notifDocs[gid].items.slice() : [];
+        let it = { ...item };
+        if (it.key) {                                   // نفس الحصة خلال ساعة: ندمج في إشعار واحد
+          const old = items.find(x => x.key === it.key && now - x.ts < 3600000);
+          if (old && old.type === 'lesson') { it.type = 'lesson'; it.title = old.title; }
+          items = items.filter(x => !(x.key === it.key && now - x.ts < 3600000));
+        }
+        items.unshift({ id: now.toString(36) + Math.random().toString(36).slice(2, 6), ts: now, ...it });
+        items = items.slice(0, 30);
+        notifDocs[gid] = { groupName: gname, items };
+        await setDoc(doc(db, COL.notifs, gid), { groupName: gname, items, updatedAt: serverTimestamp() });
+      }
+    }
+    function buildLessonNotif(prev, cur, c, id) {
+      const label = { title: 'عنوان الحصة', video: 'الفيديو', pdf: 'المذكرة', quiz: 'الاختبار الإلكتروني', homework: 'الواجب' };
+      const nm = c.name, tx = (v) => String(v || '').trim();
+      if (!prev) {
+        const has = ['video', 'pdf', 'quiz', 'homework'].filter(k => tx(cur[k])).map(k => label[k]);
+        return { type: 'lesson', key: 'l:' + nm, title: `📚 حصة جديدة: ${nm}`, body: (tx(cur.title) ? tx(cur.title) + ' — ' : '') + (has.length ? 'تشمل: ' + has.join('، ') : 'تمت إضافة الحصة'), lessonId: id };
+      }
+      const added = [], changed = [];
+      ['title', 'video', 'pdf', 'quiz', 'homework'].forEach(k => {
+        const a = tx(prev[k]), b = tx(cur[k]);
+        if (a === b) return;
+        if (!a && b) added.push(label[k]); else if (a && !b) changed.push(label[k] + ' (حُذف)'); else changed.push(label[k]);
+      });
+      if (!added.length && !changed.length) return null;
+      const parts = [];
+      if (added.length) parts.push('تمت إضافة: ' + added.join('، '));
+      if (changed.length) parts.push('تم تعديل: ' + changed.join('، '));
+      return { type: 'content', key: 'l:' + nm, title: `🔔 تحديث في ${nm}`, body: parts.join(' | '), lessonId: id };
+    }
+    function fillNotifTargets() {
+      const sel = $('nTarget');
+      if (!sel) return;
+      const prev = sel.value;
+      const grades = Array.from($('inGrade').options).map(o => o.value).filter(g => customGroups.some(x => x.grade === g));
+      sel.innerHTML = '<option value="all">كل المجموعات</option>'
+        + (grades.length ? '<optgroup label="حسب الصف">' + grades.map(g => `<option value="grade:${esc(g)}">كل مجموعات ${esc(g)}</option>`).join('') + '</optgroup>' : '')
+        + (customGroups.length ? '<optgroup label="مجموعة محددة">' + customGroups.map(g => `<option value="group:${esc(g.name)}">${esc(g.name)}</option>`).join('') + '</optgroup>' : '');
+      if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+    }
+    window.sendNotif = async function() {
+      const t = $('nTarget').value, title = $('nTitle').value.trim(), body = $('nBody').value.trim(), m = $('nMsg');
+      if (!title) { m.textContent = 'اكتب عنوان الإشعار.'; m.className = 'text-xs font-black text-rose-400'; return; }
+      const groups = t === 'all' ? customGroups.map(g => g.name) : t.startsWith('grade:') ? customGroups.filter(g => g.grade === t.slice(6)).map(g => g.name) : [t.slice(6)];
+      if (!groups.length) { m.textContent = 'لا توجد مجموعات مطابقة.'; m.className = 'text-xs font-black text-rose-400'; return; }
+      if (!confirm(`إرسال الإشعار إلى ${groups.length} مجموعة؟`)) return;
+      try {
+        await pushNotif(groups, { type: 'announcement', title: '📢 ' + title, body });
+        $('nTitle').value = ''; $('nBody').value = '';
+        m.textContent = `تم إرسال الإشعار إلى ${groups.length} مجموعة ✅`; m.className = 'text-xs font-black text-emerald-400';
+      } catch (e) { m.textContent = 'تعذر الإرسال. تحقق من الاتصال وصلاحيات Firestore.'; m.className = 'text-xs font-black text-rose-400'; }
+    };
+    function renderNotifAdmin() {
+      const box = $('notifList');
+      if (!box) return;
+      const all = [];
+      Object.entries(notifDocs).forEach(([gid, d]) => (d.items || []).forEach(it => all.push({ gid, group: d.groupName, ...it })));
+      all.sort((a, b) => b.ts - a.ts);
+      box.innerHTML = all.slice(0, 20).map(x => `<div class="flex flex-wrap items-start justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs"><div class="min-w-0"><b class="text-white">${esc(x.title)}</b> <span class="text-slate-500">(${esc(x.group)})</span><p class="text-slate-300 mt-0.5">${esc(x.body || '')}</p><span class="text-[10px] text-slate-500">${esc(new Date(x.ts).toLocaleString('ar-EG'))}</span></div><button type="button" data-gid="${esc(x.gid)}" data-id="${esc(x.id)}" onclick="deleteNotif(this.dataset.gid, this.dataset.id)" class="bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white px-2.5 py-1 rounded-lg text-[11px] font-bold transition">حذف</button></div>`).join('')
+        || '<div class="p-3 text-center text-xs text-slate-400 bg-slate-900 rounded-xl border border-slate-800">لم تُرسل إشعارات بعد.</div>';
+    }
+    window.deleteNotif = async function(gid, id) {
+      const d = notifDocs[gid];
+      if (!d || !confirm('حذف هذا الإشعار؟')) return;
+      const items = (d.items || []).filter(x => x.id !== id);
+      try { await setDoc(doc(db, COL.notifs, gid), { groupName: d.groupName, items, updatedAt: serverTimestamp() }); } catch (e) { alert('تعذر الحذف.'); }
+    };
+
+    // ================= آراء الطلاب (مراجعة واعتماد) =================
+    const starsTxt = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+    function renderReviews() {
+      const box = $('reviewsList');
+      if (!box) return;
+      const order = { pending: 0, approved: 1, rejected: 2, hidden: 3 };
+      const list = reviewsList.slice().sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9) || (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
+      const np = list.filter(r => r.status === 'pending').length;
+      const bd = $('reviewsBadge'); if (bd) { bd.textContent = np ? `${np} جديد` : ''; bd.classList.toggle('hidden', !np); }
+      const chip = { pending: ['قيد المراجعة', 'text-amber-400'], approved: ['منشور ✅', 'text-emerald-400'], rejected: ['مرفوض', 'text-rose-400'], hidden: ['مخفي', 'text-slate-400'] };
+      const btn = (act, text, cls, id) => `<button type="button" data-id="${esc(id)}" onclick="reviewAction('${act}', this.dataset.id)" class="${cls} px-3 py-1 rounded-lg text-[11px] font-black transition">${text}</button>`;
+      box.innerHTML = list.map(r => {
+        const [lbl, tone] = chip[r.status] || ['', ''];
+        return `<div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-3 text-xs space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2"><span><b class="text-white">${esc(r.firstName)}</b> <span class="text-slate-500">(${esc(r.grade)}) ${r.anon ? '| بدون اسم' : ''}</span></span><span class="font-black ${tone}">${lbl}</span></div>
+          <div class="text-amber-400 text-base tracking-widest">${starsTxt(Math.max(1, Math.min(5, r.rating | 0)))}</div>
+          <p class="text-slate-200 leading-relaxed">${esc(r.text)}</p>
+          <div class="flex flex-wrap gap-2">${r.status !== 'approved' ? btn('approve', 'اعتماد ونشر', 'bg-emerald-500 hover:bg-emerald-600 text-white', r.id) : btn('hide', 'إخفاء من الزوار', 'bg-slate-800 text-slate-300', r.id)}${r.status === 'pending' ? btn('reject', 'رفض', 'bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white', r.id) : ''}${btn('delete', 'حذف', 'bg-slate-800 text-rose-400', r.id)}</div></div>`;
+      }).join('') || '<div class="p-3 text-center text-xs text-slate-400 bg-slate-900 rounded-xl border border-slate-800">لا توجد آراء بعد.</div>';
+    }
+    window.reviewAction = async function(act, key) {
+      const r = reviewsList.find(x => x.id === key);
+      if (!r) return;
+      const pubId = 'rev_' + key;
+      try {
+        if (act === 'approve') {
+          const title = r.anon ? `طالب بالصف ${r.grade}` : `${r.firstName} - ${r.grade}`;
+          await setDoc(doc(db, COL.visitor, pubId), { type: 'review', title, desc: r.text, rating: r.rating, url: '', createdAt: serverTimestamp() });
+          await updateDoc(doc(db, COL.reviews, key), { status: 'approved', approvedAt: serverTimestamp() });
+        } else if (act === 'reject' || act === 'hide') {
+          await deleteDoc(doc(db, COL.visitor, pubId)).catch(() => {});
+          await updateDoc(doc(db, COL.reviews, key), { status: act === 'reject' ? 'rejected' : 'hidden' });
+        } else if (act === 'delete') {
+          if (!confirm('حذف هذا الرأي نهائياً؟')) return;
+          await deleteDoc(doc(db, COL.visitor, pubId)).catch(() => {});
+          await deleteDoc(doc(db, COL.reviews, key));
+        }
+      } catch (e) { alert('تعذر تنفيذ العملية.'); }
+    };
+
     // ================= مكافأة الطالب المميز (حتى 5 عملات في الأسبوع) =================
     const weekKey = (d = new Date()) => {
       const t = new Date(d); t.setHours(0, 0, 0, 0);
@@ -1909,11 +2065,11 @@
       return { s: s0, e: e0, label: `${f(s0)} - ${f(e0 - 86400000)}` };
     };
     const cycleIdxNow = () => Math.max(0, Math.floor((Date.now() - honorStart()) / CYCLE_MS));
-    function rankList(arr) {
-      arr.sort((a, b) => b.coins - a.coins);
+    function rankList(arr) {            // الترتيب بالنقاط
+      arr.sort((a, b) => b.points - a.points);
       let rank = 0, prev = null;
-      arr.forEach((x, i) => { if (x.coins !== prev) { rank = i + 1; prev = x.coins; } x.rank = rank; });
-      arr.forEach((x, i) => { const hi = arr.slice(0, i).reverse().find(y => y.coins > x.coins); x.toNext = hi ? hi.coins - x.coins + 1 : 0; });
+      arr.forEach((x, i) => { if (x.points !== prev) { rank = i + 1; prev = x.points; } x.rank = rank; });
+      arr.forEach((x, i) => { const hi = arr.slice(0, i).reverse().find(y => y.points > x.points); x.toNext = hi ? hi.points - x.points + 1 : 0; });
       return arr;
     }
     function scheduleHonor() { clearTimeout(honorTimer); honorTimer = setTimeout(() => publishHonor(false), 6000); }
@@ -1928,31 +2084,39 @@
       const recsByStudent = new Map();
       allRecords.forEach(r => { if (!recsByStudent.has(r.studentKey)) recsByStudent.set(r.studentKey, []); recsByStudent.get(r.studentKey).push(r); });
       const lessonIds = (c) => new Set(lessonsData.filter(l => l.category === 'center' && inWin(l.createdAt, c)).map(l => l.id));
-      const coinsIn = (key, c, ids) => {
-        let t = 0;
-        for (const r of (recsByStudent.get(key) || [])) { if (r.isAward ? inWin(r.awardAt, c) : ids.has(r.lessonId)) t += (typeof r.coins === 'number' ? r.coins : totalCoins(r)); }
-        return t;
+      const scoreOf = (v) => { const n = parseFloat(String(v ?? '').split('/')[0]); return isNaN(n) ? 0 : n; };
+      // نقاط الدورة = درجات الإملاء والورقي − (واجب غير كامل 1، لم يسلم 3، غير ملتزم 2)، ولا تقل عن صفر
+      const pointsIn = (key, ids) => {
+        let gain = 0, lost = 0;
+        for (const r of (recsByStudent.get(key) || [])) {
+          if (r.isAward || !ids.has(r.lessonId)) continue;
+          gain += scoreOf(r.paper) + scoreOf(r.dictation);
+          lost += (r.homework === 'غير كامل' ? 1 : 0) + (r.homework === 'لم يسلم' ? 3 : 0) + (r.behavior === 'غير ملتزم' ? 2 : 0);
+        }
+        return { points: Math.max(0, gain - lost), gain, lost };
       };
-      const fullName = (st) => (st.displayName && st.displayName.trim()) || firstTwo(st.name);
-      const topOf = (arr) => arr.filter(x => x.rank <= 3 && x.coins > 0).slice(0, 12);
       await evaluateAbsences(idx, lessonIds(cur), recsByStudent);
+      const fullName = (st) => (st.displayName && st.displayName.trim()) || firstTwo(st.name);
+      const topOf = (arr) => arr.filter(x => x.rank <= 3 && x.points > 0).slice(0, 12);
       const writes = [];
       honorPreview = [];
       for (const g of customGroups) {
         const students = studentsData.filter(st => st.group === g.name && !st.isBanned);
         const cache = new Map();
         const make = (k) => {
-          if (!cache.has(k)) { const c = cycleAt(k), ids = lessonIds(c); cache.set(k, rankList(students.map(st => ({ st, key: sKey(st.id), coins: coinsIn(sKey(st.id), c, ids) })))); }
+          if (!cache.has(k)) {
+            const ids = lessonIds(cycleAt(k));
+            cache.set(k, rankList(students.map(st => { const key = sKey(st.id), p = pointsIn(key, ids); return { st, key, points: p.points, gain: p.gain, lost: p.lost }; })));
+          }
           return cache.get(k);
         };
-        // الألقاب: طالب الدورة / الأكثر تقدماً / الأكثر التزاماً
         const awardsOf = (k) => {
           const out = [], list = make(k);
-          const w = list.filter(x => x.rank === 1 && x.coins > 0);
+          const w = list.filter(x => x.rank === 1 && x.points > 0);
           if (w.length) out.push({ title: 'طالب الدورة', items: w });
           if (k >= 1) {
-            const prev = new Map(make(k - 1).map(x => [x.key, x.coins]));
-            const ds = list.map(x => ({ x, d: x.coins - (prev.get(x.key) || 0) }));
+            const prev = new Map(make(k - 1).map(x => [x.key, x.points]));
+            const ds = list.map(x => ({ x, d: x.points - (prev.get(x.key) || 0) }));
             const best = Math.max(0, ...ds.map(o => o.d));
             if (best > 0) out.push({ title: 'الأكثر تقدماً', items: ds.filter(o => o.d === best).map(o => o.x) });
           }
@@ -1971,24 +2135,28 @@
           return out;
         };
         const list = make(idx);
-        const top = topOf(list).map(x => ({ rank: x.rank, name: honorName(x.st), coins: x.coins }));
-        const history = [], titlesByKey = new Map();
+        const top = topOf(list).map(x => ({ rank: x.rank, name: honorName(x.st), points: x.points }));
+        const history = [], titlesByKey = new Map(), certsByKey = new Map();
         for (let k = Math.max(0, idx - 12); k < idx; k++) {
           const aw = awardsOf(k);
           aw.forEach(a => a.items.forEach(x => { if (!titlesByKey.has(x.key)) titlesByKey.set(x.key, []); titlesByKey.get(x.key).push({ n: k + 1, title: a.title }); }));
+          // شهادات الطالب: ألقاب الدورات المنتهية + المركز الثاني والثالث
+          const clbl = cycleAt(k).label, addCert = (key, title) => { if (!certsByKey.has(key)) certsByKey.set(key, []); certsByKey.get(key).push({ n: k + 1, label: clbl, title }); };
+          aw.forEach(a => a.items.forEach(x => addCert(x.key, 'لقب ' + a.title)));
+          topOf(make(k)).filter(x => x.rank === 2 || x.rank === 3).forEach(x => addCert(x.key, x.rank === 2 ? 'المركز الثاني' : 'المركز الثالث'));
           if (k >= idx - 2) {
-            const t = topOf(make(k)).map(x => ({ rank: x.rank, name: honorName(x.st), coins: x.coins }));
+            const t = topOf(make(k)).map(x => ({ rank: x.rank, name: honorName(x.st), points: x.points }));
             if (t.length || aw.length) history.unshift({ label: cycleAt(k).label, top: t, awards: aw.map(a => ({ title: a.title, names: a.items.map(x => honorName(x.st)) })) });
           }
         }
         const gid = await honorGroupId(g.name);
         writes.push([COL.honor, gid, { groupName: g.name, grade: g.grade, cycleIndex: idx, cycleStart: cur.s, cycleEnd: cur.e, cycleLabel: cur.label, total: students.length, top, history }]);
-        list.forEach(x => writes.push([COL.honorMe, x.key, { groupName: g.name, cycleIndex: idx, rank: x.rank, total: students.length, coins: x.coins, toNext: x.toNext, titles: (titlesByKey.get(x.key) || []).sort((a, b) => b.n - a.n).slice(0, 12) }]));
+        list.forEach(x => writes.push([COL.honorMe, x.key, { groupName: g.name, cycleIndex: idx, rank: x.rank, total: students.length, points: x.points, gain: x.gain, lost: x.lost, toNext: x.toNext, titles: (titlesByKey.get(x.key) || []).sort((a, b) => b.n - a.n).slice(0, 12), certs: (certsByKey.get(x.key) || []).sort((a, b) => b.n - a.n).slice(0, 24) }]));
         const pk = idx - 1;
         honorPreview.push({
           group: g.name, total: students.length, top,
           prevLabel: pk >= 0 ? cycleAt(pk).label : '',
-          prevTop: pk >= 0 ? topOf(make(pk)).map(x => ({ rank: x.rank, name: fullName(x.st), coins: x.coins })) : [],
+          prevTop: pk >= 0 ? topOf(make(pk)).map(x => ({ rank: x.rank, name: fullName(x.st), points: x.points })) : [],
           prevAwards: pk >= 0 ? awardsOf(pk).map(a => ({ title: a.title, names: a.items.map(x => fullName(x.st)) })) : []
         });
       }
@@ -2025,7 +2193,7 @@
         return `<button type="button" data-i="${certItems.length - 1}" onclick="openCertificate(this.dataset.i)" class="bg-amber-400/10 text-amber-400 hover:bg-amber-400 hover:text-blue-950 px-2 py-0.5 rounded-lg text-[10px] font-black transition">🎓 شهادة</button>`;
       };
       pv.innerHTML = honorPreview.map(g => {
-        const now = g.top.length ? g.top.map(x => `<span class="text-amber-400">${medals[x.rank - 1] || '🏅'} ${esc(x.name)} (${x.coins})</span>`).join(' &nbsp;|&nbsp; ') : '<span class="text-slate-500">لا توجد عملات في الدورة بعد</span>';
+        const now = g.top.length ? g.top.map(x => `<span class="text-amber-400">${medals[x.rank - 1] || '🏅'} ${esc(x.name)} (${x.points} نقطة)</span>`).join(' &nbsp;|&nbsp; ') : '<span class="text-slate-500">لا توجد عملات في الدورة بعد</span>';
         let prev = '';
         if (g.prevLabel && (g.prevTop.length || g.prevAwards.length)) {
           prev = `<div class="mt-2 pt-2 border-t border-slate-800"><span class="text-slate-400">الدورة السابقة (${esc(g.prevLabel)}) - شهادات التقدير:</span><div class="flex flex-wrap gap-x-4 gap-y-1 mt-1">`
