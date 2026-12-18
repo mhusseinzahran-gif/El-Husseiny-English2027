@@ -176,6 +176,22 @@
         </div>
       </div>
 
+      <!-- رأيك في المنصة -->
+      <div id="reviewCard" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
+        <div class="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="w-12 h-12 rounded-2xl bg-amber-400/10 text-amber-500 flex items-center justify-center text-xl"><i class="fa-solid fa-star"></i></div>
+          <div><h3 class="text-base font-black text-slate-900 dark:text-white">رأيك في المنصة</h3><p class="text-xs text-slate-400">Your Feedback</p></div>
+        </div>
+        <p id="rvStatus" class="text-xs font-black"></p>
+        <div id="rvForm" class="space-y-3">
+          <div id="rvStars" class="flex gap-1 text-3xl cursor-pointer select-none" dir="ltr" title="اختر تقييمك"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <textarea id="rvText" rows="3" maxlength="300" placeholder="اكتب رأيك بصراحة في المنصة (من 5 إلى 300 حرف)" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400"></textarea>
+          <label class="flex items-start gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer"><input type="checkbox" id="rvConsent" class="mt-0.5 w-4 h-4 accent-amber-400"><span>أنا وولي أمري موافقان على نشر رأيي في صفحة الزوار (باسمي الأول وصفي الدراسي).</span></label>
+          <label class="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer"><input type="checkbox" id="rvAnon" class="w-4 h-4 accent-amber-400"><span>انشر رأيي بدون اسمي ("طالب بالصف ...")</span></label>
+          <button id="rvSend" type="button" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-6 py-2.5 rounded-xl font-black text-xs transition shadow-md">إرسال الرأي للمراجعة</button>
+        </div>
+      </div>
+
     </div>
 
   </main>
@@ -235,7 +251,7 @@
     }
   </script>
   <script type="module">
-    import { requireStudent, stageOf, db, doc, setDoc, COL, sKey } from "./platform.js";
+    import { requireStudent, stageOf, db, doc, setDoc, COL, sKey, getDoc, serverTimestamp } from "./platform.js";
     const set = (id, t) => { document.getElementById(id).textContent = t; };
     (async () => {
       const st = await requireStudent();
@@ -250,6 +266,35 @@
         try { await setDoc(doc(db, COL.students, sKey(st.id)), { hideName: !!e.target.checked }, { merge: true }); msg.textContent = e.target.checked ? "تم إخفاء اسمك من لوحة الشرف ✅" : "سيظهر اسمك في لوحة الشرف ✅"; msg.className = "text-xs font-black text-emerald-500"; }
         catch (err) { e.target.checked = !e.target.checked; msg.textContent = "تعذر الحفظ، حاول مرة أخرى."; msg.className = "text-xs font-black text-rose-500"; }
       });
+
+      // ===== رأي الطالب في المنصة =====
+      (async () => {
+        const rvRef = doc(db, COL.reviews, sKey(st.id));
+        let rating = 0, rv = null;
+        const stars = document.querySelectorAll("#rvStars span");
+        const paint = () => stars.forEach((sp, i) => { sp.style.color = i < rating ? "#fbbf24" : "#94a3b8"; });
+        const status = $i("rvStatus"), form = $i("rvForm");
+        const say = (t, tone) => { status.textContent = t; status.className = "text-xs font-black " + (tone === "ok" ? "text-emerald-500" : tone === "warn" ? "text-amber-500" : tone === "err" ? "text-rose-500" : "text-slate-400"); };
+        stars.forEach((sp, i) => sp.addEventListener("click", () => { rating = i + 1; paint(); }));
+        try { const sn = await getDoc(rvRef); rv = sn.exists() ? sn.data() : null; } catch (e) {}
+        if (rv) {
+          rating = rv.rating || 0; paint();
+          $i("rvText").value = rv.text || ""; $i("rvAnon").checked = !!rv.anon;
+          if (rv.status === "approved") { say("تم نشر رأيك في صفحة الزوار ✅ شكراً لك! (لا يمكن تعديل الرأي بعد الاعتماد)", "ok"); form.classList.add("hidden"); const q = document.createElement("p"); q.className = "text-sm font-bold text-slate-700 dark:text-slate-200"; q.textContent = "“" + (rv.text || "") + "”"; status.after(q); const st5 = document.createElement("div"); st5.className = "text-2xl text-amber-400"; st5.textContent = "★".repeat(rating) + "☆".repeat(5 - rating); status.after(st5); }
+          else if (rv.status === "hidden") { say("رأيك غير ظاهر حالياً للزوار.", "warn"); form.classList.add("hidden"); }
+          else if (rv.status === "rejected") say("لم يتم قبول رأيك للنشر. يمكنك تعديله وإرساله من جديد.", "err");
+          else say("رأيك قيد المراجعة ⏳ (يمكنك تعديله قبل الاعتماد)", "warn");
+        }
+        $i("rvSend").addEventListener("click", async () => {
+          const text = $i("rvText").value.trim();
+          if (rating < 1) return say("اختر عدد النجوم أولاً.", "err");
+          if (text.length < 5) return say("اكتب رأيك (5 أحرف على الأقل).", "err");
+          if (!$i("rvConsent").checked) return say("لازم توافق أنت وولي أمرك على نشر الرأي.", "err");
+          const payload = { studentKey: sKey(st.id), firstName: String(st.name || "").trim().split(/\s+/)[0].slice(0, 30), grade: String(st.grade || "").slice(0, 60), rating, text: text.slice(0, 300), anon: $i("rvAnon").checked, consent: true, status: "pending", createdAt: (rv && rv.createdAt) || serverTimestamp(), updatedAt: serverTimestamp() };
+          try { await setDoc(rvRef, payload); rv = { ...payload, createdAt: payload.createdAt }; say("تم إرسال رأيك للمراجعة ⏳ وسيظهر بعد اعتماد المستر. شكراً لك!", "warn"); }
+          catch (e) { say("تعذر الإرسال. ربما تم اعتماد رأيك بالفعل أو حدث خطأ في الاتصال.", "err"); }
+        });
+      })();
       $i("pfEmail").value = st.email || "";
       if (new URLSearchParams(location.search).get("welcome") || !st.phone || !st.parentPhone) {
         msg.textContent = "👋 أهلاً بك! أكمل بياناتك (رقم هاتفك، ورقم ولي الأمر، وبريدك الإلكتروني) ثم اضغط حفظ.";
