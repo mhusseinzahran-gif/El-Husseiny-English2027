@@ -489,6 +489,12 @@
                     <a class="v-btn" href="${esc(u)}" target="_blank" rel="noopener">ابدأ الامتحان التجريبي</a></div>`;
             }).join("");
 
+            const reviews = by("review").map((x) => {
+                const r = Math.max(1, Math.min(5, parseInt(x.rating, 10) || 5));
+                return `<div class="v-card"><div style="color:#f59e0b;font-size:20px;letter-spacing:2px">${"★".repeat(r)}${"☆".repeat(5 - r)}</div>
+                    <p style="color:var(--text-color);font-size:14px;line-height:1.9">“${esc(x.desc)}”</p><h4>— ${esc(x.title)}</h4></div>`;
+            }).join("");
+
             const notes = by("note").map((v) => `<div class="v-card"><div class="v-icon">📝</div><h4>${esc(v.title)}</h4>${v.desc ? `<p>${esc(v.desc)}</p>` : ""}</div>`).join("");
 
             document.getElementById("visitorRoot").innerHTML =
@@ -496,6 +502,7 @@
                 section("🖼️", "المعرض والصور التوضيحية", "Photo Gallery", "لقطات من المناهج والأنشطة.", images, "سيتم إضافة الصور قريباً.") +
                 section("📄", "الملفات والملازم الاسترشادية", "Study Materials & PDFs", "نماذج من المذكرات والتدريبات الخاصة بالمناهج.", pdfs, "سيتم إضافة المذكرات قريباً.") +
                 section("💻", "الامتحان الإلكتروني التجريبي", "Free Electronic Test", "جرّب امتحاناً إلكترونياً من المنصة وشوف مستواك قبل الاشتراك.", exams, "سيتم إضافة امتحان تجريبي قريباً.") +
+                section("💬", "آراء طلابنا", "Student Reviews", "ماذا يقول طلاب المنصة عن تجربتهم.", reviews, "ستظهر آراء الطلاب هنا قريباً.") +
                 section("📢", "توجيهات وإعلانات هامة", "Instructions & Notes", "أهم المواعيد والإعلانات وشروط الانضمام لمنصة El Husseiny English.", notes, "لا توجد إعلانات حالياً.");
             protectYouTube(document.getElementById("visitorRoot"));
         })();
