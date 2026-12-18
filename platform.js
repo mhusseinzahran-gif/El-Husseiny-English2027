@@ -30,7 +30,10 @@ export const COL = {
   honor: "platform_honor",
   honorMe: "platform_honor_me",
   centerVideos: "platform_center_videos",
-  views: "platform_views"
+  views: "platform_views",
+  notifs: "platform_notifs",
+  notifRead: "platform_notif_read",
+  reviews: "platform_reviews"
 };
 export const DEFAULT_WALLET = "01011987141";
 
@@ -361,3 +364,6 @@ export async function onlineLessonPrivate(lid) {        // يرمي permission-d
   const s = await getDoc(doc(onlineDb, COL.lessonsPrivate, lid));
   return s.exists() ? s.data() : {};
 }
+
+// معرّف مستند إشعارات المجموعة (بصمة اسم المجموعة)
+export const notifGroupId = async (groupName) => (await sha256Hex("EH-NTF|" + String(groupName || ""))).slice(0, 24);
