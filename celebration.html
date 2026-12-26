@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حفل التكريم | Mr. Mohamed Hussein's Platform</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+        * { box-sizing: border-box; }
+        html, body { margin: 0; height: 100%; background: #050a18; color: #fff; font-family: 'Cairo', sans-serif; overflow: hidden; }
+        #app { position: relative; height: 100vh; width: 100vw; display: flex; flex-direction: column;
+               background: radial-gradient(circle at 50% 0%, #1b2a4d 0%, #0b1224 55%, #050a18 100%); }
+        #bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 18px; background: rgba(0,0,0,.35); border-bottom: 1px solid rgba(251,191,36,.18); z-index: 20; }
+        #bar b { font-family: 'Playfair Display', serif; font-style: italic; color: #fbbf24; font-size: 15px; }
+        .ctrls { display: flex; align-items: center; gap: 8px; }
+        .ctrls button { background: #1e293b; color: #fbbf24; border: 1px solid #334155; border-radius: 12px; padding: 8px 14px; font-family: inherit; font-weight: 900; font-size: 13px; cursor: pointer; }
+        .ctrls button:hover { background: #fbbf24; color: #0b1224; }
+        #dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 36vw; }
+        #dots i { width: 9px; height: 9px; border-radius: 50%; background: #334155; display: block; }
+        #dots i.on { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+        #stage { position: relative; flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 18px; }
+        #stage .honor-confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+        #stage::before { content: ""; position: absolute; left: 50%; top: -60%; width: 150%; aspect-ratio: 1; transform: translateX(-50%); pointer-events: none;
+            background: conic-gradient(from 0deg, transparent 0 20deg, rgba(251,191,36,.07) 30deg, transparent 45deg 90deg, rgba(251,191,36,.05) 105deg, transparent 120deg 200deg, rgba(251,191,36,.07) 215deg, transparent 235deg 360deg);
+            animation: spin 40s linear infinite; }
+        @keyframes spin { to { transform: translateX(-50%) rotate(360deg); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(34px) scale(.96); } to { opacity: 1; transform: none; } }
+        @keyframes pop { from { opacity: 0; transform: scale(.5) translateY(20px); } to { opacity: 1; transform: none; } }
+        @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .slide { position: relative; z-index: 2; width: 100%; max-width: 1150px; text-align: center; animation: slideIn .8s both; }
+        .intro .logo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid #fbbf24; box-shadow: 0 0 45px rgba(251,191,36,.5); animation: floaty 3.5s ease-in-out infinite; }
+        .brandline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 26px; color: #fbbf24; margin-top: 16px; }
+        .intro h1 { font-family: 'Amiri', serif; font-size: clamp(38px, 7vw, 76px); margin: 10px 0 4px; color: #fff; text-shadow: 0 0 30px rgba(251,191,36,.35); }
+        .intro h2 { font-size: clamp(20px, 3vw, 32px); color: #fde68a; margin: 0 0 6px; }
+        .intro p { color: #94a3b8; font-weight: 700; margin: 4px 0; }
+        .hint { margin-top: 26px !important; font-size: 14px; color: #fbbf24 !important; animation: floaty 2s ease-in-out infinite; }
+        .tribute h3, .podium h3 { font-family: 'Amiri', serif; font-size: clamp(26px, 4vw, 42px); margin: 0 0 24px; color: #fbbf24; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px; width: min(1100px, 92vw); margin: 0 auto; }
+        .tcard { background: rgba(255,255,255,.07); border: 1px solid rgba(251,191,36,.32); border-radius: 26px; padding: 28px 16px; animation: pop .75s cubic-bezier(.2,1.3,.4,1) both; backdrop-filter: blur(4px); }
+        .tphoto { width: 150px; height: 150px; margin: 0 auto 16px; border-radius: 50%; border: 4px solid #fbbf24; box-shadow: 0 0 32px rgba(251,191,36,.45); overflow: hidden; display: flex; align-items: center; justify-content: center;
+                  background: linear-gradient(135deg, #1c3a63, #0b1f3a); font-size: 66px; font-weight: 900; color: #fbbf24; }
+        .tphoto img { width: 100%; height: 100%; object-fit: cover; }
+        .tcard b { display: block; font-family: 'Amiri', serif; font-size: 30px; line-height: 1.3; margin-bottom: 10px; word-break: break-word; }
+        .tlabel { display: inline-block; background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #0b1224; font-weight: 900; font-size: 15px; padding: 6px 16px; border-radius: 999px; }
+        .counter { margin-top: 22px; color: #64748b; font-weight: 700; font-size: 13px; }
+        #podiumBox { width: min(920px, 94vw); margin: 0 auto; }
+        .outro h1 { font-family: 'Amiri', serif; font-size: clamp(34px, 6vw, 64px); margin: 0 0 12px; color: #fbbf24; }
+        .outro p { font-size: clamp(18px, 2.6vw, 28px); color: #e2e8f0; margin: 6px 0; }
+        #msg { position: absolute; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; text-align: center; padding: 30px; font-size: 18px; font-weight: 700; color: #fde68a; background: #050a18; }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div id="bar">
+        <b>Mr. Mohamed Hussein's Platform</b>
+        <div id="dots"></div>
+        <div class="ctrls">
+            <button type="button" id="bPrev">السابق ➡️</button>
+            <button type="button" id="bPlay">▶️ تشغيل</button>
+            <button type="button" id="bNext">⬅️ التالي</button>
+            <button type="button" id="bFull">⛶ ملء الشاشة</button>
+        </div>
+    </div>
+    <div id="stage">
+        <canvas class="honor-confetti"></canvas>
+        <div id="slide" class="slide"></div>
+        <div id="msg">جاري التحميل...</div>
+    </div>
+</div>
+
+<script type="module">
+    import { auth, onAuthStateChanged, db, doc, getDoc, COL, esc } from "./platform.js";
+    import { mountHonor, celebrate } from "./honor.js";
+
+    const $ = (id) => document.getElementById(id);
+    const q = new URLSearchParams(location.search);
+    const gid = (q.get("g") || "").replace(/[^a-f0-9]/gi, "").slice(0, 24);
+    const which = q.get("c") === "prev" ? "prev" : "cur";
+    const DWELL = 7000;
+    let slides = [], idx = 0, playing = false, timer = null, meta = { groupName: "", cycleLabel: "" }, top = [];
+
+    const msg = $("msg");
+    const fail = (t) => { msg.style.display = "flex"; msg.textContent = t; };
+    const LABEL_EMOJI = { "عنصر فعّال في الدورة": "⚡", "مثال في السلوك والالتزام": "🌟", "شارك بشرف": "🎖️", "مجتهد ومثابر": "📚", "صاحب روح رياضية": "🤝", "نجم الفريق": "⭐" };
+    const stage = $("stage");
+
+    function render() {
+        const s = slides[idx], el = $("slide");
+        el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+        $("dots").innerHTML = slides.map((_, i) => `<i class="${i === idx ? "on" : ""}"></i>`).join("");
+        if (s.type === "intro") {
+            el.className = "slide intro";
+            el.innerHTML = `<img class="logo" src="mr-mohamed.png" alt="" onerror="this.style.display='none'"><div class="brandline">Mr. Mohamed Hussein's Platform</div>
+                <h1>حفل تكريم الطلاب</h1><h2>${esc(meta.groupName)}</h2><p>${esc(meta.cycleLabel)}</p><p class="hint">اضغط ▶️ تشغيل (أو مفتاح المسافة) للبدء</p>`;
+        } else if (s.type === "tribute") {
+            el.className = "slide tribute";
+            el.innerHTML = `<h3>🎖️ تكريم طلاب المجموعة</h3><div class="cards">${s.items.map((o, i) => `<div class="tcard" style="animation-delay:${(i * 0.2).toFixed(2)}s">
+                <div class="tphoto">${o.photo ? `<img src="${esc(o.photo)}" alt="">` : `<span>${esc(String(o.name || "؟").trim().charAt(0) || "؟")}</span>`}</div>
+                <b>${esc(o.name)}</b><span class="tlabel">${LABEL_EMOJI[o.label] || "🏅"} ${esc(o.label)}</span></div>`).join("")}</div>
+                <div class="counter">${s.from}–${s.to} من ${s.total}</div>`;
+            setTimeout(() => celebrate(stage, false), 350);
+        } else if (s.type === "podium") {
+            el.className = "slide podium";
+            el.innerHTML = `<h3>🏆 أبطال الدورة</h3><div id="podiumBox"></div>`;
+            mountHonor($("podiumBox"), { groupName: meta.groupName, cycleLabel: meta.cycleLabel, top, history: [] }, null);
+            setTimeout(() => celebrate(stage, true), 1300);
+            setTimeout(() => celebrate(stage, true), 5200);
+        } else {
+            el.className = "slide outro";
+            el.innerHTML = `<h1>🎉 شكراً لكل طلاب ${esc(meta.groupName)}</h1><p>فخورون بكم وبمجهودكم، ونراكم في الدورة القادمة بإذن الله</p><p class="brandline">Mr. Mohamed Hussein's Platform</p>`;
+            setTimeout(() => celebrate(stage, true), 400);
+        }
+    }
+    function schedule() {
+        clearTimeout(timer);
+        if (!playing) return;
+        const t = slides[idx].type;
+        if (t === "tribute") timer = setTimeout(() => { if (idx < slides.length - 1) go(idx + 1); }, DWELL);
+        else if (t === "podium") { /* المنصة تبقى ظاهرة حتى تضغط التالي */ }
+    }
+    function go(i) { idx = Math.max(0, Math.min(slides.length - 1, i)); render(); schedule(); }
+    function togglePlay() {
+        playing = !playing;
+        $("bPlay").textContent = playing ? "⏸ إيقاف" : "▶️ تشغيل";
+        if (playing && slides[idx].type === "intro") go(idx + 1); else schedule();
+    }
+    $("bPrev").addEventListener("click", () => go(idx - 1));
+    $("bNext").addEventListener("click", () => go(idx + 1));
+    $("bPlay").addEventListener("click", togglePlay);
+    $("bFull").addEventListener("click", () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); });
+    document.addEventListener("keydown", (e) => {
+        if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+        else if (e.key === "ArrowLeft") go(idx + 1);
+        else if (e.key === "ArrowRight") go(idx - 1);
+        else if (e.key.toLowerCase() === "f") $("bFull").click();
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) return fail("لازم تسجّل دخولك كمعلم في لوحة التحكم (في نفس المتصفح) ثم تعيد فتح هذه الصفحة.");
+        let data;
+        try {
+            const sn = await getDoc(doc(db, COL.celebration, `${gid}_${which}`));
+            if (!sn.exists()) return fail('لا توجد بيانات لهذه الاحتفالية بعد. افتح لوحة المعلم، قسم 10، واضغط "نشر لوحة الشرف الآن" ثم أعد المحاولة.');
+            data = sn.data();
+        } catch (e) { return fail("هذه الصفحة للمعلم فقط. سجّل دخولك من لوحة التحكم ثم أعد فتحها."); }
+
+        // صور الطلاب وموافقاتهم تُقرأ الآن (لو سحب طالب موافقته تختفي صورته فوراً)
+        const keys = [...(data.top || []).map((x) => x.key), ...(data.others || []).map((x) => x.key)];
+        const sts = new Map();
+        await Promise.all(keys.map(async (k) => { try { const s = await getDoc(doc(db, COL.students, k)); if (s.exists()) sts.set(k, s.data()); } catch (e) {} }));
+        const okImg = (v) => /^data:image\//.test(String(v || ""));
+        const consent = (k) => !!(sts.get(k) && sts.get(k).celebConsent === true);
+        const photoOf = (k) => (consent(k) && sts.get(k).photoApproved && okImg(sts.get(k).photo)) ? sts.get(k).photo : "";
+
+        meta = { groupName: data.groupName || "", cycleLabel: data.cycleLabel || "" };
+        top = (data.top || []).map((t) => ({ rank: t.rank, name: consent(t.key) ? t.name : "طالب مميز 🌟", points: t.points, photo: photoOf(t.key) }));
+        const others = (data.others || []).filter((o) => consent(o.key)).map((o) => ({ name: o.name, label: o.label, photo: photoOf(o.key) }));
+        slides = [{ type: "intro" }];
+        for (let i = 0; i < others.length; i += 4) slides.push({ type: "tribute", items: others.slice(i, i + 4), from: i + 1, to: Math.min(i + 4, others.length), total: others.length });
+        slides.push({ type: "podium" }, { type: "outro" });
+        msg.style.display = "none";
+        go(0);
+    });
+</script>
+</body>
+</html>
