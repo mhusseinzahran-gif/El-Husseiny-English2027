@@ -63,7 +63,7 @@
       <!-- صورة الطالب مع خيارات التغيير والحذف -->
       <div class="relative group flex-shrink-0">
         <div class="w-32 h-32 rounded-full bg-slate-200 dark:bg-slate-800 border-4 border-amber-400 shadow-lg overflow-hidden flex items-center justify-center relative">
-          <img id="studentAvatar" src="https://via.placeholder.com/150" class="w-full h-full object-cover">
+          <img id="studentAvatar" src="" class="w-full h-full object-cover">
           <input type="file" id="uploadAvatarInput" accept="image/*" class="hidden" onchange="changeAvatar(event)">
         </div>
         <!-- أزرار التحكم بالصورة -->
@@ -176,6 +176,17 @@
         </div>
       </div>
 
+      <!-- الصورة والموافقة على الظهور -->
+      <div id="consentCard" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-3">
+        <div class="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-xl"><i class="fa-solid fa-camera"></i></div>
+          <div><h3 class="text-base font-black text-slate-900 dark:text-white">الصورة والظهور في التكريم</h3><p class="text-xs text-slate-400">Photo &amp; Recognition</p></div>
+        </div>
+        <p id="photoStatus" class="text-xs font-black"></p>
+        <label class="flex items-start gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer"><input type="checkbox" id="celebConsent" class="mt-0.5 w-4 h-4 accent-amber-400"><span>أوافق أنا وولي أمري على ظهور اسمي وصورتي في شهادة التقدير والاحتفالية ولوحة الشرف.</span></label>
+        <p class="text-[11px] text-slate-400 font-bold">بدون موافقتك لا تظهر صورتك في أي مكان للآخرين، وتقدر تسحب موافقتك في أي وقت. الصورة تظهر بعد مراجعة المستر لها.</p>
+      </div>
+
       <!-- رأيك في المنصة -->
       <div id="reviewCard" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
         <div class="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
@@ -224,32 +235,7 @@
       document.getElementById("themeIcon").className = "fa-solid fa-moon text-base";
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const savedImg = localStorage.getItem("studentAvatar");
-      if(savedImg) {
-        document.getElementById("studentAvatar").src = savedImg;
-      }
-    });
-
-    function changeAvatar(event) {
-      const file = event.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const base64Img = e.target.result;
-          document.getElementById("studentAvatar").src = base64Img;
-          localStorage.setItem("studentAvatar", base64Img);
-        }
-        reader.readAsDataURL(file);
-      }
-    }
-
-    function removeAvatar() {
-      localStorage.removeItem("studentAvatar");
-      document.getElementById("studentAvatar").src = "https://via.placeholder.com/150";
-      alert("تم حذف الصورة الشخصية بنجاح.");
-    }
-  </script>
+    </script>
   <script type="module">
     import { requireStudent, stageOf, db, doc, setDoc, COL, sKey, getDoc, serverTimestamp } from "./platform.js";
     const set = (id, t) => { document.getElementById(id).textContent = t; };
@@ -265,6 +251,55 @@
       $i("pfHide").addEventListener("change", async (e) => {
         try { await setDoc(doc(db, COL.students, sKey(st.id)), { hideName: !!e.target.checked }, { merge: true }); msg.textContent = e.target.checked ? "تم إخفاء اسمك من لوحة الشرف ✅" : "سيظهر اسمك في لوحة الشرف ✅"; msg.className = "text-xs font-black text-emerald-500"; }
         catch (err) { e.target.checked = !e.target.checked; msg.textContent = "تعذر الحفظ، حاول مرة أخرى."; msg.className = "text-xs font-black text-rose-500"; }
+      });
+
+      // ===== صورة الطالب (تُخزَّن في Firebase وتُراجع من المعلم) =====
+      const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150"><rect width="150" height="150" fill="#334155"/><circle cx="75" cy="58" r="26" fill="#94a3b8"/><path d="M25 140c4-30 25-46 50-46s46 16 50 46z" fill="#94a3b8"/></svg>');
+      const avatar = $i("studentAvatar"), pStatus = $i("photoStatus");
+      const okImg = (v) => /^data:image\//.test(String(v || ""));
+      const paintPhoto = () => {
+        avatar.src = okImg(st.photo) ? st.photo : DEFAULT_AVATAR;
+        if (!okImg(st.photo)) { pStatus.textContent = "لم تضف صورة بعد. اضغط أيقونة الكاميرا في أعلى الصفحة لإضافة صورتك."; pStatus.className = "text-xs font-black text-slate-400"; }
+        else if (st.photoApproved) { pStatus.textContent = "صورتك معتمدة ✅ وتظهر في شهادتك (وفي الاحتفالية ولوحة الشرف لو وافقت)."; pStatus.className = "text-xs font-black text-emerald-500"; }
+        else { pStatus.textContent = "صورتك قيد مراجعة المستر ⏳ ولن تظهر للآخرين قبل اعتمادها."; pStatus.className = "text-xs font-black text-amber-500"; }
+      };
+      paintPhoto();
+      const toSquareJpeg = (file) => new Promise((res, rej) => {
+        const fr = new FileReader();
+        fr.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const side = Math.min(img.width, img.height), c = document.createElement("canvas");
+            c.width = c.height = 200;
+            c.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 200, 200);
+            let q = 0.78, out = c.toDataURL("image/jpeg", q);
+            while (out.length > 45000 && q > 0.4) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+            res(out);
+          };
+          img.onerror = () => rej(new Error("img")); img.src = fr.result;
+        };
+        fr.onerror = () => rej(new Error("file")); fr.readAsDataURL(file);
+      });
+      window.changeAvatar = async (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        ev.target.value = "";
+        if (!file) return;
+        if (!/^image\//.test(file.type) || file.size > 10 * 1024 * 1024) { alert("اختر صورة صحيحة (حتى 10 ميجا)."); return; }
+        try {
+          const data = await toSquareJpeg(file);
+          await setDoc(doc(db, COL.students, sKey(st.id)), { photo: data, photoApproved: false, photoAt: serverTimestamp() }, { merge: true });
+          st.photo = data; st.photoApproved = false; paintPhoto();
+        } catch (e) { alert("تعذر حفظ الصورة، حاول مرة أخرى."); }
+      };
+      window.removeAvatar = async () => {
+        if (!okImg(st.photo) || !confirm("حذف صورتك الشخصية؟")) return;
+        try { await setDoc(doc(db, COL.students, sKey(st.id)), { photo: "", photoApproved: false }, { merge: true }); st.photo = ""; st.photoApproved = false; paintPhoto(); }
+        catch (e) { alert("تعذر الحذف."); }
+      };
+      $i("celebConsent").checked = !!st.celebConsent;
+      $i("celebConsent").addEventListener("change", async (e) => {
+        try { await setDoc(doc(db, COL.students, sKey(st.id)), { celebConsent: !!e.target.checked }, { merge: true }); st.celebConsent = !!e.target.checked; }
+        catch (err) { e.target.checked = !e.target.checked; alert("تعذر الحفظ، حاول مرة أخرى."); }
       });
 
       // ===== رأي الطالب في المنصة =====
