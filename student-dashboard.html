@@ -58,6 +58,12 @@
                     <div id="bellPanel" class="hidden absolute left-0 mt-2 w-80 max-w-[85vw] max-h-96 overflow-y-auto bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl z-50 text-right"></div>
                 </div>
 
+                <!-- نقاط الطالب -->
+                <a href="student-coins.html" class="flex items-center gap-2 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 px-5 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-amber-500 font-black text-sm transition shadow-sm" title="نقاطك (تحدد ترتيبك في لوحة الشرف)">
+                    <i class="fa-solid fa-star"></i>
+                    <span id="pointsTotal">0 نقطة</span>
+                </a>
+
                 <!-- زر رصيد العملات يوجه لصفحة student-coins.html -->
                 <a href="student-coins.html" class="flex items-center gap-2 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 px-5 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-amber-500 font-black text-sm transition shadow-sm" title="عرض تفاصيل رصيد العملات">
                     <i class="fa-solid fa-coins"></i>
@@ -165,7 +171,7 @@
     </script>
 
   <script type="module">
-    import { requireStudent, myLessons, myRecords, totalCoins, logout, esc, db, doc, getDoc, setDoc, COL, sKey, notifGroupId } from "./platform.js";
+    import { requireStudent, myLessons, myRecords, totalCoins, pointsOf, logout, esc, db, doc, getDoc, setDoc, COL, sKey, notifGroupId } from "./platform.js";
     window.studentLogout = logout;
     (async () => {
       const st = await requireStudent();
@@ -207,6 +213,7 @@
       try { [lessons, recs] = await Promise.all([myLessons(st, "center"), myRecords(st)]); } catch (e) { container.innerHTML = '<p class="text-xs text-slate-400">تعذر تحميل الحصص حالياً.</p>'; return; }
       const coins = recs.reduce((s, r) => s + (typeof r.coins === "number" ? r.coins : totalCoins(r)), 0);
       document.getElementById("coinTotal").textContent = `Coin ${coins}`;
+      document.getElementById("pointsTotal").textContent = `${pointsOf(recs).points} نقطة`;
       container.innerHTML = "";
       if (lessons.length === 0) { container.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">لا توجد حصص منشورة لمجموعتك حتى الآن.</p>'; return; }
       lessons.forEach((lesson, index) => {
