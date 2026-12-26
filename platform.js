@@ -33,7 +33,8 @@ export const COL = {
   views: "platform_views",
   notifs: "platform_notifs",
   notifRead: "platform_notif_read",
-  reviews: "platform_reviews"
+  reviews: "platform_reviews",
+  celebration: "platform_celebration"
 };
 export const DEFAULT_WALLET = "01011987141";
 
@@ -61,6 +62,16 @@ export const earned = {
   electronic: (r) => !!r && r.electronic === "تم",
   behavior: (r) => !!r && r.ruleV >= 2 && r.behavior === "ملتزم"      // عملة للملتزم فقط (الحصص الجديدة)
 };
+// نقاط الترتيب = درجات الإملاء والورقي − (واجب غير كامل 1، لم يسلم 3، سلوك غير ملتزم 2)، ولا تقل عن صفر
+export function pointsOf(recs) {
+  let gain = 0, lost = 0;
+  for (const r of recs || []) {
+    if (!r || r.isAward) continue;
+    gain += scoreOf(r.paper) + scoreOf(r.dictation);
+    lost += (r.homework === "غير كامل" ? 1 : 0) + (r.homework === "لم يسلم" ? 3 : 0) + (r.behavior === "غير ملتزم" ? 2 : 0);
+  }
+  return { points: Math.max(0, gain - lost), gain, lost };
+}
 export function baseCoins(r) {
   if (!r) return 0;
   let c = 0;
