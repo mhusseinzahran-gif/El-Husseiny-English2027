@@ -319,7 +319,7 @@
 
       // فيديو حصص السنتر: مشاهدة محسوبة (1، أو 3 لمشتركي الأونلاين) ويبقى مفتوحاً 3 ساعات
       async function centerVideoFlow() {
-        const MAXV = student.isPaidOnline ? 3 : 1, WINDOW = 3 * 3600 * 1000;
+        const MAXV = student.isPaidOnline ? 3 : 2, WINDOW = 3 * 3600 * 1000;
         const vRef = doc(db, COL.views, sKey(student.id) + "__" + lid);
         const card = (html) => { box.innerHTML = `<div class="rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-6 text-center space-y-3">${html}</div>`; };
         if (student.videoBlocked) return card(`<i class="fa-solid fa-ban text-3xl text-rose-500"></i><p class="text-sm font-black text-slate-900 dark:text-white">فيديوهات الحصص محظورة حالياً بسبب الغياب المتكرر</p><p class="text-xs text-slate-500">تواصل مع المستر لرفع الحظر.</p>`);
@@ -361,8 +361,22 @@
       // الواجب
       set("hwText", lesson.homework ? `المطلوب: ${lesson.homework}` : "لا يوجد واجب مضاف");
       // الاختبار الإلكتروني
-      const quizOk = lesson.quiz && /^https?:\/\//i.test(lesson.quiz);
-      if (quizOk) { const a = $("cardElec"); a.href = lesson.quiz; a.target = "_blank"; a.rel = "noopener"; }
+      const quizLinks = parseVideos(lesson.quiz);
+      const quizOk = quizLinks.length > 0;
+      if (quizLinks.length === 1) { const a = $("cardElec"); a.href = quizLinks[0].url; a.target = "_blank"; a.rel = "noopener"; }
+      else if (quizLinks.length > 1) {
+        const a = $("cardElec");
+        a.removeAttribute("href"); a.style.cursor = "default";
+        set("elecLink", `${quizLinks.length} اختبارات متاحة`);
+        const list = document.createElement("div"); list.className = "mt-4 flex flex-col gap-2";
+        quizLinks.forEach((q, i) => {
+          const b = document.createElement("a"); b.href = q.url; b.target = "_blank"; b.rel = "noopener";
+          b.className = "bg-amber-400 hover:bg-amber-500 text-blue-950 px-4 py-2 rounded-xl text-xs font-black text-center transition";
+          b.textContent = "💻 " + (q.title || ("الاختبار " + (i + 1)));
+          list.appendChild(b);
+        });
+        a.appendChild(list);
+      }
       else { noLink("cardElec"); set("elecLink", "لا يوجد رابط بعد"); }
 
       noLink("cardHw"); noLink("cardPaper"); noLink("cardDict");
