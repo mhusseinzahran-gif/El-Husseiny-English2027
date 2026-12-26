@@ -201,10 +201,10 @@
         <div><h4 class="text-sm font-black text-slate-900 dark:text-white">مذكرات الحصة PDF</h4><p class="text-[11px] text-slate-400">Lesson Notes (PDF)</p></div></div>
         ${links.length ? links.map((l, i) => `<a href="${esc(l.url)}" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-4 py-2.5 rounded-xl text-xs font-black text-center transition shadow-sm">📄 ${esc(l.title || "المذكرة " + (i + 1))}</a>`).join("")
           : `<span class="bg-slate-200 dark:bg-slate-800 text-slate-400 px-4 py-2.5 rounded-xl text-xs font-black text-center">لم تُرفع بعد</span>`}</div>`;
-    const examCard = (url) => `<div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 flex flex-col justify-between gap-3">
+    const examCard = (links) => `<div class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 flex flex-col gap-3">
         <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-xl"><i class="fa-solid fa-laptop-code"></i></div>
-        <div><h4 class="text-sm font-black text-slate-900 dark:text-white">الاختبار الإلكتروني</h4><p class="text-[11px] text-slate-400">Electronic Test</p></div></div>
-        ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-4 py-2.5 rounded-xl text-xs font-black text-center transition shadow-sm">ابدأ الاختبار</a>`
+        <div><h4 class="text-sm font-black text-slate-900 dark:text-white">${links.length > 1 ? "الاختبارات الإلكترونية" : "الاختبار الإلكتروني"}</h4><p class="text-[11px] text-slate-400">Electronic Test</p></div></div>
+        ${links.length ? links.map((l, i) => `<a href="${esc(l.url)}" target="_blank" rel="noopener" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-4 py-2.5 rounded-xl text-xs font-black text-center transition shadow-sm">💻 ${esc(l.title || (links.length > 1 ? "الاختبار " + (i + 1) : "ابدأ الاختبار"))}</a>`).join("")
               : `<span class="bg-slate-200 dark:bg-slate-800 text-slate-400 px-4 py-2.5 rounded-xl text-xs font-black text-center">لم يُرفع بعد</span>`}</div>`;
     const say = (el, text, tone) => { el.textContent = text; el.className = "text-xs font-black " + (tone === "ok" ? "text-emerald-500" : tone === "warn" ? "text-amber-500" : "text-rose-500"); };
 
@@ -349,7 +349,7 @@
         v.innerHTML = `<div class="flex justify-between items-center gap-3"><h3 class="text-base font-black text-slate-900 dark:text-white">${title}</h3>${back}</div>
           ${c.homework ? `<p class="text-xs font-bold text-slate-500 dark:text-slate-300 bg-amber-400/10 border border-amber-400/20 rounded-xl px-3 py-2">📚 الواجب المطلوب: ${esc(c.homework)}</p>` : ""}
           ${videoBlocks(parseVideos(c.video))}
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${examCard(safeUrl(c.quiz))}${notesCard(parseVideos(c.pdf))}</div>`;
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${examCard(parseVideos(c.quiz))}${notesCard(parseVideos(c.pdf))}</div>`;
         initSecurePlayers(v);
       }
       $("viewerBack").addEventListener("click", () => { v.classList.add("hidden"); v.innerHTML = ""; window.scrollTo({ top: 0, behavior: "smooth" }); });
