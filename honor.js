@@ -17,6 +17,7 @@ const CSS = `
 .hnames{display:flex;flex-direction:column;gap:6px;align-items:center;margin-bottom:8px;width:100%}
 .hname{direction:rtl;text-align:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:6px 10px;width:100%;animation:hPop .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:1.1s}
 .hname b{display:block;font-size:13px;font-weight:900;line-height:1.35;word-break:break-word}
+.havatar{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fbbf24;margin:0 auto 5px;box-shadow:0 0 12px rgba(251,191,36,.5)}
 .hname small{font-size:11px;color:#fbbf24;font-weight:800}
 .hstep{position:relative;overflow:hidden;width:100%;border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;transform-origin:bottom;animation:hRise .9s cubic-bezier(.2,.9,.3,1) both;color:#0b1224;font-weight:900}
 .hstep .hm{font-size:30px;line-height:1}
@@ -83,7 +84,7 @@ export function mountHonor(box, board, me) {
   const col = (r, medal, cls) => {
     const items = by(r), shown = items.slice(0, 4), more = items.length - shown.length;
     return `<div class="hcol">${r === 1 ? '<div class="htrophy" title="اضغط للاحتفال">🏆</div>' : ""}
-      <div class="hnames">${shown.map((x) => `<div class="hname"><b>${esc(x.name)}</b><small>${esc(x.points ?? x.coins)} نقطة</small></div>`).join("")}${more > 0 ? `<div class="hname"><b>+${more}</b></div>` : ""}</div>
+      <div class="hnames">${shown.map((x) => `<div class="hname">${/^data:image\//.test(x.photo || "") ? `<img class="havatar" src="${esc(x.photo)}" alt="">` : ""}<b>${esc(x.name)}</b><small>${esc(x.points ?? x.coins)} نقطة</small></div>`).join("")}${more > 0 ? `<div class="hname"><b>+${more}</b></div>` : ""}</div>
       <div class="hstep ${cls}"><span class="hm">${medal}</span><span class="hn">${r}</span></div></div>`;
   };
   const left = board && board.cycleEnd ? Math.max(0, Math.ceil((board.cycleEnd - Date.now()) / 86400000)) : null;
