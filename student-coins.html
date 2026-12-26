@@ -75,6 +75,21 @@
     </div>
 
     <!-- لوحة الشرف -->
+    <!-- نقاط الطالب -->
+    <div class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-2xl"><i class="fa-solid fa-star"></i></div>
+        <div>
+          <h3 class="text-xs font-bold text-slate-400">نقاطك (تحدد ترتيبك في لوحة الشرف)</h3>
+          <h2 class="text-2xl font-black text-slate-900 dark:text-white"><span id="pTotal">0</span> نقطة</h2>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-slate-500 dark:text-slate-300 space-y-1">
+        <p id="pBreak">—</p>
+        <p id="pCycle" class="text-amber-500"></p>
+      </div>
+    </div>
+
     <div id="honorBox"></div>
 
     <!-- شبكة مصادر العملات الستة -->
@@ -249,7 +264,7 @@
     }
   </script>
   <script type="module">
-    import { requireStudent, myRecords, totalCoins, baseCoins, levelOf, COIN_RULES, db, doc, getDoc, sKey, earned } from "./platform.js";
+    import { requireStudent, myRecords, totalCoins, baseCoins, levelOf, COIN_RULES, db, doc, getDoc, sKey, earned, pointsOf } from "./platform.js";
     import { honorGroupId, mountHonor } from "./honor.js";
     const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
     const num = (v) => { const n = parseFloat(String(v ?? "").split("/")[0]); return isNaN(n) ? 0 : n; };
@@ -263,6 +278,7 @@
             getDoc(doc(db, "platform_honor_me", sKey(st.id))).catch(() => null)
           ]);
           mountHonor(document.getElementById("honorBox"), b && b.exists() ? b.data() : null, m && m.exists() ? m.data() : null);
+          if (m && m.exists() && m.data().points !== undefined) set("pCycle", `نقاط الدورة الحالية: ${m.data().points} | ترتيبك ${m.data().rank} من ${m.data().total}`);
         } catch (e) {}
       })();
       let recs = [];
@@ -280,6 +296,8 @@
       set("cPaper", `الورقي بالدرجة الكاملة: ${paper.length}`); set("cPaperS", paper.length ? `+${paper.length * COIN_RULES.paper} Coin` : "لا يوجد");
       set("cElec", `عدد الاختبارات: ${elec.length}`); set("cElecS", elec.length ? `+${elec.length * COIN_RULES.electronic} Coin` : "لا يوجد");
       set("cDict", `الإملاء بالدرجة الكاملة: ${dict.length}`); set("cDictS", dict.length ? `+${dict.length * COIN_RULES.dictation} Coin` : "لا يوجد");
+      const pts = pointsOf(recs);
+      set("pTotal", pts.points); set("pBreak", `درجات الإملاء والورقي: ${pts.gain}  −  خصومات (واجب/سلوك): ${pts.lost}`);
       const beh = recs.filter(earned.behavior);
       set("cBeh", `الحصص الملتزم فيها: ${beh.length}`); set("cBehS", beh.length ? `+${beh.length * COIN_RULES.behavior} Coin` : "لا يوجد");
     })();
