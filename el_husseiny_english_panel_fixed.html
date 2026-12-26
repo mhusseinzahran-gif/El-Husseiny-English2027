@@ -344,8 +344,8 @@
               <textarea id="lesVideo" rows="3" placeholder="https://youtube.com/...&#10;الجزء الثاني | https://youtu.be/..." class="w-full bg-white dark:bg-slate-800 border border-slate-700 px-3 py-2.5 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-amber-400 resize-y" dir="ltr"></textarea>
             </div>
             <div class="space-y-2">
-              <label class="text-xs font-bold text-slate-300">رابط الاختبار الإلكتروني:</label>
-              <input type="text" id="lesQuiz" placeholder="رابط الاختبار..." class="w-full bg-white dark:bg-slate-800 border border-slate-700 px-3 py-2.5 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-amber-400" dir="ltr">
+              <label class="text-xs font-bold text-slate-300">روابط الاختبارات الإلكترونية - رابط في كل سطر لإضافة أكثر من اختبار، ويمكن كتابة عنوان قبل الرابط: <span class="text-amber-400" dir="ltr">اختبار الوحدة | https://...</span></label>
+              <textarea id="lesQuiz" rows="3" placeholder="https://...&#10;اختبار إضافي | https://..." class="w-full bg-white dark:bg-slate-800 border border-slate-700 px-3 py-2.5 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-amber-400 resize-y" dir="ltr"></textarea>
             </div>
           </div>
 
@@ -633,7 +633,7 @@
     <div id="secureAdmin" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
       <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-shield-halved text-amber-500"></i> 11. حماية فيديو السنتر وقاعدة الغياب</h3>
       <div class="text-xs text-slate-400 space-y-1 leading-relaxed">
-        <p>• <b class="text-amber-400">مشاهدة واحدة</b> لفيديو كل حصة سنتر (3 مشاهدات للطالب اللي عنده علامة "اشتراك أونلاين")، وتُحتسب عند ضغط "ابدأ المشاهدة" ويبقى الفيديو مفتوحاً له 3 ساعات. زر <b>👁️ +مشاهدة</b> في جدول المتابعة يمنح طالباً مشاهدة إضافية.</p>
+        <p>• <b class="text-amber-400">مشاهدتان</b> لفيديو كل حصة سنتر (3 مشاهدات للطالب اللي عنده علامة "اشتراك أونلاين")، وتُحتسب عند ضغط "ابدأ المشاهدة" ويبقى الفيديو مفتوحاً له 3 ساعات. زر <b>👁️ +مشاهدة</b> في جدول المتابعة يمنح طالباً مشاهدة إضافية.</p>
         <p>• <b class="text-amber-400">الغياب الثاني بدون عذر في الدورة:</b> يُحظر فيديو الطالب (لكل الحصص) ويُخصم 5 عملات مرة واحدة (لا ينزل الرصيد عن صفر)، والحظر يستمر حتى ترفعه أنت. اختر "غائب بعذر" لو للطالب عذر وما يُحسبش.</p>
         <p>• القاعدة تعمل بعد تحديد <b class="text-amber-400">تاريخ بداية الدورة</b> (قسم 10)، وتتحقق تلقائياً خلال ثوانٍ من فتح اللوحة أو حفظ الحضور.</p>
       </div>
@@ -667,6 +667,23 @@
         <span id="reviewsBadge" class="hidden bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-lg"></span></h3>
       <p class="text-xs text-slate-400">الطالب يكتب رأيه (نجوم + نص قصير) من ملفه الشخصي بعد موافقته وولي أمره على النشر. <b class="text-amber-400">لا يظهر شيء للزوار إلا بعد اعتمادك</b>، وبعد الاعتماد لا يستطيع الطالب تعديله. يظهر باسمه الأول وصفه (أو "طالب بالصف..." لو اختار إخفاء الاسم).</p>
       <div id="reviewsList" class="space-y-2"></div>
+    </div>
+    <!-- الصور والاحتفالية -->
+    <div id="celebAdmin" class="bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-700 rounded-3xl p-6 shadow-xl space-y-4">
+      <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-champagne-glasses text-amber-500"></i> 14. الصور والاحتفالية
+        <span id="photosBadge" class="hidden bg-sky-500 text-white text-[10px] font-black px-2 py-0.5 rounded-lg"></span></h3>
+      <p class="text-xs text-slate-400">الطالب يرفع صورته ويوافق على الظهور من <b class="text-amber-400">ملفه الشخصي</b>. <b class="text-amber-400">الصورة لا تظهر لأحد قبل اعتمادك</b>، والطلاب بدون موافقة لا يظهرون في الاحتفالية (وفي شهادتهم الخاصة بصورتهم لو معتمدة). أي تغيير يعمله الطالب في صورته يرجعها للمراجعة.</p>
+      <h4 class="text-xs font-black text-white pt-2 border-t border-slate-700">صور بانتظار الموافقة</h4>
+      <div id="photosPending" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+      <h4 class="text-xs font-black text-white pt-2 border-t border-slate-700">تشغيل الاحتفالية (شاشة عرض كاملة)</h4>
+      <div class="flex flex-wrap items-center gap-3">
+        <select id="celGroup" onchange="renderTributes()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-400 md:w-80"></select>
+        <button type="button" onclick="openCelebration('cur')" class="bg-amber-400 hover:bg-amber-500 text-blue-950 px-5 py-2.5 rounded-xl font-black text-xs transition shadow-md">▶️ احتفالية الدورة الحالية</button>
+        <button type="button" onclick="openCelebration('prev')" class="bg-slate-800 border border-slate-700 text-amber-400 px-5 py-2.5 rounded-xl font-black text-xs transition">▶️ احتفالية الدورة السابقة</button>
+      </div>
+      <p id="celStats" class="text-xs text-slate-400"></p>
+      <p class="text-[11px] text-slate-500">عبارات التكريم تلقائية (عنصر فعّال، مثال في السلوك، شارك بشرف) وتقدر تغيّرها لأي طالب قبل الحفل (تُحفظ للدورة الحالية). افتح الاحتفالية من نفس المتصفح المسجَّل فيه دخولك.</p>
+      <div id="tributeList" class="space-y-2"></div>
     </div>
   </main>
 
@@ -742,7 +759,7 @@
 
       unsubs.push(onSnapshot(collection(db, COL.groups), (snap) => {
         customGroups = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byName);
-        groupsLoaded = true; scheduleHonor(); fillNotifTargets();
+        groupsLoaded = true; scheduleHonor(); fillNotifTargets(); fillCelGroups();
         renderGroupsBadges();
         populateAllGroupDropdowns();
         loadAttendanceTable();
@@ -759,6 +776,8 @@
         updateRecoverBox();
         renderGroupsBadges();
         renderBlockedList();
+        renderPhotos();
+        renderTributes();
       }, onErr));
 
       unsubs.push(onSnapshot(collection(db, COL.lessons), (snap) => {
@@ -825,6 +844,10 @@
       unsubs.push(onSnapshot(collection(db, COL.honor), (snap) => {
         snap.docs.forEach(d => { const { updatedAt, ...rest } = d.data(); honorLast.set(COL.honor + '/' + d.id, stable(rest)); });
         honorDocsLoaded |= 1;
+      }, onErr));
+      unsubs.push(onSnapshot(collection(db, COL.celebration), (snap) => {
+        snap.docs.forEach(d => { const { updatedAt, ...rest } = d.data(); honorLast.set(COL.celebration + '/' + d.id, stable(rest)); });
+        honorDocsLoaded |= 4;
       }, onErr));
       unsubs.push(onSnapshot(collection(db, COL.honorMe), (snap) => {
         snap.docs.forEach(d => { const { updatedAt, ...rest } = d.data(); honorLast.set(COL.honorMe + '/' + d.id, stable(rest)); });
@@ -1373,7 +1396,7 @@
         card.className = "bg-brand-card border border-slate-700 p-4 rounded-2xl flex flex-wrap justify-between items-center gap-4 shadow";
         card.innerHTML = `
           <div>
-            <h4 class="text-xs font-black text-white">${esc(st.name)} <span class="text-amber-400 font-mono">(${esc(st.id)})</span>${st.isBanned ? ' <span class="text-rose-400">🚫 محظور</span>' : ''}${(!st.phone || !st.parentPhone) ? ' <span class="text-amber-400 text-[10px] font-bold">⚠ بيانات ناقصة (يكملها الطالب)</span>' : ''}${st.videoBlocked ? ' <span class="text-rose-400 text-[10px] font-bold">🚫 فيديو محظور</span>' : ''}</h4>
+            <h4 class="text-xs font-black text-white">${esc(st.name)} <span class="text-amber-400 font-mono">(${esc(st.id)})</span>${st.isBanned ? ' <span class="text-rose-400">🚫 محظور</span>' : ''}${(!st.phone || !st.parentPhone) ? ' <span class="text-amber-400 text-[10px] font-bold">⚠ بيانات ناقصة (يكملها الطالب)</span>' : ''}${st.videoBlocked ? ' <span class="text-rose-400 text-[10px] font-bold">🚫 فيديو محظور</span>' : ''}${(/^data:image\//.test(st.photo || '') && !st.photoApproved) ? ' <span class="text-sky-400 text-[10px] font-bold">📷 صورة بانتظار الموافقة</span>' : ''}</h4>
             <p class="text-[10px] text-slate-400">${esc(st.grade)} | ${esc(st.group)} ${st.phone ? '| هاتف: ' + esc(st.phone) : ''}${st.email ? ' | ' + esc(st.email) : ''}</p>
           </div>
           <div class="flex items-center gap-2">
@@ -1909,6 +1932,64 @@
       } catch (e) { m.textContent = `تعذر إكمال النقل (تم نقل ${n}). حاول مرة أخرى.`; m.className = 'text-xs font-black text-rose-400'; }
     };
 
+    // ================= الصور والاحتفالية =================
+    const okImg = (v) => /^data:image\//.test(String(v || ''));
+    function renderPhotos() {
+      const box = $('photosPending');
+      if (!box) return;
+      const pend = studentsData.filter(st => okImg(st.photo) && !st.photoApproved);
+      const bd = $('photosBadge'); if (bd) { bd.textContent = pend.length ? `${pend.length} بانتظار الموافقة` : ''; bd.classList.toggle('hidden', !pend.length); }
+      box.innerHTML = pend.map(st => `<div class="bg-slate-900 border border-slate-800 rounded-xl p-3 text-center space-y-2"><img src="${esc(st.photo)}" alt="" class="w-24 h-24 rounded-full object-cover mx-auto border-2 border-amber-400"><div class="text-xs"><b class="text-white">${esc(st.name)}</b><br><span class="text-slate-500">${esc(st.group || '')}</span><br><span class="${st.celebConsent ? 'text-emerald-400' : 'text-slate-500'}">${st.celebConsent ? '✅ موافق على الظهور' : 'لم يوافق بعد'}</span></div><div class="flex gap-2 justify-center"><button type="button" data-id="${esc(st.id)}" onclick="photoAction('approve', this.dataset.id)" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1 rounded-lg text-[11px] font-black">اعتماد</button><button type="button" data-id="${esc(st.id)}" onclick="photoAction('reject', this.dataset.id)" class="bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white px-3 py-1 rounded-lg text-[11px] font-black">رفض</button></div></div>`).join('')
+        || '<div class="col-span-full p-3 text-center text-xs text-slate-400 bg-slate-900 rounded-xl border border-slate-800">لا توجد صور بانتظار الموافقة.</div>';
+    }
+    window.photoAction = async function(act, id) {
+      const key = sKey(id);
+      try {
+        if (act === 'approve') await updateDoc(doc(db, COL.students, key), { photoApproved: true });
+        else if (act === 'reject') await updateDoc(doc(db, COL.students, key), { photo: '', photoApproved: false });
+        else if (act === 'remove') { if (!confirm('إزالة صورة هذا الطالب؟')) return; await updateDoc(doc(db, COL.students, key), { photo: '', photoApproved: false }); }
+      } catch (e) { alert('تعذر التنفيذ.'); }
+    };
+    function fillCelGroups() {
+      const sel = $('celGroup');
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = customGroups.map(g => `<option value="${esc(g.name)}">${esc(g.name)}</option>`).join('');
+      if (prev && customGroups.some(g => g.name === prev)) sel.value = prev;
+      renderTributes();
+    }
+    window.openCelebration = async function(which) {
+      const name = $('celGroup').value;
+      if (!name) return alert('اختر المجموعة.');
+      if (!honorStart()) return alert('حدد تاريخ بداية الدورة أولاً (قسم 10).');
+      if (which === 'prev' && cycleIdxNow() < 1) return alert('لا توجد دورة سابقة منتهية بعد.');
+      const gid = await honorGroupId(name);
+      window.open(`celebration.html?g=${gid}&c=${which}`, '_blank');
+    };
+    const TRIBUTES = ['عنصر فعّال في الدورة', 'مثال في السلوك والالتزام', 'شارك بشرف', 'مجتهد ومثابر', 'صاحب روح رياضية', 'نجم الفريق'];
+    function renderTributes() {
+      const box = $('tributeList'), sel = $('celGroup');
+      if (!box || !sel) return;
+      const name = sel.value, idx = honorStart() ? cycleIdxNow() : -1;
+      const list = studentsData.filter(st => st.group === name).sort((a, b) => String(a.name).localeCompare(String(b.name), 'ar'));
+      const stEl = $('celStats');
+      if (stEl) stEl.textContent = name ? `${list.length} طالب في المجموعة | موافقون على الظهور: ${list.filter(st => st.celebConsent).length} | صور معتمدة: ${list.filter(st => st.photoApproved && okImg(st.photo)).length}` : '';
+      box.innerHTML = list.map(st => {
+        const cur = (st.tribute && st.tributeCycle === idx) ? st.tribute : '';
+        return `<div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+          <span class="flex items-center gap-2 min-w-0">${okImg(st.photo) ? `<img src="${esc(st.photo)}" class="w-8 h-8 rounded-full object-cover border ${st.photoApproved ? 'border-emerald-400' : 'border-amber-400'}" alt="">` : '<span class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-500">👤</span>'}<b class="text-white truncate">${esc(st.name)}</b>${st.celebConsent ? '<span class="text-emerald-400 text-[10px]">✅ موافق</span>' : '<span class="text-slate-500 text-[10px]">بدون موافقة</span>'}</span>
+          <span class="flex items-center gap-2"><select data-id="${esc(st.id)}" onchange="setTribute(this.dataset.id, this.value)" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-amber-400"><option value="">تكريم تلقائي</option>${TRIBUTES.map(t => `<option value="${esc(t)}" ${t === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+          ${okImg(st.photo) && st.photoApproved ? `<button type="button" data-id="${esc(st.id)}" onclick="photoAction('remove', this.dataset.id)" class="text-rose-400 text-[10px] font-black">إزالة الصورة</button>` : ''}</span></div>`;
+      }).join('') || '<div class="p-3 text-center text-xs text-slate-400 bg-slate-900 rounded-xl border border-slate-800">اختر مجموعة.</div>';
+    }
+    window.setTribute = async function(id, val) {
+      if (!honorStart()) { alert('حدد تاريخ بداية الدورة أولاً (قسم 10).'); renderTributes(); return; }
+      try {
+        if (!val) await updateDoc(doc(db, COL.students, sKey(id)), { tribute: deleteField(), tributeCycle: deleteField() });
+        else await updateDoc(doc(db, COL.students, sKey(id)), { tribute: val, tributeCycle: cycleIdxNow() });
+      } catch (e) { alert('تعذر الحفظ.'); }
+    };
+
     // ================= إشعارات الطلاب (الجرس) =================
     async function pushNotif(groupNames, item) {
       const now = Date.now();
@@ -2077,7 +2158,7 @@
     async function publishHonor(force) {
       if (!honorStart()) return;
       if (!(groupsLoaded && studentsLoaded && lessonsLoaded && recordsLoaded)) { scheduleHonor(); return; }
-      if (honorDocsLoaded !== 3) { scheduleHonor(); return; }
+      if (honorDocsLoaded !== 7) { scheduleHonor(); return; }
       const idx = cycleIdxNow(), cur = cycleAt(idx);
       const ms = (t) => (t && t.seconds ? t.seconds * 1000 : 0);
       const inWin = (t, c) => { const v = ms(t); return v >= c.s && v < c.e; };
@@ -2097,6 +2178,7 @@
       };
       await evaluateAbsences(idx, lessonIds(cur), recsByStudent);
       const fullName = (st) => (st.displayName && st.displayName.trim()) || firstTwo(st.name);
+      const photoOf = (st) => (st.celebConsent && st.photoApproved && /^data:image\//.test(st.photo || '')) ? st.photo : '';
       const topOf = (arr) => arr.filter(x => x.rank <= 3 && x.points > 0).slice(0, 12);
       const writes = [];
       honorPreview = [];
@@ -2135,7 +2217,7 @@
           return out;
         };
         const list = make(idx);
-        const top = topOf(list).map(x => ({ rank: x.rank, name: honorName(x.st), points: x.points }));
+        const top = topOf(list).map(x => ({ rank: x.rank, name: honorName(x.st), points: x.points, ...(photoOf(x.st) ? { photo: photoOf(x.st) } : {}) }));
         const history = [], titlesByKey = new Map(), certsByKey = new Map();
         for (let k = Math.max(0, idx - 12); k < idx; k++) {
           const aw = awardsOf(k);
@@ -2152,12 +2234,42 @@
         const gid = await honorGroupId(g.name);
         writes.push([COL.honor, gid, { groupName: g.name, grade: g.grade, cycleIndex: idx, cycleStart: cur.s, cycleEnd: cur.e, cycleLabel: cur.label, total: students.length, top, history }]);
         list.forEach(x => writes.push([COL.honorMe, x.key, { groupName: g.name, cycleIndex: idx, rank: x.rank, total: students.length, points: x.points, gain: x.gain, lost: x.lost, toNext: x.toNext, titles: (titlesByKey.get(x.key) || []).sort((a, b) => b.n - a.n).slice(0, 12), certs: (certsByKey.get(x.key) || []).sort((a, b) => b.n - a.n).slice(0, 24) }]));
+        // بيانات شاشة الاحتفالية (للمعلم فقط): أوائل + باقي الطلاب بعبارات تكريم إيجابية
+        const statsOf = (key, k) => {
+          const c = cycleAt(k), gl = lessonsData.filter(l => l.category === 'center' && l.group === g.name && inWin(l.createdAt, c)).map(l => l.id);
+          const rs = recsByStudent.get(key) || [];
+          let present = 0, excused = 0, hwFull = 0, behOk = 0, behRec = 0;
+          gl.forEach(id => {
+            const r = rs.find(x => x.lessonId === id) || {};
+            if (r.attendance === 'حاضر') present++; else if (r.attendance === 'غائب بعذر') excused++;
+            if (r.homework === 'كامل') hwFull++;
+            if (r.behavior) { behRec++; if (r.behavior === 'ملتزم') behOk++; }
+          });
+          return { total: gl.length, present, excused, hwFull, behOk, behRec };
+        };
+        const autoTribute = (key, k) => {
+          const s0 = statsOf(key, k), denom = s0.total - s0.excused;
+          if (denom >= 2 && s0.present / denom >= 0.75 && s0.hwFull >= Math.ceil(s0.present / 2)) return 'عنصر فعّال في الدورة';
+          if (s0.behRec >= 3 && s0.behOk === s0.behRec) return 'مثال في السلوك والالتزام';
+          return 'شارك بشرف';
+        };
+        const celebOf = (k) => {
+          const lst = make(k), topKeys = new Set(topOf(lst).map(x => x.key));
+          return {
+            groupName: g.name, cycleLabel: cycleAt(k).label, total: students.length,
+            top: topOf(lst).map(x => ({ rank: x.rank, key: x.key, name: fullName(x.st), points: x.points })),
+            others: lst.filter(x => !topKeys.has(x.key)).map(x => ({ key: x.key, name: fullName(x.st), label: (x.st.tribute && x.st.tributeCycle === k) ? String(x.st.tribute).slice(0, 40) : autoTribute(x.key, k) }))
+              .sort((a, b) => a.name.localeCompare(b.name, 'ar'))
+          };
+        };
+        writes.push([COL.celebration, gid + '_cur', celebOf(idx)]);
+        if (idx >= 1) writes.push([COL.celebration, gid + '_prev', celebOf(idx - 1)]);
         const pk = idx - 1;
         honorPreview.push({
           group: g.name, total: students.length, top,
           prevLabel: pk >= 0 ? cycleAt(pk).label : '',
-          prevTop: pk >= 0 ? topOf(make(pk)).map(x => ({ rank: x.rank, name: fullName(x.st), points: x.points })) : [],
-          prevAwards: pk >= 0 ? awardsOf(pk).map(a => ({ title: a.title, names: a.items.map(x => fullName(x.st)) })) : []
+          prevTop: pk >= 0 ? topOf(make(pk)).map(x => ({ rank: x.rank, key: x.key, name: fullName(x.st), points: x.points })) : [],
+          prevAwards: pk >= 0 ? awardsOf(pk).map(a => ({ title: a.title, names: a.items.map(x => fullName(x.st)), keys: a.items.map(x => x.key) })) : []
         });
       }
       let n = 0;
@@ -2188,8 +2300,8 @@
       c.textContent = `الدورة الحالية رقم ${idx + 1}: ${cur.label} (متبقي ${left} يوم)`;
       certItems = [];
       const medals = ['🥇', '🥈', '🥉'], places = ['المركز الأول', 'المركز الثاني', 'المركز الثالث'];
-      const certBtn = (name, title, cycle, group) => {
-        certItems.push({ name, title, cycle, group });
+      const certBtn = (name, title, cycle, group, key) => {
+        certItems.push({ name, title, cycle, group, key });
         return `<button type="button" data-i="${certItems.length - 1}" onclick="openCertificate(this.dataset.i)" class="bg-amber-400/10 text-amber-400 hover:bg-amber-400 hover:text-blue-950 px-2 py-0.5 rounded-lg text-[10px] font-black transition">🎓 شهادة</button>`;
       };
       pv.innerHTML = honorPreview.map(g => {
@@ -2197,8 +2309,8 @@
         let prev = '';
         if (g.prevLabel && (g.prevTop.length || g.prevAwards.length)) {
           prev = `<div class="mt-2 pt-2 border-t border-slate-800"><span class="text-slate-400">الدورة السابقة (${esc(g.prevLabel)}) - شهادات التقدير:</span><div class="flex flex-wrap gap-x-4 gap-y-1 mt-1">`
-            + g.prevTop.map(x => `<span class="text-slate-200">${medals[x.rank - 1] || '🏅'} ${esc(x.name)} ${certBtn(x.name, places[x.rank - 1] || 'من أوائل المجموعة', g.prevLabel, g.group)}</span>`).join('')
-            + g.prevAwards.map(a => a.names.map(n => `<span class="text-slate-200">🎖️ ${esc(n)} <span class="text-slate-500">(${esc(a.title)})</span> ${certBtn(n, 'لقب ' + a.title, g.prevLabel, g.group)}</span>`).join('')).join('')
+            + g.prevTop.map(x => `<span class="text-slate-200">${medals[x.rank - 1] || '🏅'} ${esc(x.name)} ${certBtn(x.name, places[x.rank - 1] || 'من أوائل المجموعة', g.prevLabel, g.group, x.key)}</span>`).join('')
+            + g.prevAwards.map(a => a.names.map((n, ni) => `<span class="text-slate-200">🎖️ ${esc(n)} <span class="text-slate-500">(${esc(a.title)})</span> ${certBtn(n, 'لقب ' + a.title, g.prevLabel, g.group, (a.keys || [])[ni])}</span>`).join('')).join('')
             + '</div></div>';
         }
         return `<div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs"><b class="text-white">${esc(g.group)}</b> <span class="text-slate-500">(${g.total} طالب) - الدورة الجارية:</span><br>${now}${prev}</div>`;
@@ -2207,7 +2319,7 @@
     window.openCertificate = function(i) {
       const c = certItems[i];
       if (!c) return;
-      window.open('certificate.html?' + new URLSearchParams({ n: c.name, t: c.title, c: c.cycle, g: c.group }).toString(), '_blank');
+      window.open('certificate.html?' + new URLSearchParams({ n: c.name, t: c.title, c: c.cycle, g: c.group, k: c.key || '' }).toString(), '_blank');
     };
 
     // ================= أكواد حصص الأونلاين =================
